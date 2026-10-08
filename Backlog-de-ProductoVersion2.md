@@ -96,14 +96,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU01-01 | Diseño técnico del catálogo (clases y flujo de datos) | Integrante 1 |
-| HU01-02 | DTO, endpoint, Service Adapter, entidad, DAO y Repository de álbumes (Room como caché) | Integrante 1 |
-| HU01-03 | ViewModel con estado y reintento; pantalla de catálogo con carátula, nombre y artista; ruta al detalle | Integrante 3 |
-| HU01-04 | Pruebas unitarias de ViewModel, Repository y mappers | Integrante 2 |
-| HU01-05 | Pruebas E2E: listado con red, sin red (caché) y con error; casos CP-HU01 | Integrante 4 |
-| HU01-06 | Pruebas de API de `GET /albums` | Integrante 2 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU01-01 | Diseño técnico | Diseño técnico del catálogo (clases y flujo de datos) | Integrante 1 |
+| HU01-02 | Datos | DTO, endpoint, Service Adapter, entidad, DAO y Repository de álbumes (Room como caché) | Integrante 1 |
+| HU01-03 | UI | ViewModel con estado y reintento; pantalla de catálogo con carátula, nombre y artista; ruta al detalle | Integrante 3 |
+| HU01-04 | Pruebas unitarias | Pruebas unitarias de ViewModel, Repository y mappers | Integrante 2 |
+| HU01-05 | Pruebas E2E | Pruebas E2E: listado con red, sin red (caché) y con error; casos CP-HU01 | Integrante 4 |
+| HU01-06 | Pruebas de API | Pruebas de API de `GET /albums` | Integrante 2 |
 
 </details>
 
@@ -120,14 +120,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU02-01 | Diseño técnico del detalle de álbum | Integrante 2 |
-| HU02-02 | Consulta de un álbum en Service Adapter y Repository | Integrante 2 |
-| HU02-03 | ViewModel y pantalla de detalle (carátula, fecha, género, sello, descripción, tracks, comentarios); navegación desde el catálogo | Integrante 1 |
-| HU02-04 | Pruebas unitarias del ViewModel (álbum existente e inexistente) | Integrante 4 |
-| HU02-05 | Pruebas E2E: navegación catálogo → detalle; casos CP-HU02 | Integrante 3 |
-| HU02-06 | Pruebas de API de `GET /albums/:id`, incluido el caso de álbum inexistente | Integrante 4 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU02-01 | Diseño técnico | Diseño técnico del detalle de álbum | Integrante 2 |
+| HU02-02 | Datos | Consulta de un álbum en Service Adapter y Repository | Integrante 2 |
+| HU02-03 | UI | ViewModel y pantalla de detalle (carátula, fecha, género, sello, descripción, tracks, comentarios); navegación desde el catálogo | Integrante 1 |
+| HU02-04 | Pruebas unitarias | Pruebas unitarias del ViewModel (álbum existente e inexistente) | Integrante 4 |
+| HU02-05 | Pruebas E2E | Pruebas E2E: navegación catálogo → detalle; casos CP-HU02 | Integrante 3 |
+| HU02-06 | Pruebas de API | Pruebas de API de `GET /albums/:id`, incluido el caso de álbum inexistente | Integrante 4 |
 
 </details>
 
@@ -144,14 +144,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU07-01 | Diseño técnico del formulario y su validación | Integrante 3 |
-| HU07-02 | Creación de álbum en API, Service Adapter y Repository; guardar la respuesta en Room | Integrante 3 |
-| HU07-03 | ViewModel con validación por campo; formulario con selector de fecha y listas de género y sello; botón "+" en el catálogo | Integrante 4 |
-| HU07-04 | Pruebas unitarias de validaciones y ViewModel | Integrante 1 |
-| HU07-05 | Pruebas E2E: creación exitosa y errores por campo; casos CP-HU07 | Integrante 2 |
-| HU07-06 | Pruebas de API de `POST /albums`: datos válidos, campos faltantes y valores fuera de las listas | Integrante 1 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU07-01 | Diseño técnico | Diseño técnico del formulario y su validación | Integrante 3 |
+| HU07-02 | Datos | Creación de álbum en API, Service Adapter y Repository; guardar la respuesta en Room | Integrante 3 |
+| HU07-03 | UI | ViewModel con validación por campo; formulario con selector de fecha y listas de género y sello; botón "+" en el catálogo | Integrante 4 |
+| HU07-04 | Pruebas unitarias | Pruebas unitarias de validaciones y ViewModel | Integrante 1 |
+| HU07-05 | Pruebas E2E | Pruebas E2E: creación exitosa y errores por campo; casos CP-HU07 | Integrante 2 |
+| HU07-06 | Pruebas de API | Pruebas de API de `POST /albums`: datos válidos, campos faltantes y valores fuera de las listas | Integrante 1 |
 
 </details>
 
@@ -168,14 +168,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU08-01 | Diseño técnico de la hoja "Agregar track" | Integrante 4 |
-| HU08-02 | Agregar track en API, Service Adapter y Repository; actualizar el álbum en Room | Integrante 4 |
-| HU08-03 | ViewModel y hoja inferior con nombre y duración (formato `mm:ss`) desde el detalle del álbum | Integrante 2 |
-| HU08-04 | Pruebas unitarias de validación y ViewModel | Integrante 3 |
-| HU08-05 | Pruebas E2E: agregar un track y verlo en la lista; casos CP-HU08 | Integrante 1 |
-| HU08-06 | Pruebas de API de `POST /albums/:albumId/tracks`, incluido álbum inexistente | Integrante 3 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU08-01 | Diseño técnico | Diseño técnico de la hoja "Agregar track" | Integrante 4 |
+| HU08-02 | Datos | Agregar track en API, Service Adapter y Repository; actualizar el álbum en Room | Integrante 4 |
+| HU08-03 | UI | ViewModel y hoja inferior con nombre y duración (formato `mm:ss`) desde el detalle del álbum | Integrante 2 |
+| HU08-04 | Pruebas unitarias | Pruebas unitarias de validación y ViewModel | Integrante 3 |
+| HU08-05 | Pruebas E2E | Pruebas E2E: agregar un track y verlo en la lista; casos CP-HU08 | Integrante 1 |
+| HU08-06 | Pruebas de API | Pruebas de API de `POST /albums/:albumId/tracks`, incluido álbum inexistente | Integrante 3 |
 
 </details>
 
@@ -195,14 +195,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU03-01 | Diseño técnico de la unión de músicos y bandas en un modelo de artista con tipo | Integrante 1 |
-| HU03-02 | DTO de músico y banda, endpoints, Service Adapter que une las listas, entidad, DAO y Repository | Integrante 1 |
-| HU03-03 | ViewModel con filtro Todos / Músicos / Bandas y pantalla de lista en la pestaña Artistas | Integrante 3 |
-| HU03-04 | Pruebas unitarias de la unión de listas y del filtro | Integrante 2 |
-| HU03-05 | Pruebas E2E: listado y filtro; casos CP-HU03 | Integrante 4 |
-| HU03-06 | Pruebas de API de `GET /musicians` y `GET /bands` | Integrante 2 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU03-01 | Diseño técnico | Diseño técnico de la unión de músicos y bandas en un modelo de artista con tipo | Integrante 1 |
+| HU03-02 | Datos | DTO de músico y banda, endpoints, Service Adapter que une las listas, entidad, DAO y Repository | Integrante 1 |
+| HU03-03 | UI | ViewModel con filtro Todos / Músicos / Bandas y pantalla de lista en la pestaña Artistas | Integrante 3 |
+| HU03-04 | Pruebas unitarias | Pruebas unitarias de la unión de listas y del filtro | Integrante 2 |
+| HU03-05 | Pruebas E2E | Pruebas E2E: listado y filtro; casos CP-HU03 | Integrante 4 |
+| HU03-06 | Pruebas de API | Pruebas de API de `GET /musicians` y `GET /bands` | Integrante 2 |
 
 </details>
 
@@ -219,14 +219,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU04-01 | Diseño técnico del detalle con sus dos variantes (músico y banda) | Integrante 2 |
-| HU04-02 | Consulta de músico y de banda en API, Service Adapter y Repository | Integrante 2 |
-| HU04-03 | ViewModel y pantalla de detalle (foto, descripción, fecha, álbumes; integrantes en bandas); navegación desde la lista y desde el detalle de álbum | Integrante 1 |
-| HU04-04 | Pruebas unitarias del ViewModel por tipo de artista | Integrante 4 |
-| HU04-05 | Pruebas E2E: detalle de músico y de banda; casos CP-HU04 | Integrante 3 |
-| HU04-06 | Pruebas de API de `GET /musicians/:id` y `GET /bands/:id` | Integrante 4 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU04-01 | Diseño técnico | Diseño técnico del detalle con sus dos variantes (músico y banda) | Integrante 2 |
+| HU04-02 | Datos | Consulta de músico y de banda en API, Service Adapter y Repository | Integrante 2 |
+| HU04-03 | UI | ViewModel y pantalla de detalle (foto, descripción, fecha, álbumes; integrantes en bandas); navegación desde la lista y desde el detalle de álbum | Integrante 1 |
+| HU04-04 | Pruebas unitarias | Pruebas unitarias del ViewModel por tipo de artista | Integrante 4 |
+| HU04-05 | Pruebas E2E | Pruebas E2E: detalle de músico y de banda; casos CP-HU04 | Integrante 3 |
+| HU04-06 | Pruebas de API | Pruebas de API de `GET /musicians/:id` y `GET /bands/:id` | Integrante 4 |
 
 </details>
 
@@ -243,14 +243,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU05-01 | Diseño técnico del listado de coleccionistas | Integrante 4 |
-| HU05-02 | DTO, endpoint, Service Adapter, entidad, DAO y Repository de coleccionistas | Integrante 4 |
-| HU05-03 | ViewModel y pantalla de lista con avatar de iniciales, nombre y correo, en la pestaña Coleccionistas | Integrante 2 |
-| HU05-04 | Pruebas unitarias del ViewModel y mappers | Integrante 3 |
-| HU05-05 | Pruebas E2E del listado; casos CP-HU05 | Integrante 1 |
-| HU05-06 | Pruebas de API de `GET /collectors` | Integrante 3 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU05-01 | Diseño técnico | Diseño técnico del listado de coleccionistas | Integrante 4 |
+| HU05-02 | Datos | DTO, endpoint, Service Adapter, entidad, DAO y Repository de coleccionistas | Integrante 4 |
+| HU05-03 | UI | ViewModel y pantalla de lista con avatar de iniciales, nombre y correo, en la pestaña Coleccionistas | Integrante 2 |
+| HU05-04 | Pruebas unitarias | Pruebas unitarias del ViewModel y mappers | Integrante 3 |
+| HU05-05 | Pruebas E2E | Pruebas E2E del listado; casos CP-HU05 | Integrante 1 |
+| HU05-06 | Pruebas de API | Pruebas de API de `GET /collectors` | Integrante 3 |
 
 </details>
 
@@ -267,14 +267,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU06-01 | Diseño técnico de la combinación de las dos respuestas | Integrante 3 |
-| HU06-02 | Consulta del coleccionista y de sus álbumes en API y Service Adapter; Repository que combina ambas | Integrante 3 |
-| HU06-03 | ViewModel y pantalla de detalle: contacto, artistas favoritos y álbumes con precio y estado (Disponible / No disponible) | Integrante 4 |
-| HU06-04 | Pruebas unitarias de la combinación de respuestas | Integrante 1 |
-| HU06-05 | Pruebas E2E: detalle con favoritos y álbumes; casos CP-HU06 | Integrante 2 |
-| HU06-06 | Pruebas de API de `GET /collectors/:id` y `GET /collectors/:id/albums` | Integrante 1 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU06-01 | Diseño técnico | Diseño técnico de la combinación de las dos respuestas | Integrante 3 |
+| HU06-02 | Datos | Consulta del coleccionista y de sus álbumes en API y Service Adapter; Repository que combina ambas | Integrante 3 |
+| HU06-03 | UI | ViewModel y pantalla de detalle: contacto, artistas favoritos y álbumes con precio y estado (Disponible / No disponible) | Integrante 4 |
+| HU06-04 | Pruebas unitarias | Pruebas unitarias de la combinación de respuestas | Integrante 1 |
+| HU06-05 | Pruebas E2E | Pruebas E2E: detalle con favoritos y álbumes; casos CP-HU06 | Integrante 2 |
+| HU06-06 | Pruebas de API | Pruebas de API de `GET /collectors/:id` y `GET /collectors/:id/albums` | Integrante 1 |
 
 </details>
 
@@ -294,14 +294,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU09-01 | Diseño técnico: cómo se elige el coleccionista que comenta | Integrante 2 |
-| HU09-02 | Agregar comentario en API, Service Adapter y Repository; refrescar el álbum en Room | Integrante 2 |
-| HU09-03 | ViewModel con validación y hoja "Comentar" con coleccionista, estrellas y texto, desde el detalle del álbum | Integrante 1 |
-| HU09-04 | Pruebas unitarias de validación (rating en rango, texto y coleccionista obligatorios) | Integrante 4 |
-| HU09-05 | Pruebas E2E: comentar y ver el comentario en el detalle; casos CP-HU09 | Integrante 3 |
-| HU09-06 | Pruebas de API de `POST /albums/:albumId/comments`, incluidos coleccionista inexistente y rating fuera de rango | Integrante 4 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU09-01 | Diseño técnico | Diseño técnico: cómo se elige el coleccionista que comenta | Integrante 2 |
+| HU09-02 | Datos | Agregar comentario en API, Service Adapter y Repository; refrescar el álbum en Room | Integrante 2 |
+| HU09-03 | UI | ViewModel con validación y hoja "Comentar" con coleccionista, estrellas y texto, desde el detalle del álbum | Integrante 1 |
+| HU09-04 | Pruebas unitarias | Pruebas unitarias de validación (rating en rango, texto y coleccionista obligatorios) | Integrante 4 |
+| HU09-05 | Pruebas E2E | Pruebas E2E: comentar y ver el comentario en el detalle; casos CP-HU09 | Integrante 3 |
+| HU09-06 | Pruebas de API | Pruebas de API de `POST /albums/:albumId/comments`, incluidos coleccionista inexistente y rating fuera de rango | Integrante 4 |
 
 </details>
 
@@ -318,14 +318,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU15-01 | Diseño técnico del selector reutilizable de álbumes | Integrante 3 |
-| HU15-02 | Asociar álbum a artista en API, Service Adapter y Repository; refrescar el artista | Integrante 3 |
-| HU15-03 | Botón "Agregar álbum" en el detalle del artista y selector de álbumes (catálogo en modo elegir) | Integrante 4 |
-| HU15-04 | Pruebas unitarias del ViewModel por tipo de artista | Integrante 1 |
-| HU15-05 | Pruebas E2E: asociar un álbum y verlo en el detalle; casos CP-HU15 | Integrante 2 |
-| HU15-06 | Pruebas de API de los dos endpoints de asociación | Integrante 1 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU15-01 | Diseño técnico | Diseño técnico del selector reutilizable de álbumes | Integrante 3 |
+| HU15-02 | Datos | Asociar álbum a artista en API, Service Adapter y Repository; refrescar el artista | Integrante 3 |
+| HU15-03 | UI | Botón "Agregar álbum" en el detalle del artista y selector de álbumes (catálogo en modo elegir) | Integrante 4 |
+| HU15-04 | Pruebas unitarias | Pruebas unitarias del ViewModel por tipo de artista | Integrante 1 |
+| HU15-05 | Pruebas E2E | Pruebas E2E: asociar un álbum y verlo en el detalle; casos CP-HU15 | Integrante 2 |
+| HU15-06 | Pruebas de API | Pruebas de API de los dos endpoints de asociación | Integrante 1 |
 
 </details>
 
@@ -342,14 +342,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU12-01 | Diseño técnico: reutilizar el selector con la lista de músicos | Integrante 4 |
-| HU12-02 | Agregar músico a banda en API, Service Adapter y Repository; refrescar la banda y el músico | Integrante 4 |
-| HU12-03 | Botón "Agregar integrante" en el detalle de banda, selector de músicos y aviso si el músico ya pertenece a otra banda | Integrante 2 |
-| HU12-04 | Pruebas unitarias del ViewModel | Integrante 3 |
-| HU12-05 | Pruebas E2E: agregar un integrante y verlo en el detalle de la banda; casos CP-HU12 | Integrante 1 |
-| HU12-06 | Pruebas de API de `POST /bands/:bandId/musicians/:musicianId`, incluidos banda y músico inexistentes | Integrante 3 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU12-01 | Diseño técnico | Diseño técnico: reutilizar el selector con la lista de músicos | Integrante 4 |
+| HU12-02 | Datos | Agregar músico a banda en API, Service Adapter y Repository; refrescar la banda y el músico | Integrante 4 |
+| HU12-03 | UI | Botón "Agregar integrante" en el detalle de banda, selector de músicos y aviso si el músico ya pertenece a otra banda | Integrante 2 |
+| HU12-04 | Pruebas unitarias | Pruebas unitarias del ViewModel | Integrante 3 |
+| HU12-05 | Pruebas E2E | Pruebas E2E: agregar un integrante y verlo en el detalle de la banda; casos CP-HU12 | Integrante 1 |
+| HU12-06 | Pruebas de API | Pruebas de API de `POST /bands/:bandId/musicians/:musicianId`, incluidos banda y músico inexistentes | Integrante 3 |
 
 </details>
 
@@ -366,14 +366,14 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 <details>
 <summary><b>Ver tareas (6)</b></summary>
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| HU10-01 | Diseño técnico: reutilizar el selector con la lista de artistas | Integrante 1 |
-| HU10-02 | Agregar favorito en API, Service Adapter y Repository; refrescar los favoritos del coleccionista | Integrante 1 |
-| HU10-03 | Botón "Agregar favorito" en el detalle del coleccionista y selector de artistas | Integrante 3 |
-| HU10-04 | Pruebas unitarias del ViewModel por tipo de artista | Integrante 2 |
-| HU10-05 | Pruebas E2E: agregar un favorito y verlo en el detalle; casos CP-HU10 | Integrante 4 |
-| HU10-06 | Pruebas de API de los dos endpoints, incluido qué responde al repetir un favorito | Integrante 2 |
+| ID | Tipo | Tarea | Responsable |
+|---|---|---|---|
+| HU10-01 | Diseño técnico | Diseño técnico: reutilizar el selector con la lista de artistas | Integrante 1 |
+| HU10-02 | Datos | Agregar favorito en API, Service Adapter y Repository; refrescar los favoritos del coleccionista | Integrante 1 |
+| HU10-03 | UI | Botón "Agregar favorito" en el detalle del coleccionista y selector de artistas | Integrante 3 |
+| HU10-04 | Pruebas unitarias | Pruebas unitarias del ViewModel por tipo de artista | Integrante 2 |
+| HU10-05 | Pruebas E2E | Pruebas E2E: agregar un favorito y verlo en el detalle; casos CP-HU10 | Integrante 4 |
+| HU10-06 | Pruebas de API | Pruebas de API de los dos endpoints, incluido qué responde al repetir un favorito | Integrante 2 |
 
 </details>
 
