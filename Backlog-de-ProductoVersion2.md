@@ -18,8 +18,7 @@
   - [HU15 · Agregar un álbum a un artista](#hu15--agregar-un-álbum-a-un-artista)
   - [HU12 · Agregar músicos a una banda](#hu12--agregar-músicos-a-una-banda)
   - [HU10 · Agregar artistas favoritos a un coleccionista](#hu10--agregar-artistas-favoritos-a-un-coleccionista)
-- [Backlog alterno](#backlog-alterno)
-- [Pendientes](#pendientes)
+- [Backlog alterno](#backlog-alterno) 
 
 <br>
 
