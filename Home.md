@@ -1,83 +1,14 @@
-# Inception — Planeación y diseño
+### Introducción
 
-## Objetivo
+Esta wiki documenta el trabajo del Grupo para el proyecto **App Vinilos**, una aplicación móvil Android desarrollada en Kotlin en el marco del curso Ingeniería de software para aplicaciones móviles. La app permite explorar un catálogo de álbumes de vinilos, consultar artistas y coleccionistas, y crear álbumes con sus tracks, consumiendo el API del backend [BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils).
 
-Planear los tres sprints de desarrollo de App Vinilos y elaborar
-un prototipo digital navegable de media fidelidad que cubra las
-historias de usuario HU01–HU08.
+Aquí encontrarás la información del equipo, los acuerdos de trabajo, el backlog de producto (historias de usuario, estimación y tareas), el prototipo de diseño UX/UI, el flujo de desarrollo y la planeación de cada iteración: Inception, Sprint 1, Sprint 2 y Sprint 3.
 
-## Fechas
+### Equipo 
 
-| Actividad | Fecha |
-|---|---|
-| Inicio de Inception | 7 de octubre de 2026 |
-| Entrega del avance de la semana 1 | 11 de octubre de 2026 |
-| Entrega final de Inception | 18 de octubre de 2026 |
-
-Las entregas se realizarán a través de Coursera mediante el enlace
-al repositorio, a más tardar a las 11:59 p. m., hora Colombia.
-
-## Equipo de trabajo
-
-| Integrante | GitHub | Correo institucional |
-|---|---|---|
+| Integrante  | GitHub | Correo institucional |
+| --- | --- | --- |
 | Daniela Mesa | [@daniela-mesa](https://github.com/daniela-mesa) | d.mesam2@uniandes.edu.co |
 | Jhon Jairo Rincón | [@jrinconc23](https://github.com/jrinconc23) | j.rinconc23@uniandes.edu.co |
-| Yoimar Moreno Bertel | [@yoimar-uniandes](https://github.com/yoimar-uniandes) | y.morenob2@uniandes.edu.co |
-| Manfred Ariel Martínez Bastos | [@ManfredAriel91122](https://github.com/ManfredAriel91122) | ma.martinezb123@uniandes.edu.co |
-
-## Organización del equipo
-
-- Franja de reunión de los lunes: por definir.
-- Duración: mínimo una hora, con todos los integrantes.
-- Lugar o medio de reunión: por definir.
-
-[Consultar contrato y reglas de trabajo](Contrato-del-equipo)
-
-## Planeación de los sprints de desarrollo
-
-La siguiente distribución es una propuesta que deberá validarse
-con la estimación y la capacidad del equipo.
-
-| Sprint | Historias | Meta |
-|---|---|---|
-| Sprint 1 | HU01 y HU02 | Consultar el catálogo y el detalle de álbumes. |
-| Sprint 2 | HU03, HU04 y HU05 | Consultar artistas, su detalle y el listado de coleccionistas. Alcanzar cinco HU terminadas. |
-| Sprint 3 | HU06, HU07 y HU08 | Consultar el detalle de coleccionistas, crear álbumes y asociar tracks. Completar las ocho HU. |
-
-[Consultar backlog, estimaciones y tareas](Backlog)
-
-## Productos de Inception
-
-- Repositorio público con la estructura de trabajo acordada.
-- Wiki con secciones para Inception y los tres sprints.
-- Backlog de HU01–HU08 con puntos, tareas y distribución por sprint.
-- Tres milestones con sus fechas de cierre.
-- Tablero con las columnas TO-DO, Diseño, Implementación,
-  Integración, Pruebas y Done.
-- Issues por tarea, asignados a integrantes y milestones.
-- Prototipo navegable de media fidelidad de las ocho HU.
-- Contrato y reglas de trabajo del equipo.
-- Evidencias de las reuniones de las semanas 1 y 2.
-- Registro de los ajustes realizados a partir de la retroalimentación.
-
-## Enlaces de trabajo
-
-- Tablero del proyecto: pendiente.
-- Prototipo UX/UI: pendiente.
-- Milestone Sprint 1: pendiente.
-- Milestone Sprint 2: pendiente.
-- Milestone Sprint 3: pendiente.
-
-## Evidencias de reuniones
-
-| Semana | Fecha de reunión | Evidencia |
-|---|---|---|
-| 1 | Por definir | Pendiente |
-| 2 | Por definir | Pendiente |
-
-## Retroalimentación y ajustes
-
-| Comentario recibido | Acción acordada | Responsable | Estado |
-|---|---|---|---|
-| Pendiente de recibir retroalimentación | — | — | — |
+| Yoimar Moreno Bertel |  [@yoimar-uniandes](https://github.com/yoimar-uniandes) | y.morenob2@uniandes.edu.co |
+| Manfred Ariel Martínez Bastos |[@ManfredAriel91122](https://github.com/ManfredAriel91122) | ma.martinezb123@uniandes.edu.co |
