@@ -1,7 +1,7 @@
 #### App Vinilos
 
 * [Home](Home)
-* [Acuerdos de Equipo](Acuerdos-de-equipo)
+* [Acuerdos de Equipo](Acuerdos-de-Equipo)
 ---
 #### Iteraciones
 
