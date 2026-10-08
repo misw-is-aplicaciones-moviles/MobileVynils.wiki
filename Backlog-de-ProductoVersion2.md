@@ -182,20 +182,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 
 <br>
 
-### Pruebas y cierre del Sprint 1
-
-| ID | Tarea | Responsable |
-|---|---|---|
-| S1-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 1 |
-| S1-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 2 |
-| S1-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 3 |
-| S1-C4 | Reporte de defectos encontrados | Integrante 2 |
-| S1-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 3 |
-| S1-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 1 |
-| S1-C7 | Retrospectiva del sprint | Integrante 4 |
-
-<br>
-<br>
 
 ## Sprint 2 · HU03, HU04, HU05 y HU06 (18 puntos)
 
@@ -408,20 +394,7 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 
 <br>
 
-### Pruebas y cierre del Sprint 3
 
-| ID | Tarea | Responsable |
-|---|---|---|
-| S3-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 2 |
-| S3-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 3 |
-| S3-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 4 |
-| S3-C4 | Reporte de defectos encontrados | Integrante 1 |
-| S3-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 2 |
-| S3-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 3 |
-| S3-C7 | Retrospectiva del sprint | Integrante 1 |
-
-<br>
-<br>
 
 ## Backlog alterno
 
