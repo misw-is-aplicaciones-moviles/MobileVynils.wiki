@@ -125,17 +125,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 | HU08-05 | Pruebas E2E: agregar un track y verlo en la lista; casos CP-HU08 | Integrante 1 |
 | HU08-06 | Pruebas de API de `POST /albums/:albumId/tracks`, incluido álbum inexistente | Integrante 3 |
 
-### Pruebas y cierre del Sprint 1
-
-| ID | Tarea | Responsable |
-|---|---|---|
-| S1-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 1 |
-| S1-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 2 |
-| S1-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 3 |
-| S1-C4 | Reporte de defectos encontrados | Integrante 2 |
-| S1-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 3 |
-| S1-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 1 |
-| S1-C7 | Retrospectiva del sprint | Integrante 4 |
 
 ---
 
@@ -209,17 +198,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 | HU06-05 | Pruebas E2E: detalle con favoritos y álbumes; casos CP-HU06 | Integrante 2 |
 | HU06-06 | Pruebas de API de `GET /collectors/:id` y `GET /collectors/:id/albums` | Integrante 1 |
 
-### Pruebas y cierre del Sprint 2
-
-| ID | Tarea | Responsable |
-|---|---|---|
-| S2-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 4 |
-| S2-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 1 |
-| S2-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 2 |
-| S2-C4 | Reporte de defectos encontrados | Integrante 3 |
-| S2-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 1 |
-| S2-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 2 |
-| S2-C7 | Retrospectiva del sprint | Integrante 3 |
 
 ---
 
@@ -293,17 +271,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 | HU10-05 | Pruebas E2E: agregar un favorito y verlo en el detalle; casos CP-HU10 | Integrante 4 |
 | HU10-06 | Pruebas de API de los dos endpoints, incluido qué responde al repetir un favorito | Integrante 2 |
 
-### Pruebas y cierre del Sprint 3
-
-| ID | Tarea | Responsable |
-|---|---|---|
-| S3-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 2 |
-| S3-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 3 |
-| S3-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 4 |
-| S3-C4 | Reporte de defectos encontrados | Integrante 1 |
-| S3-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 2 |
-| S3-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 3 |
-| S3-C7 | Retrospectiva del sprint | Integrante 1 |
 
 ---
 
