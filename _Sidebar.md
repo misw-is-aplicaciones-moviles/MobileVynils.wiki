@@ -1,9 +1,9 @@
-#### App Vinilos
+## App Vinilos
 
 * [Home](Home)
 * [Acuerdos de Equipo](Acuerdos-de-Equipo)
----
-#### Iteraciones
+
+## Iteraciones
 
 * [Inception](Inception)
   * [Backlog](Backlog)
