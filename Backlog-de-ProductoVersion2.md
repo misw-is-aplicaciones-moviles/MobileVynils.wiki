@@ -408,8 +408,3 @@ Estas historias no forman parte del compromiso. Se pasan al tablero, en este ord
 
 <br>
 <br>
-
-## Pendientes
-
-- Fechas de inicio y cierre de cada sprint (milestones).
-- Reemplazar Integrante 1, 2, 3 y 4 por los nombres de los integrantes.
