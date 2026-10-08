@@ -16,16 +16,13 @@
 | 10 | HU15 | Agregar un álbum a un artista | Extras | 3 | Sprint 3 |
 | 11 | HU12 | Agregar músicos a una banda | Extras | 3 | Sprint 3 |
 | 12 | HU10 | Agregar artistas favoritos | Extras | 3 | Sprint 3 |
-| 13 | HU13 | Crear premios | Extras | 3 | Sprint 3 |
-| 14 | HU14 | Agregar un premio a un artista | Extras | 5 | Sprint 3 |
-| 15 | HU11 | Agregar álbum a coleccionista | Extras | 5 | Sprint 3 |
 
 | Sprint | Historias | Puntos | Acumulado de historias |
 |---|---|---|---|
 | Sprint 1 | HU01, HU02, HU07, HU08 | 19 | 4 |
 | Sprint 2 | HU03, HU04, HU05, HU06 | 18 | 8 (MVP completo) |
-| Sprint 3 | HU09, HU15, HU12, HU10, HU13, HU14, HU11 | 27 | 15 |
-| **Total** | 15 historias | **64** | |
+| Sprint 3 | HU09, HU15, HU12, HU10 | 14 | 12 |
+| **Total** | 12 historias | **51** | |
 
 ## Transversales del Sprint 1 (no son historias, se incluyen en HU01)
 
@@ -210,7 +207,18 @@ Como coleccionista quiero agregar mis artistas favoritos para que los demás usu
 - [ ] Integración: PR a `develop`.
 - [ ] Pruebas: unitarias del ViewModel; E2E de agregar favorito y verlo en el detalle; casos CP-HU10.
 
-## HU13 · Crear premios
+## Backlog alterno (historias opcionales)
+
+HU13, HU14 y HU11 quedan fuera del compromiso de los sprints. Se toman solo si el Sprint 3 avanza según lo planeado, en este orden, y se mueven al tablero como issues cuando el equipo lo decida. HU14 depende de HU13 (o de que existan premios en el backend) y HU11 requiere acordar con el profesor la interpretación de vender o intercambiar.
+
+| Orden | HU | Nombre | Bloque | Puntos |
+|---|---|---|---|---|
+| A1 | HU13 | Crear premios | Opcional | 3 |
+| A2 | HU14 | Agregar un premio a un artista | Opcional | 5 |
+| A3 | HU11 | Agregar álbum a coleccionista | Opcional | 5 |
+| **Total** | 3 historias | | | **13** |
+
+### HU13 · Crear premios
 
 Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas.
 
@@ -224,7 +232,7 @@ Como coleccionista quiero crear nuevos premios para poder asociarlos a los artis
 - [ ] Integración: PR a `develop`.
 - [ ] Pruebas: unitarias de validación; E2E de crear premio y verlo en el selector; casos CP-HU13.
 
-## HU14 · Agregar un premio a un artista
+### HU14 · Agregar un premio a un artista
 
 Como coleccionista quiero agregar un premio a un artista para actualizar su información.
 
@@ -238,7 +246,7 @@ Como coleccionista quiero agregar un premio a un artista para actualizar su info
 - [ ] Integración: PR a `develop`.
 - [ ] Pruebas: unitarias del ViewModel con y sin fecha; E2E de asociar premio; casos CP-HU14.
 
-## HU11 · Agregar álbum a coleccionista
+### HU11 · Agregar álbum a coleccionista
 
 Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.
 
