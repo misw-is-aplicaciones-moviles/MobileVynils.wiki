@@ -1,259 +1,306 @@
-## Orden, estimación y sprint
+## 1. Resumen
 
-| Orden | HU | Nombre | Bloque | Puntos | Sprint propuesto |
-|---|---|---|---|---|---|
-| 1 | HU01 | Consultar catálogo de álbumes | Álbumes (lectura) | 8 | Sprint 1 |
-| 2 | HU02 | Consultar el detalle de un álbum | Álbumes (lectura) | 3 | Sprint 1 |
-| 3 | HU07 | Crear un álbum | Álbumes (escritura) | 5 | Sprint 1 |
-| 4 | HU08 | Asociar tracks con un álbum | Álbumes (escritura) | 3 | Sprint 1 |
-| 5 | HU03 | Consultar el listado de artistas | Artistas | 5 | Sprint 2 |
-| 6 | HU04 | Consultar el detalle de un artista | Artistas | 5 | Sprint 2 |
-| 7 | HU05 | Consultar el listado de coleccionistas | Coleccionistas | 3 | Sprint 2 |
-| 8 | HU06 | Consultar el detalle de un coleccionista | Coleccionistas | 5 | Sprint 2 |
-| 9 | HU09 | Comentar un álbum | Extras | 5 | Sprint 3 |
-| 10 | HU15 | Agregar un álbum a un artista | Extras | 3 | Sprint 3 |
-| 11 | HU12 | Agregar músicos a una banda | Extras | 3 | Sprint 3 |
-| 12 | HU10 | Agregar artistas favoritos | Extras | 3 | Sprint 3 |
+El backlog de App Vinilos contiene las historias HU01 a HU08, que forman el MVP, y cuatro historias extra (HU09, HU15, HU12 y HU10). Son 12 historias que suman 48 puntos y se distribuyen en tres sprints de dos semanas, con 4 historias por sprint: el MVP queda completo al cierre del Sprint 2 y el Sprint 3 se dedica a las historias extra. Las historias HU13, HU14 y HU11 quedan como backlog alterno, que se toma solo si el avance lo permite.
 
-| Sprint | Historias | Puntos | Acumulado de historias |
+
+## 2. Historias, estimación y sprint
+
+Estimación en puntos de historia con escala Fibonacci (1, 2, 3, 5, 8). La referencia es HU08 (3 puntos).
+
+| Prioridad | HU | Historia | Puntos | Sprint |
+|---|---|---|---|---|
+| 1 | HU01 | Consultar catálogo de álbumes | 5 | 1 |
+| 2 | HU02 | Consultar el detalle de un álbum | 3 | 1 |
+| 3 | HU07 | Crear un álbum | 5 | 1 |
+| 4 | HU08 | Asociar tracks con un álbum | 3 | 1 |
+| 5 | HU03 | Consultar el listado de artistas | 5 | 2 |
+| 6 | HU04 | Consultar el detalle de un artista | 5 | 2 |
+| 7 | HU05 | Consultar el listado de coleccionistas | 3 | 2 |
+| 8 | HU06 | Consultar el detalle de un coleccionista | 5 | 2 |
+| 9 | HU09 | Comentar un álbum | 5 | 3 |
+| 10 | HU15 | Agregar un álbum a un artista | 3 | 3 |
+| 11 | HU12 | Agregar músicos a una banda | 3 | 3 |
+| 12 | HU10 | Agregar artistas favoritos a un coleccionista | 3 | 3 |
+
+
+
+| Sprint | Historias | Puntos | Historias acumuladas |
 |---|---|---|---|
-| Sprint 1 | HU01, HU02, HU07, HU08 | 19 | 4 |
-| Sprint 2 | HU03, HU04, HU05, HU06 | 18 | 8 (MVP completo) |
-| Sprint 3 | HU09, HU15, HU12, HU10 | 14 | 12 |
-| **Total** | 12 historias | **51** | |
+| 1 | HU01, HU02, HU07, HU08 | 16 | 4 |
+| 2 | HU03, HU04, HU05, HU06 | 18 | 8 (MVP completo) |
+| 3 | HU09, HU15, HU12, HU10 | 14 | 12 |
+| **Total** | **12 historias** | **48** | |
 
-## Transversales del Sprint 1 (no son historias, se incluyen en HU01)
 
-- [ ] Configurar Retrofit con kotlinx.serialization, cliente OkHttp y `BASE_URL` por variante.
-- [ ] Configurar Room (`VinilosDatabase`) como fuente única de verdad y Hilt para la inyección.
-- [ ] Navegación con `NavigationBar` de tres pestañas (Álbumes, Artistas, Coleccionistas) y rutas tipadas.
-- [ ] Componentes compartidos: barra superior, tarjeta de lista, estados de carga, error y vacío.
-- [ ] Estrategia de pruebas, inventario de casos de prueba y runner de pruebas E2E.
+## 3. Tipos de tarea
 
-## HU01 · Consultar catálogo de álbumes
+Cada historia se divide en seis tareas; cada tarea es un issue del tablero.
+
+| Tipo | Qué incluye |
+|---|---|
+| Diseño técnico | Diagrama de clases o componentes y flujo de datos de la funcionalidad |
+| Datos | DTO, endpoint, Service Adapter, entidad y DAO de Room, Repository |
+| UI | ViewModel, pantalla según el prototipo y navegación |
+| Pruebas unitarias | ViewModel, Repository, validaciones y mappers |
+| Pruebas E2E | Flujos de la historia en la app, con sus casos en el inventario |
+| Pruebas de API | Verificación de los endpoints que usa la historia |
+
+---
+
+
+
+
+## Sprint 1 · HU01, HU02, HU07 y HU08 (16 puntos)
+
+### Tareas transversales
+
+| ID | Tarea | Responsable |
+|---|---|---|
+| TR-01 | Crear el proyecto Android, tema visual y navegación inferior con tres pestañas (Álbumes, Artistas, Coleccionistas) | Integrante 3 |
+| TR-02 | Capa de red base: cliente HTTP, URL base configurable, manejo de errores; backend corriendo en local con Docker | Integrante 2 |
+| TR-03 | Base de datos Room e inyección de dependencias | Integrante 1 |
+| TR-04 | Componentes compartidos: barra superior, tarjeta de lista, estados de carga, error y vacío | Integrante 4 |
+| TR-05 | Configurar el entorno de pruebas: unitarias, E2E y de API | Integrante 4 |
+
+### HU01 · Consultar catálogo de álbumes · 5 puntos
 
 Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan.
 
-**Estimación:** 8 puntos.
+**Endpoint:** `GET /albums`
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU01-01 | Diseño técnico del catálogo (clases y flujo de datos) | Diseño técnico | Integrante 1 |
+| HU01-02 | DTO, endpoint, Service Adapter, entidad, DAO y Repository de álbumes (Room como caché) | Datos | Integrante 1 |
+| HU01-03 | ViewModel con estado y reintento; pantalla de catálogo con carátula, nombre y artista; ruta al detalle | UI | Integrante 3 |
+| HU01-04 | Pruebas unitarias de ViewModel, Repository y mappers | Pruebas unitarias | Integrante 2 |
+| HU01-05 | Pruebas E2E: listado con red, sin red (caché) y con error; casos CP-HU01 | Pruebas E2E | Integrante 4 |
+| HU01-06 | Pruebas de API de `GET /albums` | Pruebas de API | Integrante 2 |
 
-- [ ] Diseño: pantalla de catálogo (grilla o lista de tarjetas con carátula, nombre y artista) con estados de carga, error, vacío y sin conexión.
-- [ ] Implementación: `AlbumDto` y `VinilosApi.getAlbums()`; `AlbumServiceAdapter`.
-- [ ] Implementación: `AlbumEntity`, `AlbumDao` y `AlbumRepository` (Room como caché, refresco desde la red).
-- [ ] Implementación: `AlbumListViewModel` con `UiState` y acción de reintento; `AlbumListScreen` con `LazyColumn` y carátulas con Coil.
-- [ ] Implementación: pestaña Álbumes en la barra inferior y ruta al detalle.
-- [ ] Integración: PR a `develop` con revisión y squash and merge.
-- [ ] Pruebas: unitarias de ViewModel, Repository y mappers; E2E de listado con red, sin red (caché) y con error; casos CP-HU01 en el inventario.
-
-## HU02 · Consultar el detalle de un álbum
+### HU02 · Consultar el detalle de un álbum · 3 puntos
 
 Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él.
 
-**Estimación:** 3 puntos.
+**Endpoint:** `GET /albums/:id` (incluye tracks, artistas y comentarios)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU02-01 | Diseño técnico del detalle de álbum | Diseño técnico | Integrante 2 |
+| HU02-02 | Consulta de un álbum en Service Adapter y Repository | Datos | Integrante 2 |
+| HU02-03 | ViewModel y pantalla de detalle (carátula, fecha, género, sello, descripción, tracks, comentarios); navegación desde el catálogo | UI | Integrante 1 |
+| HU02-04 | Pruebas unitarias del ViewModel (álbum existente e inexistente) | Pruebas unitarias | Integrante 4 |
+| HU02-05 | Pruebas E2E: navegación catálogo → detalle; casos CP-HU02 | Pruebas E2E | Integrante 3 |
+| HU02-06 | Pruebas de API de `GET /albums/:id`, incluido el caso de álbum inexistente | Pruebas de API | Integrante 4 |
 
-- [ ] Diseño: pantalla de detalle con carátula, nombre, artista, fecha, género, sello, descripción, lista de tracks y comentarios.
-- [ ] Implementación: `getAlbum(id)` en el Service Adapter y `observeAlbum(id)` en el Repository desde Room.
-- [ ] Implementación: `AlbumDetailViewModel` y `AlbumDetailScreen`; navegación desde la tarjeta del catálogo; enlace del intérprete al detalle de artista.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel (álbum existente e inexistente); E2E de navegación catálogo → detalle; casos CP-HU02.
-
-## HU07 · Crear un álbum
+### HU07 · Crear un álbum · 5 puntos
 
 Como coleccionista quiero agregar un álbum al listado.
 
-**Estimación:** 5 puntos.
+**Endpoint:** `POST /albums` (`genre`: Classical, Salsa, Rock, Folk · `recordLabel`: Sony Music, EMI, Discos Fuentes, Elektra, Fania Records)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU07-01 | Diseño técnico del formulario y su validación | Diseño técnico | Integrante 3 |
+| HU07-02 | Creación de álbum en API, Service Adapter y Repository; guardar la respuesta en Room | Datos | Integrante 3 |
+| HU07-03 | ViewModel con validación por campo; formulario con selector de fecha y listas de género y sello; botón "+" en el catálogo | UI | Integrante 4 |
+| HU07-04 | Pruebas unitarias de validaciones y ViewModel | Pruebas unitarias | Integrante 1 |
+| HU07-05 | Pruebas E2E: creación exitosa y errores por campo; casos CP-HU07 | Pruebas E2E | Integrante 2 |
+| HU07-06 | Pruebas de API de `POST /albums`: datos válidos, campos faltantes y valores fuera de las listas | Pruebas de API | Integrante 1 |
 
-- [ ] Diseño: formulario de creación (botón "+" en el catálogo) con selector de fecha y listas desplegables de género y sello; estados de validación y envío.
-- [ ] Implementación: `createAlbum` en API, Service Adapter y Repository (guardar la respuesta en Room).
-- [ ] Implementación: `CreateAlbumViewModel` con validación por campo (obligatorios, enumeraciones, fecha) y `CreateAlbumScreen`.
-- [ ] Implementación: visibilidad del botón solo en el rol coleccionista.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de validaciones y del ViewModel; E2E de creación exitosa y de errores por campo; casos CP-HU07.
-
-## HU08 · Asociar tracks con un álbum
+### HU08 · Asociar tracks con un álbum · 3 puntos
 
 Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo.
 
+**Endpoint:** `POST /albums/:albumId/tracks` (crea el track y lo asocia en un solo paso)
 
-**Estimación:** 3 puntos.
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU08-01 | Diseño técnico de la hoja "Agregar track" | Diseño técnico | Integrante 4 |
+| HU08-02 | Agregar track en API, Service Adapter y Repository; actualizar el álbum en Room | Datos | Integrante 4 |
+| HU08-03 | ViewModel y hoja inferior con nombre y duración (formato `mm:ss`) desde el detalle del álbum | UI | Integrante 2 |
+| HU08-04 | Pruebas unitarias de validación y ViewModel | Pruebas unitarias | Integrante 3 |
+| HU08-05 | Pruebas E2E: agregar un track y verlo en la lista; casos CP-HU08 | Pruebas E2E | Integrante 1 |
+| HU08-06 | Pruebas de API de `POST /albums/:albumId/tracks`, incluido álbum inexistente | Pruebas de API | Integrante 3 |
 
-**Tareas**
+### Pruebas y cierre del Sprint 1
 
-- [ ] Diseño: hoja inferior "Agregar track" desde el detalle del álbum con nombre y duración.
-- [ ] Implementación: `addTrack` en API, Service Adapter y Repository; actualización del álbum en Room.
-- [ ] Implementación: ViewModel y hoja de formulario con validación (obligatorios, formato de duración `mm:ss`).
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de validación y ViewModel; E2E de agregar track y verlo en la lista; casos CP-HU08.
+| ID | Tarea | Responsable |
+|---|---|---|
+| S1-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 1 |
+| S1-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 2 |
+| S1-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 3 |
+| S1-C4 | Reporte de defectos encontrados | Integrante 2 |
+| S1-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 3 |
+| S1-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 1 |
+| S1-C7 | Retrospectiva del sprint | Integrante 4 |
 
-## HU03 · Consultar el listado de artistas
+---
+
+## Sprint 2 · HU03, HU04, HU05 y HU06 (18 puntos)
+
+### HU03 · Consultar el listado de artistas · 5 puntos
 
 Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan.
 
-**Estimación:** 5 puntos.
+**Endpoints:** `GET /musicians` y `GET /bands` (no hay un endpoint único de artistas)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU03-01 | Diseño técnico de la unión de músicos y bandas en un modelo de artista con tipo | Diseño técnico | Integrante 1 |
+| HU03-02 | DTO de músico y banda, endpoints, Service Adapter que une las listas, entidad, DAO y Repository | Datos | Integrante 1 |
+| HU03-03 | ViewModel con filtro Todos / Músicos / Bandas y pantalla de lista en la pestaña Artistas | UI | Integrante 3 |
+| HU03-04 | Pruebas unitarias de la unión de listas y del filtro | Pruebas unitarias | Integrante 2 |
+| HU03-05 | Pruebas E2E: listado y filtro; casos CP-HU03 | Pruebas E2E | Integrante 4 |
+| HU03-06 | Pruebas de API de `GET /musicians` y `GET /bands` | Pruebas de API | Integrante 2 |
 
-- [ ] Diseño: lista de artistas con filtro Músicos / Bandas / Todos y tarjetas con imagen, nombre y tipo.
-- [ ] Implementación: `MusicianDto`, `BandDto`, endpoints y `ArtistServiceAdapter` que une ambas listas en el modelo `Artist` con su tipo.
-- [ ] Implementación: `ArtistEntity` con tipo, DAO y `ArtistRepository` (dos llamadas, una caché).
-- [ ] Implementación: `ArtistListViewModel` con filtro y `ArtistListScreen`; pestaña Artistas.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de la unión de listas y del filtro; E2E de listado y filtro; casos CP-HU03.
-
-## HU04 · Consultar el detalle de un artista
+### HU04 · Consultar el detalle de un artista · 5 puntos
 
 Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él.
 
-**Estimación:** 5 puntos.
+**Endpoints:** `GET /musicians/:id` y `GET /bands/:id`
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU04-01 | Diseño técnico del detalle con sus dos variantes (músico y banda) | Diseño técnico | Integrante 2 |
+| HU04-02 | Consulta de músico y de banda en API, Service Adapter y Repository | Datos | Integrante 2 |
+| HU04-03 | ViewModel y pantalla de detalle (foto, descripción, fecha, álbumes; integrantes en bandas); navegación desde la lista y desde el detalle de álbum | UI | Integrante 1 |
+| HU04-04 | Pruebas unitarias del ViewModel por tipo de artista | Pruebas unitarias | Integrante 4 |
+| HU04-05 | Pruebas E2E: detalle de músico y de banda; casos CP-HU04 | Pruebas E2E | Integrante 3 |
+| HU04-06 | Pruebas de API de `GET /musicians/:id` y `GET /bands/:id` | Pruebas de API | Integrante 4 |
 
-- [ ] Diseño: detalle de músico (foto, descripción, fecha de nacimiento, álbumes) y de banda (igual, más integrantes); espacio para los botones de HU12, HU14 y HU15.
-- [ ] Implementación: `getMusician(id)` y `getBand(id)` en API y Service Adapter; `observeArtist(id, type)` en el Repository.
-- [ ] Implementación: `ArtistDetailViewModel` y `ArtistDetailScreen` con ruta que lleva id y tipo; navegación desde la lista y desde el detalle de álbum.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel por tipo; E2E de detalle de músico y de banda; casos CP-HU04.
-
-## HU05 · Consultar el listado de coleccionistas
+### HU05 · Consultar el listado de coleccionistas · 3 puntos
 
 Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese.
 
-**Estimación:** 3 puntos.
+**Endpoint:** `GET /collectors` (los coleccionistas no tienen imagen)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU05-01 | Diseño técnico del listado de coleccionistas | Diseño técnico | Integrante 4 |
+| HU05-02 | DTO, endpoint, Service Adapter, entidad, DAO y Repository de coleccionistas | Datos | Integrante 4 |
+| HU05-03 | ViewModel y pantalla de lista con avatar de iniciales, nombre y correo, en la pestaña Coleccionistas | UI | Integrante 2 |
+| HU05-04 | Pruebas unitarias del ViewModel y mappers | Pruebas unitarias | Integrante 3 |
+| HU05-05 | Pruebas E2E del listado; casos CP-HU05 | Pruebas E2E | Integrante 1 |
+| HU05-06 | Pruebas de API de `GET /collectors` | Pruebas de API | Integrante 3 |
 
-- [ ] Diseño: lista de coleccionistas con avatar de iniciales, nombre y correo.
-- [ ] Implementación: `CollectorDto`, endpoint, `CollectorServiceAdapter`, `CollectorEntity`, DAO y `CollectorRepository`.
-- [ ] Implementación: `CollectorListViewModel` y `CollectorListScreen`; pestaña Coleccionistas.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel y mappers; E2E de listado; casos CP-HU05.
-
-## HU06 · Consultar el detalle de un coleccionista
+### HU06 · Consultar el detalle de un coleccionista · 5 puntos
 
 Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales.
 
-**Estimación:** 5 puntos.
+**Endpoints:** `GET /collectors/:id` y `GET /collectors/:id/albums` (el detalle no trae los datos del álbum anidados)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU06-01 | Diseño técnico de la combinación de las dos respuestas | Diseño técnico | Integrante 3 |
+| HU06-02 | Consulta del coleccionista y de sus álbumes en API y Service Adapter; Repository que combina ambas | Datos | Integrante 3 |
+| HU06-03 | ViewModel y pantalla de detalle: contacto, artistas favoritos y álbumes con precio y estado (Disponible / No disponible) | UI | Integrante 4 |
+| HU06-04 | Pruebas unitarias de la combinación de respuestas | Pruebas unitarias | Integrante 1 |
+| HU06-05 | Pruebas E2E: detalle con favoritos y álbumes; casos CP-HU06 | Pruebas E2E | Integrante 2 |
+| HU06-06 | Pruebas de API de `GET /collectors/:id` y `GET /collectors/:id/albums` | Pruebas de API | Integrante 1 |
 
-- [ ] Diseño: detalle con datos de contacto, sección de artistas favoritos y sección de álbumes con precio y estado ("Disponible / No disponible"); espacio para los botones de HU10 y HU11.
-- [ ] Implementación: `getCollector(id)` y `getCollectorAlbums(id)` en API y Service Adapter; `CollectorAlbumDto`; Repository que combina ambas respuestas.
-- [ ] Implementación: `CollectorDetailViewModel` y `CollectorDetailScreen`; navegación desde la lista.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de la combinación de respuestas; E2E de detalle con favoritos y álbumes; casos CP-HU06.
+### Pruebas y cierre del Sprint 2
 
-## HU09 · Comentar un álbum
+| ID | Tarea | Responsable |
+|---|---|---|
+| S2-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 4 |
+| S2-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 1 |
+| S2-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 2 |
+| S2-C4 | Reporte de defectos encontrados | Integrante 3 |
+| S2-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 1 |
+| S2-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 2 |
+| S2-C7 | Retrospectiva del sprint | Integrante 3 |
+
+---
+
+## Sprint 3 · HU09, HU15, HU12 y HU10 (14 puntos)
+
+### HU09 · Comentar un álbum · 5 puntos (extra comprometida)
 
 Como coleccionista quiero comentar un álbum para dar a conocer mi opinión.
 
+**Endpoint:** `POST /albums/:albumId/comments` (requiere `collector.id`; rating de 0 a 5)
 
-**Estimación:** 5 puntos.
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU09-01 | Diseño técnico: cómo se elige el coleccionista que comenta | Diseño técnico | Integrante 2 |
+| HU09-02 | Agregar comentario en API, Service Adapter y Repository; refrescar el álbum en Room | Datos | Integrante 2 |
+| HU09-03 | ViewModel con validación y hoja "Comentar" con coleccionista, estrellas y texto, desde el detalle del álbum | UI | Integrante 1 |
+| HU09-04 | Pruebas unitarias de validación (rating en rango, texto y coleccionista obligatorios) | Pruebas unitarias | Integrante 4 |
+| HU09-05 | Pruebas E2E: comentar y ver el comentario en el detalle; casos CP-HU09 | Pruebas E2E | Integrante 3 |
+| HU09-06 | Pruebas de API de `POST /albums/:albumId/comments`, incluidos coleccionista inexistente y rating fuera de rango | Pruebas de API | Integrante 4 |
 
-**Tareas**
-
-- [ ] Verificar en Postman la respuesta del endpoint y si el comentario trae el autor.
-- [ ] Diseño: hoja inferior "Comentar" desde el detalle del álbum con coleccionista, estrellas (0 a 5) y texto.
-- [ ] Implementación: `addComment` en API, Service Adapter y Repository; refresco del álbum en Room.
-- [ ] Implementación: ViewModel con validación (rating en rango, texto obligatorio, coleccionista elegido) y hoja de comentario; componente de estrellas accesible.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de validación; E2E de comentar y ver el comentario en el detalle; casos CP-HU09.
-
-## HU15 · Agregar un álbum a un artista
+### HU15 · Agregar un álbum a un artista · 3 puntos (extra comprometida)
 
 Como coleccionista quiero agregar un álbum a un artista para actualizar su información.
 
-**Estimación:** 3 puntos.
+**Endpoints:** `POST /musicians/:id/albums/:albumId` y `POST /bands/:id/albums/:albumId`
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU15-01 | Diseño técnico del selector reutilizable de álbumes | Diseño técnico | Integrante 3 |
+| HU15-02 | Asociar álbum a artista en API, Service Adapter y Repository; refrescar el artista | Datos | Integrante 3 |
+| HU15-03 | Botón "Agregar álbum" en el detalle del artista y selector de álbumes (catálogo en modo elegir) | UI | Integrante 4 |
+| HU15-04 | Pruebas unitarias del ViewModel por tipo de artista | Pruebas unitarias | Integrante 1 |
+| HU15-05 | Pruebas E2E: asociar un álbum y verlo en el detalle; casos CP-HU15 | Pruebas E2E | Integrante 2 |
+| HU15-06 | Pruebas de API de los dos endpoints de asociación | Pruebas de API | Integrante 1 |
 
-- [ ] Diseño: botón "Agregar álbum" en el detalle del artista que abre el selector de álbumes (catálogo de HU01 en modo "elegir").
-- [ ] Implementación: componente genérico de selector reutilizable (lista existente en modo selección) para HU10, HU11, HU12, HU14 y HU15.
-- [ ] Implementación: `addAlbumToArtist(type, artistId, albumId)` en API, Service Adapter y Repository; refresco del artista.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel por tipo; E2E de asociar un álbum y verlo en el detalle; casos CP-HU15.
-
-## HU12 · Agregar músicos a una banda
+### HU12 · Agregar músicos a una banda · 3 puntos (extra comprometida)
 
 Como coleccionista quiero agregar músicos a una banda para actualizar su información.
 
-**Estimación:** 3 puntos.
+**Endpoint:** `POST /bands/:bandId/musicians/:musicianId` (un músico solo puede pertenecer a una banda)
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU12-01 | Diseño técnico: reutilizar el selector con la lista de músicos | Diseño técnico | Integrante 4 |
+| HU12-02 | Agregar músico a banda en API, Service Adapter y Repository; refrescar la banda y el músico | Datos | Integrante 4 |
+| HU12-03 | Botón "Agregar integrante" en el detalle de banda, selector de músicos y aviso si el músico ya pertenece a otra banda | UI | Integrante 2 |
+| HU12-04 | Pruebas unitarias del ViewModel | Pruebas unitarias | Integrante 3 |
+| HU12-05 | Pruebas E2E: agregar un integrante y verlo en el detalle de la banda; casos CP-HU12 | Pruebas E2E | Integrante 1 |
+| HU12-06 | Pruebas de API de `POST /bands/:bandId/musicians/:musicianId`, incluidos banda y músico inexistentes | Pruebas de API | Integrante 3 |
 
-- [ ] Diseño: botón "Agregar integrante" en el detalle de banda que abre el selector de músicos (lista de artistas filtrada a músicos).
-- [ ] Implementación: `addMusicianToBand(bandId, musicianId)` en API, Service Adapter y Repository; refresco de la banda y del músico.
-- [ ] Implementación: aviso en la UI cuando el músico ya pertenece a otra banda.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel; E2E de agregar integrante; casos CP-HU12.
-
-## HU10 · Agregar artistas favoritos
+### HU10 · Agregar artistas favoritos a un coleccionista · 3 puntos (extra comprometida)
 
 Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales.
 
-**Estimación:** 3 puntos.
+**Endpoints:** `POST /collectors/:collectorId/musicians/:musicianId` y `POST /collectors/:collectorId/bands/:bandId`
 
-**Tareas**
+| ID | Tarea | Tipo | Responsable |
+|---|---|---|---|
+| HU10-01 | Diseño técnico: reutilizar el selector con la lista de artistas | Diseño técnico | Integrante 1 |
+| HU10-02 | Agregar favorito en API, Service Adapter y Repository; refrescar los favoritos del coleccionista | Datos | Integrante 1 |
+| HU10-03 | Botón "Agregar favorito" en el detalle del coleccionista y selector de artistas | UI | Integrante 3 |
+| HU10-04 | Pruebas unitarias del ViewModel por tipo de artista | Pruebas unitarias | Integrante 2 |
+| HU10-05 | Pruebas E2E: agregar un favorito y verlo en el detalle; casos CP-HU10 | Pruebas E2E | Integrante 4 |
+| HU10-06 | Pruebas de API de los dos endpoints, incluido qué responde al repetir un favorito | Pruebas de API | Integrante 2 |
 
-- [ ] Verificar en Postman el comportamiento al repetir un favorito.
-- [ ] Diseño: botón "Agregar favorito" en el detalle del coleccionista que abre el selector de artistas.
-- [ ] Implementación: `addFavoritePerformer(collectorId, type, artistId)` en API, Service Adapter y Repository; refresco de favoritos.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel; E2E de agregar favorito y verlo en el detalle; casos CP-HU10.
+### Pruebas y cierre del Sprint 3
 
-## Backlog alterno (historias opcionales)
+| ID | Tarea | Responsable |
+|---|---|---|
+| S3-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 2 |
+| S3-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 3 |
+| S3-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 4 |
+| S3-C4 | Reporte de defectos encontrados | Integrante 1 |
+| S3-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 2 |
+| S3-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 3 |
+| S3-C7 | Retrospectiva del sprint | Integrante 1 |
 
-HU13, HU14 y HU11 quedan fuera del compromiso de los sprints. Se toman solo si el Sprint 3 avanza según lo planeado, en este orden, y se mueven al tablero como issues cuando el equipo lo decida. HU14 depende de HU13 (o de que existan premios en el backend) y HU11 requiere acordar con el profesor la interpretación de vender o intercambiar.
+---
 
-| Orden | HU | Nombre | Bloque | Puntos |
+## Backlog alterno
+
+Estas historias no forman parte del compromiso. Se pasan al tablero, en este orden, solo si el Sprint 3 avanza según lo planeado. Cada una se divide en las mismas seis tareas que las demás.
+
+| Orden | HU | Historia | Puntos | Nota |
 |---|---|---|---|---|
-| A1 | HU13 | Crear premios | Opcional | 3 |
-| A2 | HU14 | Agregar un premio a un artista | Opcional | 5 |
-| A3 | HU11 | Agregar álbum a coleccionista | Opcional | 5 |
-| **Total** | 3 historias | | | **13** |
+| A1 | HU13 | Crear premios | 3 | Solo tiene sentido junto con HU14 |
+| A2 | HU14 | Agregar un premio a un artista | 5 | Depende de HU13 o de premios existentes |
+| A3 | HU11 | Agregar un álbum a un coleccionista | 5 | El backend no distingue entre vender e intercambiar; acordar la interpretación con los tutores |
 
-### HU13 · Crear premios
+ 
 
-Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas.
 
-**Estimación:** 3 puntos.
 
-**Tareas**
 
-- [ ] Diseño: formulario "Nuevo premio" de tres campos (estructura de HU07), accesible desde el selector de premios.
-- [ ] Implementación: `PrizeDto`, `getPrizes()` y `createPrize()` en API y `PrizeServiceAdapter`; `PrizeRepository` (sin caché local o con caché simple).
-- [ ] Implementación: `CreatePrizeViewModel` con validación y pantalla de formulario.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de validación; E2E de crear premio y verlo en el selector; casos CP-HU13.
 
-### HU14 · Agregar un premio a un artista
-
-Como coleccionista quiero agregar un premio a un artista para actualizar su información.
-
-**Estimación:** 5 puntos.
-
-**Tareas**
-
-- [ ] Diseño: botón "Agregar premio" en el detalle del artista, selector de premios (lista de `GET /prizes`) con acceso a "Nuevo premio", y hoja inferior para la fecha de premiación opcional.
-- [ ] Implementación: `addPrizeToArtist(prizeId, type, artistId, premiationDate?)` en API, Service Adapter y Repository; refresco del artista.
-- [ ] Implementación: ViewModel y flujo selector → fecha → confirmación.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias del ViewModel con y sin fecha; E2E de asociar premio; casos CP-HU14.
-
-### HU11 · Agregar álbum a coleccionista
-
-Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.
-
-**Estimación:** 5 puntos.
-
-**Tareas**
-
-- [ ] Diseño: botón "Agregar álbum" en el detalle del coleccionista, selector de álbumes y formulario corto de precio y estado; edición de precio y estado desde la lista.
-- [ ] Implementación: `addCollectorAlbum` y `updateCollectorAlbum` en API, Service Adapter y Repository; refresco de los álbumes del coleccionista.
-- [ ] Implementación: ViewModel con validación (precio numérico positivo, estado) y pantallas.
-- [ ] Integración: PR a `develop`.
-- [ ] Pruebas: unitarias de validación y del ViewModel; E2E de agregar y editar un álbum del coleccionista; casos CP-HU11.
