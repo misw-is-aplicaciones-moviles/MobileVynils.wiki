@@ -156,7 +156,6 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 
 Como coleccionista quiero comentar un álbum para dar a conocer mi opinión.
 
-**Decisión de equipo pendiente:** quién comenta, dado que no hay login: selector de coleccionista dentro de la hoja o un "usuario actual" configurable.
 
 **Estimación:** 5 puntos.
 
@@ -242,8 +241,6 @@ Como coleccionista quiero agregar un premio a un artista para actualizar su info
 ## HU11 · Agregar álbum a coleccionista
 
 Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.
-
-**Decisión de equipo pendiente:** acordar con el profesor la interpretación de vender o intercambiar; en pantalla el estado se muestra como "Disponible / No disponible".
 
 **Estimación:** 5 puntos.
 
