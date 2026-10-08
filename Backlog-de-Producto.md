@@ -1,5 +1,3 @@
-# Backlog de producto
-
 ## Orden, estimación y sprint
 
 | Orden | HU | Nombre | Bloque | Puntos | Sprint propuesto |
