@@ -280,20 +280,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 
 <br>
 
-### Pruebas y cierre del Sprint 2
-
-| ID | Tarea | Responsable |
-|---|---|---|
-| S2-C1 | Estrategia de pruebas del sprint e inventario de casos | Integrante 4 |
-| S2-C2 | Pruebas de reconocimiento (exploración automática de la app) | Integrante 1 |
-| S2-C3 | Pruebas de fragmentación en varios dispositivos y versiones de Android; paso de `develop` a `release` | Integrante 2 |
-| S2-C4 | Reporte de defectos encontrados | Integrante 3 |
-| S2-C5 | Generar el APK y actualizar el README con instrucciones de instalación | Integrante 1 |
-| S2-C6 | Documentación de diseño y arquitectura en la wiki | Integrante 2 |
-| S2-C7 | Retrospectiva del sprint | Integrante 3 |
-
-<br>
-<br>
 
 ## Sprint 3 · HU09, HU15, HU12 y HU10 (14 puntos)
 
