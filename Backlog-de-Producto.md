@@ -52,7 +52,6 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero.
 
 ## Sprint 1 · HU01, HU02, HU07 y HU08 (16 puntos)
 
-### Tareas transversales
 
 | ID | Tarea | Responsable |
 |---|---|---|
