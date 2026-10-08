@@ -3,7 +3,7 @@
 
 El equipo contará con reuniones periódicas para coordinar actividades, revisar avances, resolver bloqueos y asegurar el cumplimiento de los objetivos de cada sprint.
 
-### Horarios de reunión
+#### Horarios de reunión
 
 | Día | Horario | Propósito | Modalidad |
 |---|---|---|---|
@@ -11,7 +11,7 @@ El equipo contará con reuniones periódicas para coordinar actividades, revisar
 | Miercoles | 20:00 | Desarrollo colaborativo y resolución de dudas | Virtual |
 | Viernes | 20:00 | Revisión de avances e integración/Entrega | Virtual |
 
-### Acuerdos para las reuniones
+####  Acuerdos para las reuniones
 
 - Respetar los horarios de inicio y finalización.
 - Definir los temas a tratar antes de cada reunión.
@@ -25,14 +25,14 @@ El equipo contará con reuniones periódicas para coordinar actividades, revisar
 
 ## 2. Reglas de trabajo del equipo
 
-### Comunicación
+#### Comunicación
 
 - **Canal principal:** Slack será el medio de comunicación oficial del equipo.
 - **Transparencia:** Informar oportunamente sobre dificultades, bloqueos o retrasos.
 - **Respeto:** Mantener una comunicación clara, respetuosa y constructiva.
 - **Comunicación asincrónica:** Priorizar mensajes en Slack para dudas o decisiones que no requieran una reunión.
 
-### Gestión de tareas
+#### Gestión de tareas
 
 - **Asignación:** Cada tarea deberá tener un responsable definido.
 - **Seguimiento:** Utilizar GitHub Issues y el tablero del proyecto para gestionar las actividades.
@@ -40,7 +40,7 @@ El equipo contará con reuniones periódicas para coordinar actividades, revisar
 - **Actualización:** Mantener actualizado el estado de las tareas.
 - **Bloqueos:** Comunicar los impedimentos tan pronto como sean identificados.
 
-### Desarrollo y control de versiones
+####  Desarrollo y control de versiones
 
 - Crear ramas independientes para desarrollar funcionalidades.
 - Utilizar Pull Requests para integrar los cambios.
@@ -49,7 +49,7 @@ El equipo contará con reuniones periódicas para coordinar actividades, revisar
 - Evitar realizar modificaciones directamente sobre la rama principal.
 - Probar las funcionalidades antes de solicitar su integración.
 
-### Responsabilidad y colaboración
+#### Responsabilidad y colaboración
 
 - Cumplir con los compromisos y fechas acordadas.
 - Informar anticipadamente si una tarea no puede completarse a tiempo.
