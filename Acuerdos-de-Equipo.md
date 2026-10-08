@@ -1,5 +1,4 @@
-# Reuniones y Acuerdos de Trabajo – App Vinilos
-
+ 
 ## 1. Reuniones del equipo
 
 El equipo contará con reuniones periódicas para coordinar actividades, revisar avances, resolver bloqueos y asegurar el cumplimiento de los objetivos de cada sprint.
