@@ -32,20 +32,19 @@ al repositorio, a más tardar a las 11:59 p. m., hora Colombia.
 - Duración: mínimo una hora, con todos los integrantes.
 - Lugar o medio de reunión: por definir.
 
-[Consultar contrato y reglas de trabajo](Contrato-del-equipo)
+[Consultar acuerdos y reglas de trabajo](Acuerdos-de-Equipo)
 
 ## Planeación de los sprints de desarrollo
 
-La siguiente distribución es una propuesta que deberá validarse
-con la estimación y la capacidad del equipo.
+La distribución corresponde al [backlog de producto](Backlog-de-Producto). Cada sprint tiene una página con sus historias, tareas y milestone.
 
-| Sprint | Historias | Meta |
-|---|---|---|
-| Sprint 1 | HU01 y HU02 | Consultar el catálogo y el detalle de álbumes. |
-| Sprint 2 | HU03, HU04 y HU05 | Consultar artistas, su detalle y el listado de coleccionistas. Alcanzar cinco HU terminadas. |
-| Sprint 3 | HU06, HU07 y HU08 | Consultar el detalle de coleccionistas, crear álbumes y asociar tracks. Completar las ocho HU. |
+| Sprint | Historias | Puntos | Meta |
+|---|---|---|---|
+| [Sprint 1](Sprint-1) | HU01, HU02, HU07 y HU08 | 16 | Consultar y crear álbumes; agregar tracks. |
+| [Sprint 2](Sprint-2) | HU03, HU04, HU05 y HU06 | 18 | Consultar artistas y coleccionistas; completar las ocho HU del MVP. |
+| [Sprint 3](Sprint-3) | HU09, HU15, HU12 y HU10 | 14 | Incorporar comentarios y asociaciones de gestión musical. |
 
-[Consultar backlog, estimaciones y tareas](Backlog)
+[Consultar backlog, estimaciones y tareas](Backlog-de-Producto)
 
 ## Productos de Inception
 
@@ -63,11 +62,23 @@ con la estimación y la capacidad del equipo.
 
 ## Enlaces de trabajo
 
+### Repositorio, tablero e issues
+
+- Repositorio del proyecto: pendiente de enlazar.
 - Tablero del proyecto: pendiente.
+- Issues por tarea: pendiente de enlazar.
+
+### Prototipo UX/UI
+
 - Prototipo UX/UI: pendiente.
-- Milestone Sprint 1: pendiente.
-- Milestone Sprint 2: pendiente.
-- Milestone Sprint 3: pendiente.
+
+### Milestones y fechas de cierre
+
+- [Milestone Sprint 1: Catálogo y gestión de álbumes](MILESTONE_1). Enlace a GitHub pendiente.
+- [Milestone Sprint 2: Artistas y coleccionistas](MILESTONE_2). Enlace a GitHub pendiente.
+- [Milestone Sprint 3: Gestión musical adicional](MILESTONE_3). Enlace a GitHub pendiente.
+
+Las fechas de cierre están pendientes de registrar.
 
 ## Evidencias de reuniones
 
