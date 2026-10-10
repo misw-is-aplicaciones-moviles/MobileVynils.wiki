@@ -12,7 +12,7 @@ Permitir consultar el catálogo y el detalle de álbumes, crear un álbum y agre
 | Historias incluidas | [HU01](HU01), [HU02](HU02), [HU07](HU07), [HU08](HU08) |
 | Estimación | 16 puntos |
 | Fecha de cierre | Por definir |
-| Milestone en GitHub | Pendiente de enlazar |
+| Milestone en GitHub |  https://github.com/misw-is-aplicaciones-moviles/MobileVynils/milestone/1  |
 
 ## Resultado esperado
 
