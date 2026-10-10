@@ -10,7 +10,7 @@ Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar
 |---|---|
 | Sprint | [Sprint 2](Sprint-2) |
 | Historias incluidas | [HU03](HU03), [HU04](HU04), [HU05](HU05), [HU06](HU06) |
-| Estimación | 18 puntos |
+| Estimación | 16 puntos |
 | Fecha de cierre | Noviembre 15, 2026 |
 | Milestone en GitHub |  https://github.com/misw-is-aplicaciones-moviles/MobileVynils/milestone/2 |
 

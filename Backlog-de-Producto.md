@@ -2,7 +2,7 @@
 
 ## Resumen
 
-El backlog de App Vinilos contiene las historias HU01 a HU08, que forman el MVP, y cuatro historias extra (HU09, HU15, HU12 y HU10). Son 12 historias que suman 48 puntos y se distribuyen en tres sprints de dos semanas, con 4 historias por sprint: el MVP queda completo al cierre del Sprint 2 y el Sprint 3 se dedica a las historias extra. Las historias HU13, HU14 y HU11 quedan como backlog alterno, que se toma solo si el avance lo permite.
+El backlog de App Vinilos contiene las historias HU01 a HU08, que forman el MVP, y cuatro historias extra (HU09, HU15, HU12 y HU10). Son 12 historias que suman 46 puntos y se distribuyen en tres sprints de dos semanas, con 4 historias por sprint: el MVP queda completo al cierre del Sprint 2 y el Sprint 3 se dedica a las historias extra. Las historias HU13, HU14 y HU11 quedan como backlog alterno, que se toma solo si el avance lo permite.
 
 ## Historias, estimación y sprint
 
@@ -28,9 +28,9 @@ Estimación en puntos de historia con escala Fibonacci (1, 2, 3, 5, 8). La refer
 | Sprint | Historias | Puntos | Historias acumuladas |
 |---|---|---|---|
 | 1 | [HU01](HU01), [HU02](HU02), [HU07](HU07), [HU08](HU08) | 16 | 4 |
-| 2 | [HU03](HU03), [HU04](HU04), [HU05](HU05), [HU06](HU06) | 18 | 8 (MVP completo) |
+| 2 | [HU03](HU03), [HU04](HU04), [HU05](HU05), [HU06](HU06) | 16 | 8 (MVP completo) |
 | 3 | [HU09](HU09), [HU15](HU15), [HU12](HU12), [HU10](HU10) | 14 | 12 |
-| **Total** | **12 historias** | **48** | |
+| **Total** | **12 historias** | **46** | |
 
 ## Tipos de tarea
 

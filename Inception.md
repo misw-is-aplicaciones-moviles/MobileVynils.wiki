@@ -41,7 +41,7 @@ La distribución corresponde al [backlog de producto](Backlog-de-Producto). Cada
 | Sprint | Historias | Puntos | Meta |
 |---|---|---|---|
 | [Sprint 1](Sprint-1) | HU01, HU02, HU07 y HU08 | 16 | Consultar y crear álbumes; agregar tracks. |
-| [Sprint 2](Sprint-2) | HU03, HU04, HU05 y HU06 | 18 | Consultar artistas y coleccionistas; completar las ocho HU del MVP. |
+| [Sprint 2](Sprint-2) | HU03, HU04, HU05 y HU06 | 16 | Consultar artistas y coleccionistas; completar las ocho HU del MVP. |
 | [Sprint 3](Sprint-3) | HU09, HU15, HU12 y HU10 | 14 | Incorporar comentarios y asociaciones de gestión musical. |
 
 [Consultar backlog, estimaciones y tareas](Backlog-de-Producto)
