@@ -11,8 +11,8 @@ Ampliar el MVP con comentarios de álbumes, asociación de álbumes a artistas, 
 | Sprint | [Sprint 3](Sprint-3) |
 | Historias incluidas | [HU09](HU09), [HU15](HU15), [HU12](HU12), [HU10](HU10) |
 | Estimación | 14 puntos |
-| Fecha de cierre | Por definir |
-| Milestone en GitHub | Pendiente de enlazar |
+| Fecha de cierre | Noviembre 28, 2026 |
+| Milestone en GitHub |  https://github.com/misw-is-aplicaciones-moviles/MobileVynils/milestone/3 |
 
 ## Resultado esperado
 
