@@ -12,12 +12,15 @@
 * [Inception](Inception)
   * [Backlog de Producto](Backlog-de-Producto)
 
-#### Desarrollo
-
+#### Desarrollo: Sprint 1
 * [Sprint 1 · Álbumes](Sprint-1)
   * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
+
+#### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
+
+#### Desarrollo: Sprint 3
 * [Sprint 3 · Gestión musical adicional](Sprint-3)
   * [Milestone: Gestión musical adicional](MILESTONE_3)
 
