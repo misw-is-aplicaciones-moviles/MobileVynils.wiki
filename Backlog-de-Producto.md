@@ -49,11 +49,12 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 
 | ID | Tarea | Responsable |
 |---|---|---|
-| TR-01 | Crear el proyecto Android, tema visual y navegación inferior con tres pestañas (Álbumes, Artistas, Coleccionistas) | Integrante 3 |
-| TR-02 | Capa de red base: cliente HTTP, URL base configurable, manejo de errores; backend corriendo en local con Docker | Integrante 2 |
-| TR-03 | Base de datos Room e inyección de dependencias | Integrante 1 |
-| TR-04 | Componentes compartidos: barra superior, tarjeta de lista, estados de carga, error y vacío | Integrante 4 |
-| TR-05 | Configurar el entorno de pruebas: unitarias, E2E y de API | Integrante 4 |
+| TR-01 | Crear el proyecto Android, tema visual y navegación inferior con tres pestañas (Álbumes, Artistas, Coleccionistas) | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| TR-02 | Capa de red base: cliente HTTP, URL base configurable, manejo de errores; backend corriendo en local con Docker | [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| TR-03 | Base de datos Room e inyección de dependencias | [@daniela-mesa](https://github.com/daniela-mesa) |
+| TR-04 | Componentes compartidos: barra superior, tarjeta de lista, estados de carga, error y vacío | [@jrinconc23](https://github.com/jrinconc23) |
+| TR-05 | Configurar el entorno de pruebas: unitarias, E2E y de API | [@daniela-mesa](https://github.com/daniela-mesa) |
+| TR-06 | Crear pantalla inicial de seleccion de rol | [@jrinconc23](https://github.com/jrinconc23) |
 
 ## Backlog alterno
 
