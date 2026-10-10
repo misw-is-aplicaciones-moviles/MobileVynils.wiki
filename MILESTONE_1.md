@@ -11,7 +11,7 @@ Permitir consultar el catálogo y el detalle de álbumes, crear un álbum y agre
 | Sprint | [Sprint 1](Sprint-1) |
 | Historias incluidas | [HU01](HU01), [HU02](HU02), [HU07](HU07), [HU08](HU08) |
 | Estimación | 16 puntos |
-| Fecha de cierre | Por definir |
+| Fecha de cierre | Noviembre 1, 2026 |
 | Milestone en GitHub |  https://github.com/misw-is-aplicaciones-moviles/MobileVynils/milestone/1  |
 
 ## Resultado esperado
