@@ -12,18 +12,18 @@ Estimación en puntos de historia con escala Fibonacci (1, 2, 3, 5, 8). La refer
 
 | Prioridad | HU | Historia | Puntos | Sprint | Responsable |
 |---|---|---|---|---|---|
-| 1 | [HU01](HU01) | Consultar catálogo de álbumes | 5 | 1 | |
-| 2 | [HU02](HU02) | Consultar el detalle de un álbum | 3 | 1 | |
-| 3 | [HU07](HU07) | Crear un álbum | 5 | 1 | |
-| 4 | [HU08](HU08) | Asociar tracks con un álbum | 3 | 1 | |
-| 5 | [HU03](HU03) | Consultar el listado de artistas | 5 | 2 | |
-| 6 | [HU04](HU04) | Consultar el detalle de un artista | 5 | 2 | |
-| 7 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 | |
-| 8 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 | |
-| 9 | [HU09](HU09) | Comentar un álbum | 5 | 3 | |
-| 10 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 | |
-| 11 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 | |
-| 12 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 | |
+| 1 | [HU01](HU01) | Consultar catálogo de álbumes | 5 | 1 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| 2 | [HU02](HU02) | Consultar el detalle de un álbum | 3 | 1 |  [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| 3 | [HU07](HU07) | Crear un álbum | 5 | 1 | [@daniela-mesa](https://github.com/daniela-mesa) |
+| 4 | [HU08](HU08) | Asociar tracks con un álbum | 3 | 1 | [@jrinconc23](https://github.com/jrinconc23) |
+| 5 | [HU03](HU03) | Consultar el listado de artistas | 3 | 2 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| 6 | [HU04](HU04) | Consultar el detalle de un artista | 5 | 2 | [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| 7 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 | [@daniela-mesa](https://github.com/daniela-mesa) |
+| 8 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 | [@jrinconc23](https://github.com/jrinconc23) |
+| 9 | [HU09](HU09) | Comentar un álbum | 5 | 3 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| 10 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 |  [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| 11 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 | [@daniela-mesa](https://github.com/daniela-mesa) |
+| 12 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 | [@jrinconc23](https://github.com/jrinconc23) |
 
 | Sprint | Historias | Puntos | Historias acumuladas |
 |---|---|---|---|
