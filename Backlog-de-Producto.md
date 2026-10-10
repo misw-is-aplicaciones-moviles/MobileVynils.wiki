@@ -10,20 +10,20 @@ Cada historia tiene su propia página con su descripción, endpoints, tareas y r
 
 Estimación en puntos de historia con escala Fibonacci (1, 2, 3, 5, 8). La referencia es HU08 (3 puntos).
 
-| Prioridad | HU | Historia | Puntos | Sprint |
-|---|---|---|---|---|
-| 1 | [HU01](HU01) | Consultar catálogo de álbumes | 5 | 1 |
-| 2 | [HU02](HU02) | Consultar el detalle de un álbum | 3 | 1 |
-| 3 | [HU07](HU07) | Crear un álbum | 5 | 1 |
-| 4 | [HU08](HU08) | Asociar tracks con un álbum | 3 | 1 |
-| 5 | [HU03](HU03) | Consultar el listado de artistas | 5 | 2 |
-| 6 | [HU04](HU04) | Consultar el detalle de un artista | 5 | 2 |
-| 7 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 |
-| 8 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 |
-| 9 | [HU09](HU09) | Comentar un álbum | 5 | 3 |
-| 10 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 |
-| 11 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 |
-| 12 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 |
+| Prioridad | HU | Historia | Puntos | Sprint | Responsable |
+|---|---|---|---|---|---|
+| 1 | [HU01](HU01) | Consultar catálogo de álbumes | 5 | 1 | |
+| 2 | [HU02](HU02) | Consultar el detalle de un álbum | 3 | 1 | |
+| 3 | [HU07](HU07) | Crear un álbum | 5 | 1 | |
+| 4 | [HU08](HU08) | Asociar tracks con un álbum | 3 | 1 | |
+| 5 | [HU03](HU03) | Consultar el listado de artistas | 5 | 2 | |
+| 6 | [HU04](HU04) | Consultar el detalle de un artista | 5 | 2 | |
+| 7 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 | |
+| 8 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 | |
+| 9 | [HU09](HU09) | Comentar un álbum | 5 | 3 | |
+| 10 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 | |
+| 11 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 | |
+| 12 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 | |
 
 | Sprint | Historias | Puntos | Historias acumuladas |
 |---|---|---|---|
