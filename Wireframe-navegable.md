@@ -3,8 +3,7 @@
 
 Wireframe navegable de **Vinilos** (Android, 360 × 800) hecho en Figma.
 
-- **Archivo:** [Vynils - wireframe (Figma)](https://www.figma.com/proto/UzH4jY0r8cDjkzI3VGEDA2/Vynils---Wireframe-navegable--Media-Fidelidad-?node-id=34-5379&p=f&t=1K6xsJnaJyraX3Lc-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=34%3A5379&show-proto-sidebar=1) 
-- **Cómo probarlo:** seleccionar el frame "Inicio · Selector de rol" y presionar *Present*.
+- **Archivo:** [Vynils - wireframe (Figma)](https://www.figma.com/proto/UzH4jY0r8cDjkzI3VGEDA2/Vynils---Wireframe-navegable--Media-Fidelidad-?node-id=34-5379&p=f&t=1K6xsJnaJyraX3Lc-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=34%3A5379&show-proto-sidebar=1)  
 
 ## Contenido
 
