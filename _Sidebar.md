@@ -11,7 +11,7 @@
 
 * [Inception](Inception)
   * [Backlog de Producto](Backlog-de-Producto)
-  * [Diseño: Wireframe navegable ](Wireframe-navegable)
+  * [Diseño UX/UI: Wireframe navegable ](Wireframe-navegable)
 
 #### Desarrollo: Sprint 1
 * [Sprint 1 · Álbumes](Sprint-1)
