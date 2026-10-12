@@ -26,3 +26,5 @@
   * [Milestone: Gestión musical adicional](MILESTONE_3)
 
 ---
+### Actas de reunión (Planeación: Lunes)
+* [Acta reunión semana 1](acta-reunión-semana-1)
