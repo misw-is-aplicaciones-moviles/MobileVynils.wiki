@@ -84,11 +84,11 @@ Las fechas de cierre están pendientes de registrar.
 
 | Semana | Fecha de reunión | Evidencia |
 |---|---|---|
-| 1 | Por definir | Pendiente |
-| 2 | Por definir | Pendiente |
+| 1 | 6 de octubre de 2026 | [Acta reunión semana 1](Acta-reunión-semana-1) |
+| 2 | 12 de octubre de 2026 | [Acta reunión semana 2](Acta-reunión-semana-2) |
 
 ## Retroalimentación y ajustes
 
 | Comentario recibido | Acción acordada | Responsable | Estado |
 |---|---|---|---|
-| Pendiente de recibir retroalimentación | — | — | — |
+| Retroalimentación del avance de la semana 1, prevista para el 13 de octubre de 2026 | Se registra cada comentario al recibirlo (ver [acta de la semana 2](Acta-reunión-semana-2)) | Equipo | Pendiente |
