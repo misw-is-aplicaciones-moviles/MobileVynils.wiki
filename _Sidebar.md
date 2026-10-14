@@ -7,7 +7,7 @@
 
 ### Iteraciones
 
-#### Inception
+#### Sprint 0 - Inception
 
 * [Inception](Inception)
   * [Backlog de Producto](Backlog-de-Producto)
