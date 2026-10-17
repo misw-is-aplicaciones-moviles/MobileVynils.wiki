@@ -63,7 +63,7 @@ La retroalimentación del avance de la semana 1 está prevista para el martes 13
 Se espera que cada integrante añada la estimación en horas de cada tarea que tiene asignada: en el campo `Estimate` del tablero y como línea "Tiempo estimado" en el cuerpo del issue. El presupuesto por integrante es de 10 h en el Sprint 1, 12 h en el Sprint 2 y 10 h en el Sprint 3, derivado de las 8 a 12 h semanales del programa del curso descontando sesiones, lecturas, exámenes y trabajo de equipo. La suma de las estimaciones de cada sprint no debe superarlo.
 
 - [x] ~~Yoimar Moreno Bertel: TR-01, HU01, HU03 y HU09 (19 issues, 32 h).~~
-- [ ] Manfred Ariel Martínez Bastos: tareas transversales, HU02, HU04 y HU15 (19 issues).
+- [x] ~~Manfred Ariel Martínez Bastos: tareas transversales, HU02, HU04 y HU15 (19 issues).~~
 - [x] ~~Daniela Mesa: tareas transversales, HU07, HU05 y HU12 (20 issues).~~
 - [ ] Jhon Jairo Rincón: tareas transversales, HU08, HU06 y HU10 (20 issues).
 
