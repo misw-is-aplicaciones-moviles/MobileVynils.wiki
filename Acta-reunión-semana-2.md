@@ -53,10 +53,10 @@ Verificación de las actividades planeadas en el [acta de la semana 1](Acta-reun
 
 La retroalimentación del avance de la semana 1 está prevista para el martes 13 de octubre. Al recibirla, cada comentario se registra aquí y en la tabla "Retroalimentación y ajustes" de la página [Inception](Inception), con responsable y estado.
 
-- [ ] Revisar la retroalimentación recibida y listar los cambios solicitados.
-- [ ] Asignar un responsable a cada cambio en la sesión del miércoles 14.
-- [ ] Aplicar los cambios en la wiki, el tablero o el prototipo, según corresponda.
-- [ ] Registrar cada ajuste en la tabla "Retroalimentación y ajustes" de Inception.
+- [x] ~~Revisar la retroalimentación recibida y listar los cambios solicitados.~~
+- [x] ~~Asignar un responsable a cada cambio en la sesión del miércoles 14.~~
+- [x] ~~Aplicar los cambios en la wiki, el tablero o el prototipo, según corresponda.~~
+- [x] ~~Registrar cada ajuste en la tabla "Retroalimentación y ajustes" de Inception.~~
 
 ### Estimación en horas de las tareas
 
@@ -69,9 +69,9 @@ Se espera que cada integrante añada la estimación en horas de cada tarea que t
 
 ### Entrega final de Inception
 
-- [ ] Verificar que la wiki, el tablero, los issues y el prototipo incorporen los ajustes.
-- [ ] Enlazar en la página Inception el repositorio, el tablero, los milestones y el prototipo.
-- [ ] Enviar el enlace al repositorio por Coursera antes del domingo 18 de octubre, 11:59 p. m.
+- [x] ~~Verificar que la wiki, el tablero, los issues y el prototipo incorporen los ajustes.~~
+- [x] ~~Enlazar en la página Inception el repositorio, el tablero, los milestones y el prototipo.~~
+- [x] ~~Enviar el enlace al repositorio por Coursera antes del domingo 18 de octubre, 11:59 p. m.~~
 
 ## 5. Temas por revisar durante la semana
 
