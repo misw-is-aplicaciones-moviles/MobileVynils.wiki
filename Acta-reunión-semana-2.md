@@ -64,7 +64,7 @@ Se espera que cada integrante añada la estimación en horas de cada tarea que t
 
 - [x] ~~Yoimar Moreno Bertel: TR-01, HU01, HU03 y HU09 (19 issues, 32 h).~~
 - [ ] Manfred Ariel Martínez Bastos: tareas transversales, HU02, HU04 y HU15 (19 issues).
-- [x] ~~Daniela Mesa: tareas transversales, HU07, HU05 y HU12 (20 issues).
+- [x] ~~Daniela Mesa: tareas transversales, HU07, HU05 y HU12 (20 issues).~~
 - [ ] Jhon Jairo Rincón: tareas transversales, HU08, HU06 y HU10 (20 issues).
 
 ### Entrega final de Inception
