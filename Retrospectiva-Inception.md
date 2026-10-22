@@ -4,6 +4,8 @@
 **Iteración evaluada:** Inception  
 **Dinámica:** Continue, Stop, Invent, Act
 
+Integrantes:  - Jhon Jairo Rincon - Yoimar Moreno Bertel - Manfred Ariel Martinez - Daniela Mesa Muñoz
+
 ## Evidencias
 
 La retrospectiva se realizó en Miro, donde se registraron las observaciones, votaciones, compromisos y acciones de mejora acordadas por el equipo.
