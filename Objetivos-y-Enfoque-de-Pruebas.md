@@ -23,50 +23,50 @@ Los objetivos definidos para el Sprint 1 se encuentran orientados a validar las 
 | OBJ-04 | Asociar tracks con un álbum | HU08 |
 | OBJ-05 | Componentes transversales | Navegación, conexión, almacenamiento y componentes compartidos |
 
-### 2.1. OBJ-01 — Consultar catálogo de álbumes
+### 2.1. OBJ-01: Consultar catálogo de álbumes
 
 Verificar que la aplicación permita consultar correctamente el catálogo de álbumes, mostrando su información principal y gestionando adecuadamente los estados de carga, contenido, vacío y error. Asimismo, se busca garantizar el comportamiento esperado según el rol del usuario y la disponibilidad de conexión, mediante la ejecución del 100 % de los escenarios de prueba definidos para HU01.
 
 | Criterio SMART | Descripción |
 |---|---|
 | **Específico** | Validar la visualización de álbumes con portada, nombre, artista, género y año; la navegación al detalle, el manejo de errores, la consulta de datos almacenados sin conexión y la visibilidad de acciones según el rol. |
-| **Medible** | Ejecutar y documentar el 100 % de los 12 escenarios de HU01, mediante pruebas E2E manuales y automatizadas, alcanzando una tasa de aprobación del 100 % y sin defectos bloqueantes o altos abiertos al cierre. |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU01, mediante pruebas E2E manuales y automatizadas, alcanzando una tasa de aprobación del 100 % y sin defectos bloqueantes o altos abiertos al cierre. |
 | **Alcanzable** | Se cuenta con el endpoint `GET /albums`, datos de prueba disponibles y componentes de navegación y visualización definidos para la aplicación. |
 | **Relevante** | El catálogo constituye el punto principal de acceso a la información musical y permite acceder a las demás funcionalidades relacionadas con álbumes. |
 | **Temporal** | Finalizar las pruebas E2E de HU01 a más tardar el 27 de octubre de 2026. |
 
-### 2.2. OBJ-02 — Consultar el detalle de un álbum
+### 2.2. OBJ-02: Consultar el detalle de un álbum
 
 Comprobar que la aplicación presente correctamente la información detallada de un álbum seleccionado, incluyendo sus datos generales, canciones y comentarios asociados. Adicionalmente, se busca verificar el manejo adecuado de errores y la disponibilidad de acciones según el rol del usuario, mediante la ejecución del 100 % de los escenarios definidos para HU02.
 
 | Criterio SMART | Descripción |
 |---|---|
 | **Específico** | Validar la navegación desde el catálogo, la visualización de datos del álbum, canciones y comentarios, el manejo de álbumes inexistentes y la disponibilidad de acciones según el rol. |
-| **Medible** | Ejecutar y documentar el 100 % de los 10 escenarios de HU02, verificando mediante pruebas E2E la información presentada y el manejo de errores sin cierres inesperados. |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU02, verificando mediante pruebas E2E la información presentada y el manejo de errores sin cierres inesperados. |
 | **Alcanzable** | Se dispone del endpoint `GET /albums/:id`, del diseño de la pantalla de detalle y de componentes reutilizables del catálogo. |
 | **Relevante** | Permite a los usuarios consultar información completa de los álbumes y constituye la base para funcionalidades como la asociación de canciones. |
 | **Temporal** | Finalizar las pruebas E2E de HU02 a más tardar el 27 de octubre de 2026. |
 
-### 2.3. OBJ-03 — Crear un álbum
+### 2.3. OBJ-03: Crear un álbum
 
 Validar que los usuarios con rol de coleccionista puedan crear álbumes mediante un formulario que verifique los campos obligatorios, los formatos y los valores permitidos. Asimismo, se busca comprobar que los álbumes registrados se reflejen correctamente en el catálogo, mediante la ejecución del 100 % de los escenarios de prueba definidos para HU07.
 
 | Criterio SMART | Descripción |
 |---|---|
 | **Específico** | Verificar las validaciones de los seis campos del formulario, la selección de género y sello discográfico, el formato de fecha, el manejo de errores y la visualización del álbum creado. |
-| **Medible** | Ejecutar y documentar el 100 % de los 14 escenarios de HU07, incluyendo las variantes de datos válidos e inválidos, creación exitosa, errores de conexión y restricciones por rol. |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU07, incluyendo las variantes de datos válidos e inválidos, creación exitosa, errores de conexión y restricciones por rol. |
 | **Alcanzable** | Se cuenta con el endpoint `POST /albums`, las reglas de validación definidas y los componentes necesarios para la creación de álbumes. |
 | **Relevante** | Permite incorporar nuevos álbumes al catálogo y validar los procesos de registro de información dentro de la aplicación. |
 | **Temporal** | Finalizar las pruebas E2E de HU07 a más tardar el 30 de octubre de 2026. |
 
-### 2.4. OBJ-04 — Asociar tracks con un álbum
+### 2.4. OBJ-04: Asociar tracks con un álbum
 
 Validar que los usuarios con rol de coleccionista puedan agregar canciones a un álbum existente, verificando los campos obligatorios, el formato de duración y la actualización correcta de la lista y cantidad de canciones asociadas. Para ello, se contempla la ejecución del 100 % de los escenarios definidos para HU08.
 
 | Criterio SMART | Descripción |
 |---|---|
 | **Específico** | Verificar la apertura del formulario de nueva canción, la validación de nombre y duración, la asociación al álbum correspondiente, la actualización del detalle, el manejo de errores y las restricciones por rol. |
-| **Medible** | Ejecutar y documentar el 100 % de los 13 escenarios de HU08, incluyendo las variantes de duración válida e inválida, asociación exitosa, errores de conexión y actualización del conteo de canciones. |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU08, incluyendo las variantes de duración válida e inválida, asociación exitosa, errores de conexión y actualización del conteo de canciones. |
 | **Alcanzable** | Se dispone del endpoint `POST /albums/:albumId/tracks`, de la pantalla de detalle y de los componentes de formulario necesarios para agregar canciones. |
 | **Relevante** | Permite actualizar el contenido musical de los álbumes y verificar la correcta relación entre las canciones registradas y su álbum correspondiente. |
 | **Temporal** | Finalizar las pruebas E2E de HU08 a más tardar el 30 de octubre de 2026. |
