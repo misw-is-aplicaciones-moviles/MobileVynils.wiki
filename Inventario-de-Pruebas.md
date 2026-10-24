@@ -6,9 +6,9 @@ Este inventario permite establecer la trazabilidad entre los requerimientos y lo
 
 Asimismo, constituye una base para la planificación y posterior automatización de las pruebas, facilitando el seguimiento de su ejecución, el registro de evidencias y la identificación de posibles defectos.
 
-A continuación, se presenta el inventario de escenarios de prueba planificados para el sprint.
+A continuación, se presenta el inventario de escenarios de prueba planificados para el sprint 1.
 
-## Escenarios de pruebas exploratorias
+## Escenarios de pruebas
 
 Tres escenarios por historia de usuario del Sprint 1 (FC-01 a FC-04), ejecutados por un integrante distinto de quien implementa la historia. Las fechas son las planeadas dentro de los plazos de los [objetivos de pruebas](Objetivos-y-Enfoque-de-Pruebas) y se reemplazan por la fecha real al ejecutar. Los textos entre comillas son los que la app debe mostrar; los datos de los álbumes corresponden a la semilla de BackVynils.
 
