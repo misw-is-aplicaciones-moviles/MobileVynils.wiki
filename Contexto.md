@@ -38,25 +38,25 @@ Estas funcionalidades constituyen el alcance principal de validación durante la
 
 ## 4. Funcionalidades principales
 
-### 4.1. FC-01 — Consultar el catálogo de álbumes (HU01)
+### 4.1. FC-01 Consultar el catálogo de álbumes (HU01)
 
 Esta funcionalidad permite a los usuarios visualizar el catálogo de álbumes disponibles en la aplicación, presentando información básica como la portada, el nombre, el artista, el género musical y el año de lanzamiento. Desde el catálogo, el usuario puede seleccionar un álbum para acceder a su información detallada.
 
 En caso de no contar con conexión a internet, la aplicación muestra los álbumes consultados previamente y almacenados de manera local. Si no existen álbumes disponibles en el almacenamiento, se presenta un mensaje de error acompañado de una opción para reintentar la consulta.
 
-### 4.2. FC-02 — Consultar el detalle de un álbum (HU02)
+### 4.2. FC-02 Consultar el detalle de un álbum (HU02)
 
 Esta funcionalidad permite a los usuarios consultar la información completa de un álbum seleccionado desde el catálogo. La vista de detalle presenta la portada, el nombre, el artista, el género musical, el sello discográfico, la fecha de lanzamiento y la descripción del álbum. Adicionalmente, incluye la lista de canciones con sus respectivas duraciones, así como los comentarios asociados y sus calificaciones.
 
 Cuando el álbum solicitado no existe o no se encuentra disponible, la aplicación muestra un mensaje de error que informa sobre la situación, sin interrumpir su funcionamiento ni provocar cierres inesperados.
 
-### 4.3. FC-03 — Crear un álbum (HU07)
+### 4.3. FC-03 Crear un álbum (HU07)
 
 Esta funcionalidad permite a los usuarios con rol de coleccionista registrar nuevos álbumes mediante un formulario que solicita el nombre, la portada, la fecha de lanzamiento, la descripción, el género musical y el sello discográfico. Todos los campos son obligatorios y tanto el género como el sello discográfico deben seleccionarse de las listas de opciones disponibles en la aplicación.
 
 Antes de realizar el registro, la aplicación valida que la información ingresada esté completa y cumpla con las condiciones establecidas. Si se identifican campos vacíos o datos incorrectos, se muestran los mensajes de error correspondientes para que el usuario pueda corregirlos. Una vez creado correctamente el álbum, este aparece en el catálogo y se presenta un mensaje de confirmación.
 
-### 4.4. FC-04 — Asociar canciones a un álbum (HU08)
+### 4.4. FC-04 Asociar canciones a un álbum (HU08)
 
 Esta funcionalidad permite a los usuarios con rol de coleccionista agregar canciones a un álbum existente mediante un formulario en el que se registra el nombre y la duración de cada canción. Antes de guardar la información, la aplicación verifica que los campos obligatorios estén completos y que la duración cumpla con el formato válido establecido.
 
