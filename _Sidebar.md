@@ -23,6 +23,8 @@
   * [Arquitectura](Arquitectura)
   * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas)
   * [Planificación y recursos](Planificacion-y-Recursos)
+  * [Inventario de Pruebas](Inventario-de-Pruebas)
+
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
