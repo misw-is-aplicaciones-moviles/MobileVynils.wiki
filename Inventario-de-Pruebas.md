@@ -8,6 +8,15 @@ Asimismo, constituye una base para la planificación y posterior automatización
 
 A continuación, se presenta el inventario de escenarios de prueba planificados para el sprint 1.
 
+## Tipos de escenario
+
+> [!IMPORTANT]
+> Cada escenario se clasifica según las condiciones con las que se ejecuta:
+>
+> - **Positivo:** usa datos válidos y cumple las condiciones definidas; la funcionalidad debe producir el resultado esperado. Ejemplo: crear un álbum con los seis campos completos.
+> - **Negativo:** usa datos inválidos o incompletos, restricciones de acceso o situaciones de error; la app debe rechazar la acción o informar el problema sin cerrarse. Ejemplo: guardar una canción con duración 05:60.
+> - **Mixto:** combina en un mismo recorrido una parte negativa y una positiva; la app debe manejar el error y luego completar la acción. Ejemplo: crear un álbum sin conexión, ver el aviso y reintentar con red.
+
 ## Escenarios de pruebas
 
 Tres escenarios por historia de usuario del Sprint 1 (FC-01 a FC-04), ejecutados por un integrante distinto de quien implementa la historia. Las fechas son las planeadas dentro de los plazos de los [objetivos de pruebas](Objetivos-y-Enfoque-de-Pruebas) y se reemplazan por la fecha real al ejecutar. Los textos entre comillas son los que la app debe mostrar; los datos de los álbumes corresponden a la semilla de BackVynils.
@@ -26,5 +35,3 @@ Tres escenarios por historia de usuario del Sprint 1 (FC-01 a FC-04), ejecutados
 | PE-10 | 29/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Positivo | **Asociar Todos vuelven a Buscando América** – El coleccionista toca "+" en el detalle, escribe "Todos vuelven" y 04:15 y toca "Guardar canción"; el sistema muestra "BUSCANDO AMÉRICA · CANCIÓN 03" en la hoja, "Canción agregada al álbum", la ficha Canciones en "3" y la fila "03 Todos vuelven 4:15" al final. |
 | PE-11 | 29/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Negativo | **Valores límite de la duración** – El coleccionista marca 00:59, 59:59, 05:60 y 99:99 en el teclado de la hoja con un nombre válido; el sistema guarda los dos primeros y para 05:60 y 99:99 muestra "Ingresa la duración con formato mm:ss" sin enviar la petición. |
 | PE-12 | 30/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Mixto | **Perder la conexión al guardar un track y reintentar** – El coleccionista toca "Guardar canción" en modo avión y reintenta con red; el sistema muestra "Sin conexión. Revisa tu red e inténtalo de nuevo" con la hoja abierta y los datos intactos y, con red, agrega una sola canción y la ficha Canciones pasa a "3". |
-
-> **Nota:** *Mixto* identifica el escenario que combina una parte positiva y una negativa, como en la [matriz TNT](Objetivos-y-Enfoque-de-Pruebas#4-matriz-tnt-técnicas-niveles-y-tipos).
