@@ -17,8 +17,12 @@
 
 #### Desarrollo: Sprint 1
 * [Sprint 1 · Álbumes](Sprint-1)
-  * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
-
+  * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1) 
+* **Estrategia de pruebas**
+  * [Contexto](Contexto)
+  * [Arquitectura](Arquitectura)
+  * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas)
+  * [Planificación y recursos](Planificacion-y-Recursos)
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
