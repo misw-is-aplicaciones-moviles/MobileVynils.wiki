@@ -35,4 +35,4 @@
 
 ---
 ### Estrategia de ramificación 
-* [GitFlow Workflow](GitFlow-Workflow)
+* [Gitflow Workflow](Gitflow-Workflow)
