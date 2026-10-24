@@ -71,14 +71,14 @@ Validar que los usuarios con rol de coleccionista puedan agregar canciones a un 
 | **Relevante** | Permite actualizar el contenido musical de los álbumes y verificar la correcta relación entre las canciones registradas y su álbum correspondiente. |
 | **Temporal** | Finalizar las pruebas E2E de HU08 a más tardar el 30 de octubre de 2026. |
 
-### 2.5. OBJ-05 — Componentes transversales
+### 2.5. OBJ-05: Componentes transversales
 
 Validar el correcto funcionamiento de los componentes transversales de MobileVynils, incluyendo la navegación, conexión con servicios, almacenamiento local, componentes compartidos y selección de rol. La validación contempla la ejecución del 100 % de los 13 escenarios definidos, buscando alcanzar una tasa de aprobación del 100 % y garantizar la ausencia de defectos bloqueantes o altos al cierre de la iteración.
 
 | Criterio SMART | Descripción |
 |---|---|
 | **Específico** | Validar la navegación entre pantallas, selección y cambio de rol, manejo de errores de conexión, almacenamiento local y funcionamiento de componentes compartidos. |
-| **Medible** | Ejecutar y documentar el 100 % de los 13 escenarios transversales, verificando el funcionamiento de la aplicación en la matriz de dispositivos y la ausencia de cierres inesperados. |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios transversales, verificando el funcionamiento de la aplicación en la matriz de dispositivos y la ausencia de cierres inesperados. |
 | **Alcanzable** | El equipo cuenta con los componentes técnicos previstos, un entorno de ejecución local, emuladores Android y dispositivos físicos disponibles para realizar las pruebas. |
 | **Relevante** | Los componentes transversales soportan las funcionalidades principales y permiten mantener un comportamiento consistente de la aplicación. |
 | **Temporal** | Completar la validación E2E y la ejecución en la matriz de dispositivos antes del cierre de la iteración, el 1 de noviembre de 2026. |
