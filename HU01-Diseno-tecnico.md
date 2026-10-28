@@ -101,7 +101,7 @@ flowchart TB
     Entity["AlbumEntity · AlbumEntityMappers"]
   end
   subgraph net["network"]
-    SA["AlbumServiceAdapter"]
+    SA["AlbumServiceAdapter (interfaz) · AlbumServiceAdapterImpl"]
     Api["VinilosApiService"]
     Dto["dto: AlbumDto · PerformerDto · TrackDto · CommentDto · AlbumMappers"]
   end
@@ -231,10 +231,13 @@ classDiagram
     +performerName: String?
   }
   class AlbumServiceAdapter {
+    <<interface>>
+    +getAlbums() List~Album~
+  }
+  class AlbumServiceAdapterImpl {
     -apiProvider: Function0#lt;VinilosApiService#gt;
     -ioDispatcher: CoroutineDispatcher
     -defaultDispatcher: CoroutineDispatcher
-    +getAlbums() List~Album~
   }
   class VinilosApiService {
     <<interface>>
@@ -272,7 +275,8 @@ classDiagram
   AlbumRepositoryImpl --> AlbumDao
   AlbumRepositoryImpl --> AlbumServiceAdapter
   AlbumDao ..> AlbumEntity
-  AlbumServiceAdapter --> VinilosApiService
+  AlbumServiceAdapterImpl ..|> AlbumServiceAdapter
+  AlbumServiceAdapterImpl --> VinilosApiService
   AlbumRepository ..> Album
   AlbumRepository ..> DataError
 ```
@@ -288,7 +292,8 @@ classDiagram
 - **Caché en Room:** `AlbumEntity` incorpora `performerName` y la base de datos pasa a la versión 2. Como la base es una copia del backend, se recrea ante el cambio de esquema en lugar de migrarse.
 - **Permiso de edición en el estado:** `AlbumListUiState` incluye `canEdit`, derivado del rol de `SessionRepository` con `MediatorLiveData`. El Fragment muestra u oculta el botón "+" con ese valor a través de `PrimaryActionHost`, que implementa `MainActivity`. Así el mismo botón sirve en HU02 para agregar canciones.
 - **Botón "+" provisional:** mientras HU07 no exista, tocarlo muestra un aviso con `Snackbar`.
-- **Red fuera del hilo principal:** `AlbumServiceAdapter` recibe por constructor un proveedor del servicio y los dispatchers. El servicio se crea en segundo plano la primera vez que se usa, porque el cliente de red prepara su caché en disco.
+- **Service Adapter como interfaz:** `AlbumServiceAdapter` es una interfaz y `AlbumServiceAdapterImpl` la implementa con Retrofit, para que las pruebas del repositorio usen un adaptador falso.
+- **Red fuera del hilo principal:** `AlbumServiceAdapterImpl` recibe por constructor un proveedor del servicio y los dispatchers. El servicio se crea en segundo plano la primera vez que se usa, porque el cliente de red prepara su caché en disco.
 - **Fábrica del ViewModel:** sigue el patrón de `RoleSelectViewModel.Factory` y obtiene los repositorios desde `AppContainer`.
 
 ---
