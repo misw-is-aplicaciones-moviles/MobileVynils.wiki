@@ -26,10 +26,10 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 
 | Historia de usuario | Scripts de pruebas |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver scripts](URL) |
-| HU02: Consultar el detalle de un álbum | [Ver scripts](URL) |
-| HU07: Crear un álbum | [Ver scripts](URL) |
-| HU08: Asociar tracks con un álbum | [Ver scripts](URL) |
+| HU01: Consultar catálogo de álbumes | [Ver scripts](ver-scripts-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver scripts](ver-scripts-HU2) |
+| HU07: Crear un álbum | [Ver scripts](ver-scripts-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver scripts](ver-scripts-HU8) |
 
 ---
 
@@ -43,10 +43,10 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 
 | Historia de usuario | Reportes de ejecución |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver reportes](URL) |
-| HU02: Consultar el detalle de un álbum | [Ver reportes](URL) |
-| HU07: Crear un álbum | [Ver reportes](URL) |
-| HU08: Asociar tracks con un álbum | [Ver reportes](URL) |
+| HU01: Consultar catálogo de álbumes | [Ver reportes](Ver-reportes-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver reportes](Ver-reportes-HU2) |
+| HU07: Crear un álbum | [Ver reportes](Ver-reportes-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver reportes](Ver-reportes-HU8) |
 
 ---
 
@@ -60,10 +60,10 @@ Las evidencias pueden incluir capturas de pantalla del emulador, registros de ej
 
 | Historia de usuario | Evidencias |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver evidencias](URL) |
-| HU02: Consultar el detalle de un álbum | [Ver evidencias](URL) |
-| HU07: Crear un álbum | [Ver evidencias](URL) |
-| HU08: Asociar tracks con un álbum | [Ver evidencias](URL) |
+| HU01: Consultar catálogo de álbumes | [Ver evidencias](Ver-evidencias-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver evidencias](Ver-evidencias-HU2) |
+| HU07: Crear un álbum | [Ver evidencias](Ver-evidencias-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver evidencias](Ver-evidencias-HU8) |
 
 ---
 
