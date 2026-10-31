@@ -9,12 +9,12 @@ Los archivos se encuentran en el repositorio del proyecto y permiten consultar l
 
 | Tipo de prueba | Script | Casos asociados |
 |---|---|---|
-| E2E: Espresso | [AlbumCreateScreenTest.kt](URL) | CP-HU07-01 a 06 |
+| E2E: Espresso | [AlbumCreateScreenTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/main/app/src/androidTest/java/co/edu/uniandes/vinilos/ui/AlbumCreateScreenTest.kt) | CP-HU07-01 a 06 |
 | Page Object | [AlbumCreateRobot.kt](URL) | Soporte E2E |
-| Validaciones | [AlbumFormValidatorTest.kt](URL) | CP-HU07-08, 09 |
-| ViewModel | [AlbumCreateViewModelTest.kt](URL) | CP-HU07-10 a 12 |
-| Repositorio | [AlbumRepositoryImplTest.kt](URL) | CP-HU07-13, 14 |
+| Validaciones | [AlbumFormValidatorTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/main/app/src/androidTest/java/co/edu/uniandes/vinilos/robots/AlbumCreateRobot.kt) | CP-HU07-08, 09 |
+| ViewModel | [AlbumCreateViewModelTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/main/app/src/test/java/co/edu/uniandes/vinilos/viewmodels/AlbumCreateViewModelTest.kt) | CP-HU07-10 a 12 |
+| Repositorio | [AlbumRepositoryImplTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/main/app/src/test/java/co/edu/uniandes/vinilos/repositories/AlbumRepositoryImplTest.kt) | CP-HU07-13, 14 |
 | API | [AlbumServiceAdapterTest.kt](URL) | CP-HU07-15 a 18 |
-| Mappers | [NewAlbumRequestMappersTest.kt](URL) | CP-HU07-19 |
+| Mappers | [NewAlbumRequestMappersTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/main/app/src/test/java/co/edu/uniandes/vinilos/network/AlbumServiceAdapterTest.kt) | CP-HU07-19 |
 
 Los enlaces permiten acceder directamente al código fuente de cada script en GitHub.
