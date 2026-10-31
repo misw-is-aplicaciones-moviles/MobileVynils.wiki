@@ -36,20 +36,22 @@ Esta separación permite mantener la lógica de presentación independiente del 
 
 ## 2. Diagrama de componentes
 
+
 El diagrama presenta los principales componentes de la aplicación y las interacciones entre las capas del patrón MVVM.
 
-Cada funcionalidad cuenta con un **Fragment** encargado de la interfaz y un **ViewModel** que administra su estado. Los ViewModels acceden a los datos mediante `AlbumRepository` y `TrackRepository`, mientras que `NetworkServiceAdapter` centraliza las solicitudes HTTP hacia BackVynils.
+Cada funcionalidad cuenta con una vista encargada de la interfaz (un Fragment, o un BottomSheet en el caso de agregar canciones) y un ViewModel que administra su estado. Los ViewModels acceden a los datos mediante AlbumRepository, que gestiona álbumes y canciones, y SessionRepository, que mantiene el rol del usuario. AlbumRepository combina una caché local en Room con AlbumServiceAdapter, que centraliza las solicitudes HTTP hacia BackVynils.
 
-### Comunicación y decisiones de diseño
-
-- **View y ViewModel:** los Fragments observan los cambios de estado mediante `LiveData`, evitando que los ViewModels dependan directamente de las vistas.
+**Comunicación y decisiones de diseño**
+- **View y ViewModel:** las vistas observan los cambios de estado mediante LiveData, evitando que los ViewModels dependan directamente de ellas. El detalle del álbum abre la hoja de agregar canción y recibe su resultado mediante FragmentResult.
 - **ViewModel y Repository:** los repositorios centralizan el acceso a los datos y permiten reutilizar las operaciones entre diferentes funcionalidades.
-- **Repository y Service Adapter:** `NetworkServiceAdapter` concentra las peticiones HTTP y el procesamiento de respuestas JSON, evitando duplicar la lógica de comunicación.
+- **Repository, caché y Service Adapter:** AlbumRepository consulta primero la caché local en Room y recurre a la red cuando hace falta. AlbumServiceAdapter concentra las peticiones HTTP y el procesamiento de respuestas JSON, evitando duplicar la lógica de comunicación.
 - **API externa:** BackVynils se considera un sistema independiente, por lo que la aplicación solo necesita conocer los servicios que consume.
+ 
+<img width="1117" height="811" alt="diagramas_arquitectura_moviles-Diagrama de componentes drawio (1)" src="" />
 
 <p align="center">
   <img
-    src="https://github.com/user-attachments/assets/e1fef438-4f95-4b9b-b718-ff8e2728d9c9"
+    src="https://github.com/user-attachments/assets/7b0d576c-e92b-4ac0-b0b6-7189f404c2c4"
     alt="Diagrama de componentes de Vinilos"
     width="850"
   />
