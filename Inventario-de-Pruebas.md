@@ -43,17 +43,17 @@ Se definen siete escenarios para verificar la visualización del catálogo, las 
 
 **Funcionalidad:** FC-02: Consultar el detalle de un álbum.
 
-Se definen cinco escenarios orientados a validar la información presentada en la pantalla de detalle, la navegación entre pantallas, la conservación del estado y el manejo de errores.
+Se definen cinco escenarios para validar los datos principales del álbum, la navegación, la conservación de la pantalla ante cambios de orientación y el manejo de secciones vacías y álbumes inexistentes.
 
 **Total:** 5 escenarios | **Automatizados:** 4 | **Manuales:** 1
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-08** | 27/10/2026 | **Consultar detalle de un álbum:** Se visualiza correctamente la información del álbum, sus canciones y comentarios. Al regresar se conserva el rol del usuario. | Positivo | Automatizada |
-| **PE-09** | 27/10/2026 | **Regresar al catálogo como visitante:** El botón Atrás permite volver al catálogo sin mostrar opciones de creación. | Positivo | Automatizada |
-| **PE-10** | 27/10/2026 | **Rotación y navegación:** Se conserva la pantalla de detalle después de cambiar la orientación y se permite regresar al catálogo. | Positivo | Automatizada |
-| **PE-11** | 27/10/2026 | **Álbum sin canciones ni comentarios:** Se presentan mensajes informativos cuando no existen elementos asociados al álbum. | Positivo | Automatizada |
-| **PE-12** | 27/10/2026 | **Consultar álbum inexistente:** La aplicación muestra un estado de error y permite reintentar sin cerrarse inesperadamente. | Negativo | Manual |
+| **PE-08** | 27/10/2026 | **Consultar detalle como coleccionista:** Se muestran el título, artista, sello, año y contador de canciones correspondiente a los datos del backend. Se verifica la canción “Decisiones” y el autor de un comentario. Al regresar mediante la cabecera, aparece el catálogo con la acción de crear álbum disponible para el coleccionista. | Positivo | Automatizada |
+| **PE-09** | 27/10/2026 | **Regresar al catálogo como visitante:** Después de abrir el detalle, Atrás del sistema devuelve al catálogo con la pestaña Álbumes seleccionada y sin mostrar acciones de creación. | Positivo | Automatizada |
+| **PE-10** | 27/10/2026 | **Rotación y navegación:** Después de cambiar la orientación, se conserva el detalle del mismo álbum. Al seleccionar la pestaña Álbumes, se muestra nuevamente el catálogo y se puede localizar el álbum mediante desplazamiento. | Positivo | Automatizada |
+| **PE-11** | 27/10/2026 | **Álbum sin canciones ni comentarios:** Con “Poeta del pueblo” sin canciones ni comentarios, se muestran los mensajes informativos de ambas secciones y se conserva la pantalla de detalle del álbum. | Positivo | Automatizada |
+| **PE-12** | 27/10/2026 | **Consultar álbum inexistente:** Ante una respuesta HTTP 404, la aplicación muestra “No encontramos este álbum”, oculta la opción de reintentar y permite regresar al catálogo mediante Atrás, sin cerrarse inesperadamente. | Negativo | Manual|
 
 ---
 
