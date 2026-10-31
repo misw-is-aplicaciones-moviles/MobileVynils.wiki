@@ -2,9 +2,9 @@
 
 **Proyecto:** App Vinilos  
 **Curso:** Ingeniería de Software para Aplicaciones Móviles  
-**Fecha:** 26 de octubre de 2026 (propuesta)  
-**Horario:** 20:00 (por confirmar)  
-**Modalidad:** Virtual (por confirmar)  
+**Fecha:** 26 de octubre de 2026 
+**Horario:** 20:00 
+**Modalidad:** Virtual
 **Iteración:** Sprint 1 - Semana 2  
 **Periodo:** 26 de octubre al 1 de noviembre de 2026
 
@@ -13,7 +13,7 @@
 - Jhon Jairo Rincón
 - Yoimar Moreno Bertel
 - Manfred Ariel Martínez Bastos
-- Daniela Mesa
+- Daniela Mesa Muñoz
 
 ## 2. Objetivo de la semana
 
