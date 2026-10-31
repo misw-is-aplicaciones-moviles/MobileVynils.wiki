@@ -25,11 +25,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 <img width="70%" alt="image" src="" />
 
-
-### **1.2. Captura de ejecución:**
-
-<img width="70%" alt="image" src="h7" />
-
+ 
 
 ---
 
@@ -39,7 +35,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Fecha:** 30 /10/2026
 
-**Resultado:** 6 pruebas exitosas.
+**Resultado:**  pruebas exitosas.
 
 **Comando ejecutado:**
 
@@ -53,10 +49,6 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
  
 <img width="%70"  alt="image" src="" />
 
-
-### **2.2. Captura de ejecución:**
-
-<img width="70%" alt="image" src="" />
-
+ 
  
 
