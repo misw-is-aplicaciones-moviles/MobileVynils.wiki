@@ -48,13 +48,13 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 ```
 
 
-### **1.1. Reporte:** 6 pruebas exitosas.
+### **2.1. Reporte:** 6 pruebas exitosas.
 
  
 <img width="%70"  alt="image" src="https://github.com/user-attachments/assets/a949e3c7-9e6d-4b37-a9cf-59b36e0c656f" />
 
 
-### **1.2. Captura de ejecución:**
+### **2.2. Captura de ejecución:**
 
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/42eda671-de25-40a8-90fb-1826f30b0317" />
 
