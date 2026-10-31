@@ -1,37 +1,107 @@
-# Inventario de pruebas
 
-El inventario de pruebas tiene como propósito identificar, organizar y documentar los escenarios de prueba definidos para la aplicación **MobileVynils**, con base en las historias de usuario y funcionalidades contempladas durante el Sprint 1.
+# Inventario de pruebas: Sprint 1
 
-Este inventario permite establecer la trazabilidad entre los requerimientos y los escenarios de prueba, incluyendo su clasificación, resultados esperados, nivel de prueba y técnica de ejecución propuesta.
+## Descripción general
 
-Asimismo, constituye una base para la planificación y posterior automatización de las pruebas, facilitando el seguimiento de su ejecución, el registro de evidencias y la identificación de posibles defectos.
+El inventario de pruebas tiene como propósito identificar, organizar y documentar los escenarios de prueba definidos para la aplicación **MobileVynils**, de acuerdo con las funcionalidades desarrolladas durante el Sprint 1.
 
-A continuación, se presenta el inventario de escenarios de prueba planificados para el sprint 1.
+Los escenarios se encuentran organizados por historia de usuario, lo que facilita su consulta, seguimiento y trazabilidad respecto a los requerimientos funcionales de la aplicación.
 
-## Tipos de escenario
+En total, se contemplan **26 escenarios de prueba**, distribuidos en **22 pruebas automatizadas y 4 pruebas manuales**.
 
-> [!IMPORTANT]
-> Cada escenario se clasifica según las condiciones con las que se ejecuta:
->
-> - **Positivo:** usa datos válidos y cumple las condiciones definidas; la funcionalidad debe producir el resultado esperado. Ejemplo: crear un álbum con los seis campos completos.
-> - **Negativo:** usa datos inválidos o incompletos, restricciones de acceso o situaciones de error; la app debe rechazar la acción o informar el problema sin cerrarse. Ejemplo: guardar una canción con duración 05:60.
-> - **Mixto:** combina en un mismo recorrido una parte negativa y una positiva; la app debe manejar el error y luego completar la acción. Ejemplo: crear un álbum sin conexión, ver el aviso y reintentar con red.
+## Clasificación de escenarios
 
-## Escenarios de pruebas
+Los escenarios se clasifican según las condiciones evaluadas:
 
-Tres escenarios por historia de usuario del Sprint 1 (FC-01 a FC-04), ejecutados por un integrante distinto de quien implementa la historia. Las fechas son las planeadas dentro de los plazos de los [objetivos de pruebas](Objetivos-y-Enfoque-de-Pruebas) y se reemplazan por la fecha real al ejecutar. Los textos entre comillas son los que la app debe mostrar; los datos de los álbumes corresponden a la semilla de BackVynils.
+- **Positivo:** verifica el comportamiento esperado utilizando datos válidos.
+- **Negativo:** evalúa cómo responde la aplicación ante datos inválidos o situaciones de error.
+- **Mixto:** combina condiciones de error y recuperación dentro de un mismo escenario.
 
-| Identificador de la prueba | Fecha (dd/mm/aaaa) | Autor/Tester | Funcionalidad | Requerimiento (Func., No func.) | Tipo de escenario (Positivo, Negativo, Mixto) | Nombre del escenario |
-|---|---|---|---|---|---|---|
-| PE-01 | 26/10/2026 | MANFRED ARIEL MARTINEZ BASTOS | FC-01 CONSULTAR EL CATÁLOGO DE ÁLBUMES (HU01) | Funcional | Positivo | **Consultar el catálogo como visitante** – El usuario elige Visitante y compara el catálogo con GET /albums; el sistema muestra 4 tarjetas numeradas 01 a 04 con carátula, nombre, artista y "Género · Año" (por ejemplo "Buscando América · Rubén Blades Bellido de Luna · Salsa · 1984"), no muestra el botón "+" y al tocar una tarjeta abre su detalle. |
-| PE-02 | 26/10/2026 | MANFRED ARIEL MARTINEZ BASTOS | FC-01 CONSULTAR EL CATÁLOGO DE ÁLBUMES (HU01) | Funcional | Mixto | **Sin conexión ni caché y luego recuperar la conexión** – Con la app recién instalada y en modo avión, el usuario abre el catálogo y reintenta tras activar la red; el sistema muestra "No se pudo cargar el catálogo", "Revisa tu conexión e inténtalo de nuevo" y "Reintentar" sin cerrarse y, con red, carga las 4 tarjetas. |
-| PE-03 | 26/10/2026 | MANFRED ARIEL MARTINEZ BASTOS | FC-01 CONSULTAR EL CATÁLOGO DE ÁLBUMES (HU01) | Funcional | Negativo | **Sin conexión con caché y álbum eliminado en el backend** – El usuario carga el catálogo, refresca en modo avión y luego con red tras DELETE /albums/103; el sistema muestra los 4 álbumes guardados con "Sin conexión. Mostrando los datos guardados" y después solo 3, sin "A Day at the Races". |
-| PE-04 | 27/10/2026 | DANIELA MESA | FC-02 CONSULTAR EL DETALLE DE UN ÁLBUM (HU02) | Funcional | Positivo | **Detalle de Buscando América frente a la API** – El visitante abre el detalle desde el catálogo; el sistema muestra "Salsa · 1984", Sello "Elektra", Lanzamiento "1 ago 1984", Canciones "2", "01 Decisiones 5:05", "02 Desapariciones 6:29" y un comentario de 5 estrellas firmado "Coleccionista", sin "Comentar" ni "+". |
-| PE-05 | 27/10/2026 | DANIELA MESA | FC-02 CONSULTAR EL DETALLE DE UN ÁLBUM (HU02) | Funcional | Negativo | **Álbum eliminado mientras se consulta** – El usuario abre el detalle de un álbum de prueba que se elimina con DELETE /albums/:id y vuelve a entrar desde la tarjeta guardada; el sistema muestra "No encontramos este álbum" con "Volver al catálogo", no se cierra y el álbum desaparece del catálogo. |
-| PE-06 | 27/10/2026 | DANIELA MESA | FC-02 CONSULTAR EL DETALLE DE UN ÁLBUM (HU02) | Funcional | Mixto | **Acciones según el rol en un álbum sin canciones ni comentarios** – El coleccionista abre "Poeta del pueblo", cambia a Visitante con el chip y vuelve a abrirlo; el sistema muestra Canciones "0", "Este álbum aún no tiene canciones" y "Este álbum aún no tiene comentarios" en ambos roles, con "Comentar" y "+" solo para el coleccionista. |
-| PE-07 | 28/10/2026 | JHON JAIRO RINCON CASTRO | FC-03 CREAR UN ÁLBUM (HU07) | Funcional | Positivo | **Crear The Game con datos válidos** – El coleccionista llena los seis campos ("The Game", URL de portada, 30/06/1980, descripción, Rock, EMI) y toca "Crear álbum"; el sistema deshabilita el botón mientras envía, vuelve al catálogo con "Álbum creado" y muestra "The Game · SIN ARTISTA · Rock · 1980" en la posición 05, con releaseDate 1980-06-30 en GET /albums. |
-| PE-08 | 28/10/2026 | JHON JAIRO RINCON CASTRO | FC-03 CREAR UN ÁLBUM (HU07) | Funcional | Negativo | **Particiones inválidas de los campos obligatorios** – El coleccionista toca "Crear álbum" con el formulario vacío, luego con solo espacios en Nombre y Descripción y luego sin fecha tras cancelar el selector; el sistema marca "Campo obligatorio", "Selecciona un género" y "Selecciona un sello" bajo cada campo inválido y no crea ningún álbum. |
-| PE-09 | 30/10/2026 | JHON JAIRO RINCON CASTRO | FC-03 CREAR UN ÁLBUM (HU07) | Funcional | Mixto | **Perder la conexión al crear y reintentar** – El coleccionista toca "Crear álbum" en modo avión con datos válidos y reintenta con red; el sistema muestra "Sin conexión. Revisa tu red e inténtalo de nuevo" conservando los seis campos y, con red, muestra "Álbum creado" y una sola tarjeta nueva. |
-| PE-10 | 29/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Positivo | **Asociar Todos vuelven a Buscando América** – El coleccionista toca "+" en el detalle, escribe "Todos vuelven" y 04:15 y toca "Guardar canción"; el sistema muestra "BUSCANDO AMÉRICA · CANCIÓN 03" en la hoja, "Canción agregada al álbum", la ficha Canciones en "3" y la fila "03 Todos vuelven 4:15" al final. |
-| PE-11 | 29/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Negativo | **Valores límite de la duración** – El coleccionista marca 00:59, 59:59, 05:60 y 99:99 en el teclado de la hoja con un nombre válido; el sistema guarda los dos primeros y para 05:60 y 99:99 muestra "Ingresa la duración con formato mm:ss" sin enviar la petición. |
-| PE-12 | 30/10/2026 | YOIMAR MORENO BERTEL | FC-04 ASOCIAR TRACKS CON UN ÁLBUM (HU08) | Funcional | Mixto | **Perder la conexión al guardar un track y reintentar** – El coleccionista toca "Guardar canción" en modo avión y reintenta con red; el sistema muestra "Sin conexión. Revisa tu red e inténtalo de nuevo" con la hoja abierta y los datos intactos y, con red, agrega una sola canción y la ficha Canciones pasa a "3". |
+---
+
+## HU01: Consultar catálogo de álbumes
+
+**Funcionalidad:** FC-01: Consultar el catálogo de álbumes.
+
+Se definen siete escenarios para verificar la visualización del catálogo, las diferencias entre roles, la actualización de información y el comportamiento ante problemas de conexión.
+
+**Total:** 7 escenarios | **Automatizados:** 5 | **Manuales:** 2
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-01** | 26/10/2026 | **Consultar catálogo como visitante:** Se muestran los cuatro álbumes iniciales en orden alfabético, sin el botón de creación. | Positivo | Automatizada |
+| **PE-02** | 26/10/2026 | **Consultar catálogo como coleccionista:** Se muestran los álbumes y el botón "+" para acceder al formulario de creación. | Positivo | Automatizada |
+| **PE-03** | 26/10/2026 | **Álbum sin intérpretes:** El catálogo muestra el texto "sin artista" cuando un álbum no tiene intérpretes asociados. | Positivo | Automatizada |
+| **PE-04** | 26/10/2026 | **Actualizar catálogo:** Al deslizar hacia abajo se obtiene la información actualizada del backend y aparece el álbum agregado. | Positivo | Automatizada |
+| **PE-05** | 26/10/2026 | **Conservar catálogo al recrear pantalla:** Se mantiene la posición del álbum seleccionado y el rol del usuario después de recrear la actividad. | Positivo | Automatizada |
+| **PE-06** | 26/10/2026 | **Recuperación de conexión sin caché:** Se muestra un mensaje de error sin cerrar la app y, al recuperar la conexión, se cargan los álbumes. | Mixto | Manual |
+| **PE-07** | 26/10/2026 | **Recuperación con caché y álbum eliminado:** Se muestran los datos almacenados sin conexión y el catálogo se actualiza al recuperar la red. | Negativo | Manual |
+
+---
+
+## HU02: Consultar el detalle de un álbum
+
+**Funcionalidad:** FC-02: Consultar el detalle de un álbum.
+
+Se definen cinco escenarios orientados a validar la información presentada en la pantalla de detalle, la navegación entre pantallas, la conservación del estado y el manejo de errores.
+
+**Total:** 5 escenarios | **Automatizados:** 4 | **Manuales:** 1
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-08** | 27/10/2026 | **Consultar detalle de un álbum:** Se visualiza correctamente la información del álbum, sus canciones y comentarios. Al regresar se conserva el rol del usuario. | Positivo | Automatizada |
+| **PE-09** | 27/10/2026 | **Regresar al catálogo como visitante:** El botón Atrás permite volver al catálogo sin mostrar opciones de creación. | Positivo | Automatizada |
+| **PE-10** | 27/10/2026 | **Rotación y navegación:** Se conserva la pantalla de detalle después de cambiar la orientación y se permite regresar al catálogo. | Positivo | Automatizada |
+| **PE-11** | 27/10/2026 | **Álbum sin canciones ni comentarios:** Se presentan mensajes informativos cuando no existen elementos asociados al álbum. | Positivo | Automatizada |
+| **PE-12** | 27/10/2026 | **Consultar álbum inexistente:** La aplicación muestra un estado de error y permite reintentar sin cerrarse inesperadamente. | Negativo | Manual |
+
+---
+
+## HU07: Crear un álbum
+
+**Funcionalidad:** FC-03: Crear un álbum.
+
+Se definen siete escenarios para validar la creación de álbumes, las restricciones de acceso, las validaciones del formulario y el manejo de errores durante el proceso de registro.
+
+**Total:** 7 escenarios | **Automatizados:** 6 | **Manuales:** 1
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-13** | 28/10/2026 | **Crear álbum con datos válidos:** El álbum se registra correctamente y aparece en el catálogo con un mensaje de confirmación. | Positivo | Automatizada |
+| **PE-14** | 28/10/2026 | **Enviar formulario vacío:** Se muestran mensajes de validación en los seis campos obligatorios y no se crea el álbum. | Negativo | Automatizada |
+| **PE-15** | 28/10/2026 | **Nombre vacío y fecha sin seleccionar:** Se identifican los campos inválidos y se conserva la información ingresada en los demás campos. | Negativo | Automatizada |
+| **PE-16** | 28/10/2026 | **Corregir errores del formulario:** Los mensajes de error desaparecen al corregir los campos correspondientes. | Positivo | Automatizada |
+| **PE-17** | 28/10/2026 | **Restricción para visitantes:** El usuario visitante no tiene disponible la opción de crear álbumes. | Negativo | Automatizada |
+| **PE-18** | 28/10/2026 | **Cancelar creación:** Se regresa al catálogo sin almacenar el álbum ni mostrar una confirmación de creación. | Positivo | Automatizada |
+| **PE-19** | 30/10/2026 | **Pérdida de conexión y reintento:** Se conserva la información del formulario tras el error y, al recuperar la conexión, se crea un único álbum. | Mixto | Manual |
+
+---
+
+## HU08: Asociar tracks con un álbum
+
+**Funcionalidad:** FC-04: Asociar tracks con un álbum.
+
+Se definen siete escenarios para verificar el registro de canciones, las validaciones de nombre y duración, la asociación con el álbum correspondiente y la recuperación ante fallos de conexión.
+
+**Total:** 7 escenarios | **Automatizados:** 7 | **Manuales:** 0
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-20** | 29/10/2026 | **Asociar una canción a un álbum:** La canción se registra correctamente y se actualiza la cantidad de canciones del álbum. | Positivo | Automatizada |
+| **PE-21** | 29/10/2026 | **Validar límites de duración:** Se aceptan duraciones válidas y se rechazan formatos o valores fuera del rango permitido. | Negativo | Automatizada |
+| **PE-22** | 30/10/2026 | **Pérdida de conexión y reintento:** Se conservan los datos ingresados y se registra una sola canción al recuperar la conexión. | Mixto | Automatizada |
+| **PE-23** | 30/10/2026 | **Nombre de canción vacío:** Se muestra el mensaje de campo obligatorio y se impide guardar la canción. | Negativo | Automatizada |
+| **PE-24** | 30/10/2026 | **Cancelar registro de canción:** Se cierra el formulario sin registrar una canción ni modificar el contador. | Negativo | Automatizada |
+| **PE-25** | 30/10/2026 | **Asociación correcta entre canción y álbum:** La canción permanece vinculada únicamente al álbum seleccionado. | Positivo | Automatizada |
+| **PE-26** | 30/10/2026 | **Validar teclado de duración:** Se comprueba la entrada, eliminación y limpieza de dígitos, así como la validación del formato. | Positivo | Automatizada |
+
+---
+
+## Consideraciones generales
+
+- Todos los escenarios corresponden a requerimientos funcionales del Sprint 1.
+- Las fechas registradas corresponden a la planificación y deben actualizarse cuando se realicen las ejecuciones.
+- Los escenarios automatizados se relacionan con sus scripts y resultados en la sección correspondiente de la Wiki.
+- Las evidencias y reportes de ejecución se encuentran documentados por separado para facilitar su consulta.
+
+Este inventario constituye una referencia para verificar la cobertura de las funcionalidades evaluadas y dar seguimiento a los escenarios definidos durante el proceso de pruebas.
