@@ -43,10 +43,10 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 
 | Historia de usuario | Reportes de ejecución |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver reportes](Ver-reportes-HU1) |
-| HU02: Consultar el detalle de un álbum | [Ver reportes](Ver-reportes-HU2) |
-| HU07: Crear un álbum | [Ver reportes](Ver-reportes-HU7) |
-| HU08: Asociar tracks con un álbum | [Ver reportes](Ver-reportes-HU8) |
+| HU01: Consultar catálogo de álbumes | [Ver reportes](Ver-Reportes-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver reportes](Ver-Reportes-HU2) |
+| HU07: Crear un álbum | [Ver reportes](Ver-Reportes-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver reportes](Ver-Reportes-HU8) |
 
 ---
 
@@ -60,10 +60,10 @@ Las evidencias pueden incluir capturas de pantalla del emulador, registros de ej
 
 | Historia de usuario | Evidencias |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver evidencias](Ver-evidencias-HU1) |
-| HU02: Consultar el detalle de un álbum | [Ver evidencias](Ver-evidencias-HU2) |
-| HU07: Crear un álbum | [Ver evidencias](Ver-evidencias-HU7) |
-| HU08: Asociar tracks con un álbum | [Ver evidencias](Ver-evidencias-HU8) |
+| HU01: Consultar catálogo de álbumes | [Ver evidencias](Ver-Evidencias-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver evidencias](Ver-Evidencias-HU2) |
+| HU07: Crear un álbum | [Ver evidencias](Ver-Evidencias-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver evidencias](Ver-Evidencias-HU8) |
 
 ---
 
