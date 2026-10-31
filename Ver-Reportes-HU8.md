@@ -16,7 +16,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Comando ejecutado:**
 
-```powershell
+```bash
 ./gradlew testDebugUnitTest --tests "co.edu.uniandes.vinilos.viewmodels.TrackCreateViewModelTest" --tests "co.edu.uniandes.vinilos.viewmodels.AlbumDetailViewModelTest.created track is appended*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.created track*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.track*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.invalid track*" --tests "co.edu.uniandes.vinilos.network.AlbumServiceAdapterTest.add track*"
 ```
 
@@ -35,8 +35,8 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Comando ejecutado:**
 
-```powershell
-.\gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.TrackCreateScreenTest"
+```bash
+./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.TrackCreateScreenTest"
 ```
 
 ### **2.1. Reporte:** 7 pruebas exitosas.
