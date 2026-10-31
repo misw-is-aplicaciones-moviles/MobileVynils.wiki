@@ -1,5 +1,5 @@
 
-# Reportes de pruebas automatizadas: HU07
+# Reportes de pruebas automatizadas: HU0x
 
 Esta página contiene los reportes generados durante la ejecución de las pruebas automatizadas para la historia de usuario **HU0X: **.
 
