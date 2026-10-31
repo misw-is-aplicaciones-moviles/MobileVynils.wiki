@@ -17,8 +17,7 @@
 
 #### Desarrollo: Sprint 1
 * [Sprint 1 · Álbumes](Sprint-1)
-  * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1) 
-  * [Diseño técnico · HU01](HU01-Diseno-tecnico)
+  * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
 * **Estrategia de pruebas**
   * [Contexto](Contexto)
   * [Arquitectura](Arquitectura)
