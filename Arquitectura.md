@@ -121,7 +121,7 @@ Estas relaciones buscan reducir el acoplamiento entre clases y facilitar su mant
 
 <p align="center">
   <img
-    src=src="https://github.com/user-attachments/assets/3ab53b97-084e-404f-af73-a2398e8d1b97"
+    src="https://github.com/user-attachments/assets/3ab53b97-084e-404f-af73-a2398e8d1b97"
     alt="Diagrama de paquetes de Vinilos"
     width="950"
   />
