@@ -26,10 +26,10 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 
 | Historia de usuario | Scripts de pruebas |
 |---|---|
-| HU01: Consultar catálogo de álbumes | [Ver scripts](ver-scripts-HU1) |
-| HU02: Consultar el detalle de un álbum | [Ver scripts](ver-scripts-HU2) |
-| HU07: Crear un álbum | [Ver scripts](ver-scripts-HU7) |
-| HU08: Asociar tracks con un álbum | [Ver scripts](ver-scripts-HU8) |
+| HU01: Consultar catálogo de álbumes | [Ver scripts](Ver-Scripts-HU1) |
+| HU02: Consultar el detalle de un álbum | [Ver scripts](Ver-Scripts-HU2) |
+| HU07: Crear un álbum | [Ver scripts](Ver-Scripts-HU7) |
+| HU08: Asociar tracks con un álbum | [Ver scripts](Ver-Scripts-HU8) |
 
 ---
 
