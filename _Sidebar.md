@@ -24,6 +24,7 @@
   * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas)
   * [Planificación y recursos](Planificacion-y-Recursos)
   * [Inventario de pruebas](Inventario-de-Pruebas)
+  * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de Pruebas)
 
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
