@@ -17,7 +17,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 **Comando ejecutado:**
 
 ```powershell
-.\gradlew testDebugUnitTest --tests "*TrackCreateViewModelTest" --tests "*AlbumDetailViewModelTest.created track is appended*" --tests "*AlbumRepositoryImplTest.created track*" --tests "*AlbumRepositoryImplTest.track*" --tests "*AlbumRepositoryImplTest.invalid track*" --tests "*AlbumServiceAdapterTest.add track*"
+./gradlew testDebugUnitTest --tests "co.edu.uniandes.vinilos.viewmodels.TrackCreateViewModelTest" --tests "co.edu.uniandes.vinilos.viewmodels.AlbumDetailViewModelTest.created track is appended*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.created track*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.track*" --tests "co.edu.uniandes.vinilos.repositories.AlbumRepositoryImplTest.invalid track*" --tests "co.edu.uniandes.vinilos.network.AlbumServiceAdapterTest.add track*"
 ```
 
 ### **1.1. Reporte:** 19 pruebas exitosas.
