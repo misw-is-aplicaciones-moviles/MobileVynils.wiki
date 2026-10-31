@@ -33,7 +33,7 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 
 ---
 
-## 2. Reportes de ejecución
+## 2. Evidencias y Reportes de ejecución
 
 Esta sección contiene los reportes obtenidos a partir de la ejecución de las pruebas automatizadas.
 
@@ -49,24 +49,7 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 | HU08: Asociar tracks con un álbum | [Ver reportes](Ver-Reportes-HU8) |
 
 ---
-
-## 3. Evidencias de ejecución
-
-En esta sección se recopilan las evidencias que respaldan la ejecución de las pruebas realizadas sobre la aplicación Android.
-
-Estas evidencias permiten verificar visualmente los resultados obtenidos y complementan la información presentada en los reportes de ejecución.
-
-Las evidencias pueden incluir capturas de pantalla del emulador, registros de ejecución, resultados generados por las herramientas de pruebas y otras evidencias relevantes para demostrar el comportamiento de las funcionalidades evaluadas.
-
-| Historia de usuario | Evidencias |
-|---|---|
-| HU01: Consultar catálogo de álbumes | [Ver evidencias](Ver-Evidencias-HU1) |
-| HU02: Consultar el detalle de un álbum | [Ver evidencias](Ver-Evidencias-HU2) |
-| HU07: Crear un álbum | [Ver evidencias](Ver-Evidencias-HU7) |
-| HU08: Asociar tracks con un álbum | [Ver evidencias](Ver-Evidencias-HU8) |
-
----
-
+ 
 ## Consideraciones
 
 - Los scripts deben corresponder a las pruebas implementadas para cada historia de usuario.
