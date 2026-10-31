@@ -1,14 +1,23 @@
+# Scripts de pruebas automatizadas: HU01
 
-# Scripts de pruebas automatizadas: HU0X
+Esta página contiene los scripts de pruebas automatizadas implementados para la historia de usuario **HU01: Consultar catálogo de álbumes** de la aplicación Android MobileVynils.
 
-Esta página contiene los scripts de pruebas automatizadas implementados para la historia de usuario **HU0X:  ** de la aplicación Android MobileVynils.
-
-Los archivos se encuentran en el repositorio del proyecto y permiten consultar las pruebas implementadas.
+Los archivos se encuentran en el repositorio del proyecto e incluyen pruebas E2E de la interfaz, pruebas unitarias de la lógica, pruebas del contrato de consulta al backend y pruebas de persistencia con Room.
 
 ## Scripts implementados
 
 | Tipo de prueba | Script | Casos asociados |
 |---|---|---|
- 
+| E2E con Espresso | [AlbumListScreenTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/9cb0cb85e978676f77970f66d9cac73c763873c5/app/src/androidTest/java/co/edu/uniandes/vinilos/ui/AlbumListScreenTest.kt) | **PE-01 / CP-HU01-01:** consultar el catálogo como visitante, comprobar el orden alfabético y la ausencia del botón de creación, admitiendo álbumes adicionales a la semilla. **PE-02 / CP-HU01-02:** consultar como coleccionista y abrir el formulario mediante "+". **PE-03 / CP-HU01-03:** mostrar "sin artista" para un álbum sin intérpretes. **PE-04 / CP-HU01-10:** actualizar mediante deslizamiento y mostrar un álbum agregado después de abrir el catálogo. **PE-05 / CP-HU01-12:** conservar la posición del catálogo y el rol después de recrear la actividad. |
+| Unitaria del ViewModel | [AlbumListViewModelTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/9cb0cb85e978676f77970f66d9cac73c763873c5/app/src/test/java/co/edu/uniandes/vinilos/viewmodels/AlbumListViewModelTest.kt) | Carga inicial sin caché; presentación de datos guardados y revalidación; conservación de la lista ante errores de actualización; error sin datos y recuperación mediante reintento; catálogo vacío; prevención de solicitudes duplicadas; numeración y datos de las filas; permisos según el rol y eventos de navegación. Incluye **CP-HU01-04 a CP-HU01-08** y complementa los escenarios **PE-01 a PE-07** según su comportamiento. |
+| Unitaria del Repository | [AlbumRepositoryImplTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/9cb0cb85e978676f77970f66d9cac73c763873c5/app/src/test/java/co/edu/uniandes/vinilos/repositories/AlbumRepositoryImplTest.kt) | Consulta de Room cuando existe caché; consulta a la red cuando está vacía; almacenamiento y devolución del catálogo ordenado; actualización forzada; conservación de la caché ante errores de conexión; detección de datos guardados; control de consultas concurrentes y clasificación de errores HTTP. Complementa **CP-HU01-06, CP-HU01-08 y CP-HU01-09**, relacionados con **PE-06 y PE-07**. |
+| API con JUnit, Retrofit y MockWebServer | [AlbumServiceAdapterTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/9cb0cb85e978676f77970f66d9cac73c763873c5/app/src/test/java/co/edu/uniandes/vinilos/network/AlbumServiceAdapterTest.kt) | Contrato de `GET /albums`; deserialización de los datos del catálogo; respuesta vacía; álbum sin intérpretes; conexión interrumpida; error HTTP 500; JSON malformado y ausencia de campos obligatorios. Incluye **CP-HU01-13 y CP-HU01-14** y complementa **CP-HU01-03, CP-HU01-05, CP-HU01-06 y CP-HU01-09**. También verifica la creación diferida del servicio y el uso del dispatcher de IO. |
+| Persistencia instrumentada con AndroidX Test y Room | [AlbumDaoTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/9cb0cb85e978676f77970f66d9cac73c763873c5/app/src/androidTest/java/co/edu/uniandes/vinilos/database/AlbumDaoTest.kt) | Orden del catálogo por nombre, incluyendo diferencias entre mayúsculas y caracteres acentuados; conservación de fechas y nombres de intérpretes; almacenamiento de intérpretes ausentes; eliminación de álbumes que ya no aparecen al reemplazar el catálogo y conservación de canciones de los álbumes que permanecen. Complementa la persistencia y actualización asociadas a **PE-01 y PE-07**. |
 
-Los enlaces permiten acceder directamente al código fuente de cada script en GitHub.
+Los enlaces permiten acceder directamente al código fuente de la versión revisada. Los archivos del Repository, del Service Adapter y del DAO contienen también pruebas compartidas con otras historias; aquí se relaciona únicamente su cobertura de HU01.
+
+**PE-06 y PE-07 permanecen manuales para comprobar visualmente la recuperación de conexión sin caché y la actualización de datos guardados tras recuperar la red.** Las pruebas unitarias y de API cubren partes de esos comportamientos, pero no sustituyen la ejecución completa de ambos escenarios en la interfaz.
+
+Los identificadores **PE** corresponden al inventario de escenarios de la Wiki y los identificadores **CP-HU01** al inventario técnico de `docs/06-pruebas.md`. Su correspondencia se establece por nombre y comportamiento, no por igualdad numérica.
+
+Esta página describe las pruebas implementadas; los resultados de ejecución se documentan en la sección de reportes.
