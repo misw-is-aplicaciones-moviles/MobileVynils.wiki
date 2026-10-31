@@ -1,14 +1,19 @@
+# Scripts de pruebas automatizadas: HU08
 
-# Scripts de pruebas automatizadas: HU0X
+Esta página contiene los scripts de pruebas automatizadas implementados para la historia de usuario **HU08: Asociar tracks con un álbum** de la aplicación Android MobileVynils.
 
-Esta página contiene los scripts de pruebas automatizadas implementados para la historia de usuario **HU0X:  ** de la aplicación Android MobileVynils.
-
-Los archivos se encuentran en el repositorio del proyecto y permiten consultar las pruebas implementadas.
+Los archivos se encuentran en el repositorio del proyecto e incluyen pruebas E2E de la interfaz, pruebas unitarias de la lógica y pruebas del contrato de creación de canciones en el backend.
 
 ## Scripts implementados
 
 | Tipo de prueba | Script | Casos asociados |
 |---|---|---|
- 
+| E2E con Espresso | [TrackCreateScreenTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/e8d3a9310662060d890b9ecb4b3a5d518bff0ea0/app/src/androidTest/java/co/edu/uniandes/vinilos/ui/TrackCreateScreenTest.kt) | **PE-10 / CP-HU08-01:** asociar una canción a un álbum nuevo. **PE-11 / CP-HU08-02:** rechazar los límites inválidos de la duración sin guardar. **PE-12 / CP-HU08-03:** perder la conexión, conservar el formulario y reintentar. **PE-13 / CP-HU08-04:** rechazar un nombre vacío o con solo espacios. **PE-14 / CP-HU08-05:** cancelar y cerrar sin crear la canción. **PE-15 / CP-HU08-06:** dejar la canción solo en su álbum. **PE-16 / CP-HU08-07:** ingresar la duración de derecha a izquierda, borrar y limpiar. |
+| Unitaria del ViewModel de la hoja | [TrackCreateViewModelTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/e8d3a9310662060d890b9ecb4b3a5d518bff0ea0/app/src/test/java/co/edu/uniandes/vinilos/viewmodels/TrackCreateViewModelTest.kt) | Nombre vacío o con solo espacios; duración `00:00`, `00:60` y `60:00`; extremos válidos `00:01` y `59:59`; el envío inválido no llama al repositorio; borrar una duración válida vuelve a mostrar el error; un dígito fuera del teclado no cambia la duración; el guardado recorta el nombre y envía una sola petición; un fallo de red conserva el formulario; dos toques de guardar producen una sola llamada. El teclado acumula de derecha a izquierda, el quinto dígito descarta el primero, borrar quita el último y limpiar vuelve a `00:00`. Complementa **PE-10 a PE-16**. |
+| Unitaria del ViewModel de detalle | [AlbumDetailViewModelTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/e8d3a9310662060d890b9ecb4b3a5d518bff0ea0/app/src/test/java/co/edu/uniandes/vinilos/viewmodels/AlbumDetailViewModelTest.kt) | La canción creada se agrega al álbum ya mostrado y no dispara otra consulta del detalle. Complementa **PE-10 y PE-15**. |
+| Unitaria del Repository | [AlbumRepositoryImplTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/e8d3a9310662060d890b9ecb4b3a5d518bff0ea0/app/src/test/java/co/edu/uniandes/vinilos/repositories/AlbumRepositoryImplTest.kt) | La canción queda en la caché del álbum pedido; un fallo de Room después de un POST exitoso conserva la canción; un corte de conexión no escribe en Room; un id de álbum inválido no llega al adaptador. Complementa el guardado y el manejo de errores de HU08. |
+| API con JUnit, Retrofit y MockWebServer | [AlbumServiceAdapterTest.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/e8d3a9310662060d890b9ecb4b3a5d518bff0ea0/app/src/test/java/co/edu/uniandes/vinilos/network/AlbumServiceAdapterTest.kt) | Contrato de `POST /albums/{id}/tracks` con exactamente `name` y `duration`; mapeo de la respuesta 201; HTTP 400; respuesta de otro álbum; JSON sin duración. Complementa **PE-10 y PE-12** en la capa de red. |
 
-Los enlaces permiten acceder directamente al código fuente de cada script en GitHub.
+Los enlaces permiten acceder directamente al código fuente de la versión revisada. `AlbumDetailViewModelTest`, `AlbumRepositoryImplTest` y `AlbumServiceAdapterTest` contienen también pruebas de otras historias; aquí se relaciona únicamente su cobertura de HU08.
+
+**PE-12 automatiza el fallo de transporte con `BackendFirewall`.** La hoja conserva el nombre y la duración, muestra el error de conexión y guarda una sola canción al reintentar. No se detiene el contenedor del backend: ese corte sigue siendo el caso manual de HU07.
