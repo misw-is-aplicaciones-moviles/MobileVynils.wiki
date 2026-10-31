@@ -47,8 +47,6 @@ Cada funcionalidad cuenta con una vista encargada de la interfaz (un Fragment, o
 - **Repository, caché y Service Adapter:** AlbumRepository consulta primero la caché local en Room y recurre a la red cuando hace falta. AlbumServiceAdapter concentra las peticiones HTTP y el procesamiento de respuestas JSON, evitando duplicar la lógica de comunicación.
 - **API externa:** BackVynils se considera un sistema independiente, por lo que la aplicación solo necesita conocer los servicios que consume.
  
-<img width="1117" height="811" alt="diagramas_arquitectura_moviles-Diagrama de componentes drawio (1)" src="" />
-
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/7b0d576c-e92b-4ac0-b0b6-7189f404c2c4"
@@ -67,22 +65,23 @@ Cada funcionalidad cuenta con una vista encargada de la interfaz (un Fragment, o
 
 El diagrama representa las clases principales de la aplicación, sus atributos y las relaciones entre ellas, manteniendo la separación de responsabilidades establecida por MVVM.
 
-Incluye los **Fragments, ViewModels, repositorios, adaptadores y modelos de datos** (`Album` y `Track`).
+Incluye los Fragments, los ViewModels, los repositorios, el adaptador de servicio, los adaptadores de listas y los modelos de datos (Album y Track).
 
-### Relaciones y decisiones de diseño
-
-- **Single Activity:** `MainActivity` utiliza Navigation Component para gestionar la navegación entre los diferentes Fragments.
-- **Un ViewModel por pantalla:** cada Fragment se relaciona con su propio ViewModel, permitiendo gestionar de forma independiente los datos, estados de carga y errores.
-- **Encapsulación del estado:** los ViewModels exponen `LiveData` para que las vistas observen los cambios sin modificar directamente los datos.
-- **Repositorios especializados:** `AlbumRepository` y `TrackRepository` separan las operaciones según el tipo de información.
-- **Servicio de red compartido:** `NetworkServiceAdapter` se plantea como un singleton utilizado por los repositorios.
-- **Modelos de datos:** `Album` y `Track` representan las entidades de la aplicación, manteniendo una relación en la que un álbum puede contener múltiples tracks.
+**Relaciones y decisiones de diseño**
+- **Single Activity:** MainActivity aloja un NavHostFragment y utiliza Navigation Component para gestionar la navegación entre los Fragments. La creación de canciones se presenta como un BottomSheet que se abre desde el detalle del álbum y le devuelve el resultado mediante FragmentResult.
+- **Un ViewModel por pantalla:** cada vista se relaciona con su propio ViewModel, que gestiona de forma independiente los datos, los estados de carga y los errores.
+- **Encapsulación del estado:** cada ViewModel expone un único `uiState` (LiveData de una data class inmutable) y un flujo de eventos de un solo uso, de modo que las vistas observan los cambios sin modificar directamente los datos. Los repositorios devuelven DataResult, que distingue el éxito de los errores de red, HTTP o de formato (DataError), para que el ViewModel los traduzca a estados de la interfaz.
+- **Repositorios:** AlbumRepository centraliza las operaciones de álbumes y de sus canciones, y combina una caché local en Room con el servicio de red. SessionRepository mantiene el rol del usuario (visitante o coleccionista).
+- **Servicio de red compartido:** AlbumServiceAdapter concentra las peticiones HTTP y la conversión de JSON a modelos. Se apoya en un NetworkClient (Retrofit y OkHttp) del que existe una única instancia, gestionada por AppContainer.
+- **Modelos de datos:** Album y Track representan las entidades de la aplicación. Un álbum contiene múltiples tracks, relación que también se conserva en la caché local.
 
 Estas relaciones buscan reducir el acoplamiento entre clases y facilitar su mantenimiento y reutilización.
+ 
+
 
 <p align="center">
   <img
-    src="https://github.com/user-attachments/assets/5fd53b0c-eef5-4718-9c97-c7dda0808c47"
+    src="https://github.com/user-attachments/assets/f9a0db30-63cd-46c3-bf89-1105e02e1f15"
     alt="Diagrama de clases de Vinilos"
     width="950"
   />
@@ -96,30 +95,33 @@ Estas relaciones buscan reducir el acoplamiento entre clases y facilitar su mant
 
 ## 4. Diagrama de paquetes
 
-El diagrama muestra la organización del código fuente dentro del proyecto Android, agrupando las clases de acuerdo con sus responsabilidades.
+ El diagrama muestra la organización del código fuente dentro del proyecto Android, agrupando las clases de acuerdo con sus responsabilidades.
 
 | Paquete | Responsabilidad |
-| --- | --- |
-| `ui` | Activities, Fragments e interfaz de usuario. |
-| `ui.adapters` | Adaptadores para mostrar listas mediante RecyclerView. |
-| `viewmodels` | Gestión del estado y lógica de presentación. |
-| `repositories` | Acceso y gestión de datos. |
-| `network` | Comunicación con la API REST. |
-| `models` | Modelos de datos compartidos entre las capas. |
+|---|---|
+| *(raíz)* | MainActivity (actividad única) y VinilosApplication (inicializa la app). |
+| ui.albums | Fragments, BottomSheet, adaptadores de RecyclerView y vistas propias de las funcionalidades de álbumes y canciones. |
+| ui.role | Pantallas de selección de rol. |
+| ui.common | Componentes de interfaz reutilizables y contratos compartidos entre pantallas. |
+| viewmodels | Gestión del estado de cada pantalla, validación y lógica de presentación. |
+| repositories | Acceso y gestión de datos, combinando caché local y red, y gestión de la sesión. |
+| network | Comunicación con la API REST y conversión entre JSON (DTO) y modelos. |
+| database | Caché local con Room: base de datos, DAO y entidades. |
+| models | Modelos de datos compartidos entre las capas, sin dependencias de Android. |
+| di | Contenedor de dependencias (AppContainer) que construye repositorios, red y base de datos. |
 
-### Dependencias y decisiones de diseño
+**Dependencias y decisiones de diseño**
+- **Organización por capas:** los paquetes mantienen la separación entre View (ui), ViewModel (viewmodels) y Model (repositories, network, database, models).
+- **Dependencias hacia capas inferiores:** las dependencias siguen el flujo ui → viewmodels → repositories → network / database. El paquete di es el único que conoce las implementaciones concretas y las conecta. (ui.common) accede directamente a SessionRepository, y las fábricas de los ViewModels obtienen sus dependencias a través de VinilosApplication.
+- **Modelos compartidos:** las clases del paquete models se utilizan en todas las capas para representar la información y no dependen de Android.
+- **Aislamiento de dependencias externas:** los componentes de interfaz de Android Jetpack, Material Components y Glide se concentran en ui. Lifecycle (ViewModel y LiveData) se usa en viewmodels y repositories. Retrofit, OkHttp y Gson se concentran en network, y Room en database.
+- **Extensibilidad:** nuevas funcionalidades pueden incorporarse agregando subpaquetes en ui y clases en los paquetes existentes, sin modificar la organización principal.
 
-- **Organización por capas:** los paquetes mantienen la separación entre View, ViewModel y Model.
-- **Dependencias unidireccionales:** los paquetes siguen el flujo `ui → viewmodels → repositories → network`, evitando dependencias circulares.
-- **Modelos compartidos:** las clases del paquete `models` pueden utilizarse en las diferentes capas para representar la información.
-- **Aislamiento de dependencias externas:** los componentes de Android Jetpack se utilizan en las capas de presentación, mientras que Volley se concentra en el paquete `network`.
-- **Extensibilidad:** nuevas funcionalidades pueden incorporarse agregando clases a los paquetes existentes sin modificar la organización principal.
-
-Esta estructura facilita la localización del código, el trabajo en equipo y la evolución de la aplicación en los siguientes sprints.
+  
 
 <p align="center">
   <img
-    src="https://github.com/user-attachments/assets/9d2abfd2-318a-41a4-aff0-d9be5a39a42d"
+    src=src="https://github.com/user-attachments/assets/3ab53b97-084e-404f-af73-a2398e8d1b97"
     alt="Diagrama de paquetes de Vinilos"
     width="950"
   />
