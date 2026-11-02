@@ -29,6 +29,13 @@
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
+* **Estrategia de pruebas**
+  * [Contexto](Contexto-Sprint-2)
+  * [Arquitectura](Arquitectura-Sprint-2)
+  * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas-Sprint-2)
+  * [Planificación y recursos](Planificacion-y-Recursos-Sprint-2)
+  * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-2)
+  * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-2)
 
 #### Desarrollo: Sprint 3
 * [Sprint 3 · Gestión musical adicional](Sprint-3)
