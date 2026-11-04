@@ -14,7 +14,7 @@ Ampliar el MVP con comentarios de álbumes, asociación de álbumes a artistas, 
 | Fecha de inicio | Por definir |
 | Fecha de cierre | Por definir |
 | Alcance | 4 historias · 14 puntos |
-| Acumulado esperado al cierre | 12 historias; MVP y cuatro historias adicionales |
+| Acumulado esperado al cierre | 15 historias; MVP y siete historias adicionales |
 | Tablero de seguimiento | Pendiente de enlazar |
 
 ## Historias y tareas
@@ -31,7 +31,7 @@ Las cuatro historias suman **24 tareas**, distribuidas en diseño técnico, dato
 
 Este sprint continúa sobre las funcionalidades y la base técnica de los sprints anteriores.
 
-Las historias [HU13](HU13), [HU14](HU14) y [HU11](HU11) forman el [backlog alterno](Backlog-de-Producto#backlog-alterno). No están incluidas en los 14 puntos ni en el compromiso del sprint; se consideran en ese orden solo si el avance lo permite.
+Las historias [HU13](HU13), [HU14](HU14) y [HU11](HU11), antes en el [backlog alterno](Backlog-de-Producto#backlog-alterno), pasaron al [Sprint 2](Sprint-2).
 
 ## Milestone
 

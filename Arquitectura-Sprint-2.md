@@ -4,7 +4,7 @@ La aplicación móvil **Vinilos** utiliza el patrón arquitectónico **MVVM (Mod
 
 La aplicación está desarrollada en **Kotlin**, utiliza componentes de **Android Jetpack** y se comunica con la API REST externa **BackVynils**.
 
-Los diagramas presentados corresponden al **Sprint 2**, que contempla las historias de usuario HU03 (consultar el listado de artistas), HU04 (consultar el detalle de un artista), HU05 (consultar el listado de coleccionistas) y HU06 (consultar el detalle de un coleccionista).
+Los diagramas presentados corresponden al **Sprint 2**, que contempla las historias de usuario HU03 (consultar el listado de artistas), HU04 (consultar el detalle de un artista), HU05 (consultar el listado de coleccionistas), HU06 (consultar el detalle de un coleccionista), HU13 (crear premios), HU14 (agregar un premio a un artista) y HU11 (agregar un álbum a un coleccionista).
 
 ---
 

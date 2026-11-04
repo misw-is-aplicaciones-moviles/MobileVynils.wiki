@@ -75,6 +75,48 @@ _Por completar: qué verifican los escenarios._
 
 ---
 
+## HU13: Crear premios
+
+**Funcionalidad:** FC-09: Crear premios.
+
+_Por completar: qué verifican los escenarios._
+
+**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+
+---
+
+## HU14: Agregar un premio a un artista
+
+**Funcionalidad:** FC-10: Agregar un premio a un artista.
+
+_Por completar: qué verifican los escenarios._
+
+**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+
+---
+
+## HU11: Agregar un álbum a un coleccionista
+
+**Funcionalidad:** FC-11: Agregar un álbum a un coleccionista.
+
+_Por completar: qué verifican los escenarios._
+
+**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+
+| ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
+|---|---|---|---|---|
+| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+
+---
+
 ## Consideraciones generales
 
 - Todos los escenarios corresponden a requerimientos funcionales del Sprint 2.

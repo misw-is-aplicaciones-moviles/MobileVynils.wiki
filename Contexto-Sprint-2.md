@@ -11,7 +11,7 @@
 | **Lenguaje de desarrollo** | Kotlin |
 | **Iteración** | Sprint 2 |
 | **Periodo** | 2 al 15 de noviembre de 2026 |
-| **Funcionalidades principales** | Consulta de artistas y coleccionistas |
+| **Funcionalidades principales** | Consulta de artistas y coleccionistas, premios y álbumes de un coleccionista |
 
 ## 2. Descripción de la aplicación
 
@@ -19,11 +19,11 @@
 
 La aplicación permite a los usuarios explorar un catálogo de álbumes, artistas y coleccionistas, así como consultar información detallada sobre estos. Adicionalmente, ofrece funcionalidades para la creación de contenido y la gestión de información musical, según el rol del usuario.
 
-Durante el **Sprint 2**, el desarrollo y las pruebas se concentran en las funcionalidades de consulta de artistas y coleccionistas, incluyendo sus listados y sus vistas de detalle. Con este sprint se completa el MVP.
+Durante el **Sprint 2**, el desarrollo y las pruebas se concentran en las funcionalidades de consulta de artistas y coleccionistas, incluyendo sus listados y sus vistas de detalle, así como en la creación de premios, su asignación a artistas y la adición de álbumes a un coleccionista. Con este sprint se completa el MVP.
 
 ## 3. Alcance funcional del Sprint 2
 
-La estrategia de pruebas contempla cuatro funcionalidades principales, identificadas como **FC-05 a FC-08**, correspondientes a las historias de usuario HU03, HU04, HU05 y HU06.
+La estrategia de pruebas contempla siete funcionalidades principales, identificadas como **FC-05 a FC-11**, correspondientes a las historias de usuario HU03, HU04, HU05, HU06, HU13, HU14 y HU11.
 
 | Código | Historia de usuario | Funcionalidad |
 |---|---|---|
@@ -31,6 +31,9 @@ La estrategia de pruebas contempla cuatro funcionalidades principales, identific
 | FC-06 | HU04 | Consultar el detalle de un artista |
 | FC-07 | HU05 | Consultar el listado de coleccionistas |
 | FC-08 | HU06 | Consultar el detalle de un coleccionista |
+| FC-09 | HU13 | Crear premios |
+| FC-10 | HU14 | Agregar un premio a un artista |
+| FC-11 | HU11 | Agregar un álbum a un coleccionista |
 
 Estas funcionalidades constituyen el alcance principal de validación durante la segunda iteración.
 
@@ -54,6 +57,18 @@ _Por completar: datos de cada coleccionista (`GET /collectors`), estados de carg
 
 _Por completar: contacto, artistas favoritos y álbumes con precio y estado (`GET /collectors/:id` y `GET /collectors/:id/albums`), y manejo de errores._
 
+### 4.5. FC-09 Crear premios (HU13)
+
+_Por completar: flujo desde el detalle del artista hasta "Nuevo premio" (`POST /prizes`), validaciones por campo y manejo de errores._
+
+### 4.6. FC-10 Agregar un premio a un artista (HU14)
+
+_Por completar: elección del premio, fecha de premiación (`POST /prizes/:prizeId/musicians/:musicianId` y `POST /prizes/:prizeId/bands/:bandId`) y manejo de errores._
+
+### 4.7. FC-11 Agregar un álbum a un coleccionista (HU11)
+
+_Por completar: elección del álbum, precio y estado (`POST /collectors/:collectorId/albums/:albumId`), validaciones y manejo de errores._
+
 ---
 
 ## 5. Roles de usuario
@@ -71,7 +86,7 @@ La selección del rol determina las funcionalidades disponibles dentro de la apl
 
 ## 6. Delimitación del alcance
 
-Durante el Sprint 2, las actividades de pruebas se enfocan en las cuatro funcionalidades relacionadas con artistas y coleccionistas.
+Durante el Sprint 2, las actividades de pruebas se enfocan en las siete funcionalidades relacionadas con artistas, premios y coleccionistas.
 
 _Por completar: qué queda fuera del alcance (por ejemplo, las acciones de gestión de HU09, HU10, HU12 y HU15) y qué funcionalidades del Sprint 1 entran solo en regresión._
 

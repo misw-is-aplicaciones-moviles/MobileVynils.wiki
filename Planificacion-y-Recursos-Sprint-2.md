@@ -12,7 +12,8 @@ A continuación, se presenta la distribución de actividades y el tiempo estimad
 |---|---|---|---|---|
 | 1 | Planeación y preparación | _Por completar._ | Diseño y preparación de pruebas | _h_ |
 | _N_ | Pruebas de artistas | Validación de HU03 (listado de artistas) y HU04 (detalle de artista). _Por completar._ | E2E manual y automatizada | _h_ |
-| _N_ | Pruebas de coleccionistas | Validación de HU05 (listado de coleccionistas) y HU06 (detalle de coleccionista). _Por completar._ | E2E manual y automatizada | _h_ |
+| _N_ | Pruebas de coleccionistas | Validación de HU05 (listado de coleccionistas), HU06 (detalle de coleccionista) y HU11 (agregar un álbum a un coleccionista). _Por completar._ | E2E manual y automatizada | _h_ |
+| _N_ | Pruebas de premios | Validación de HU13 (crear premios) y HU14 (agregar un premio a un artista). _Por completar._ | E2E manual y automatizada | _h_ |
 | 2 | Regresión y aceptación | Reejecución de escenarios E2E del MVP, validación en diferentes versiones de Android, identificación de defectos y verificación de correcciones. | E2E manual, automatizada y regresión | _h_ |
 | 2 | Cierre de pruebas | Consolidación de resultados, registro de evidencias y elaboración del informe de ejecución de pruebas. | Validación final de escenarios E2E | _h_ |
 | **Total** | | | | **_h_/persona** |
@@ -100,9 +101,12 @@ _Por completar: patrón de carga de las dos semanas (2 al 8 y 9 al 15 de noviemb
 | _N_ | Ejec. FC-06 | FC-06 Consultar el detalle de un artista (HU04). _Por completar._ | _Por completar_ → OBJ-02 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
 | _N_ | Ejec. FC-07 | FC-07 Consultar el listado de coleccionistas (HU05). _Por completar._ | _Por completar_ → OBJ-03 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
 | _N_ | Ejec. FC-08 | FC-08 Consultar el detalle de un coleccionista (HU06). _Por completar._ | _Por completar_ → OBJ-04 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
-| 2 | Aceptación y regresión | Reejecución de la suite E2E de Espresso. Checklist de aceptación de HU03 a HU06. Regresión de HU01, HU02, HU07 y HU08. Ejecución en la matriz de emuladores y dispositivo físico. Cierre de incidencias. | Checklist de aceptación, Regresión E2E Espresso, Regresión manual → OBJ-01 a OBJ-05 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
+| _N_ | Ejec. FC-09 | FC-09 Crear premios (HU13). _Por completar._ | _Por completar_ → OBJ-05 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
+| _N_ | Ejec. FC-10 | FC-10 Agregar un premio a un artista (HU14). _Por completar._ | _Por completar_ → OBJ-06 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
+| _N_ | Ejec. FC-11 | FC-11 Agregar un álbum a un coleccionista (HU11). _Por completar._ | _Por completar_ → OBJ-07 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
+| 2 | Aceptación y regresión | Reejecución de la suite E2E de Espresso. Checklist de aceptación de HU03, HU04, HU05, HU06, HU13, HU14 y HU11. Regresión de HU01, HU02, HU07 y HU08. Ejecución en la matriz de emuladores y dispositivo físico. Cierre de incidencias. | Checklist de aceptación, Regresión E2E Espresso, Regresión manual → OBJ-01 a OBJ-08 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
 | 2 | Cierre | Consolidación de métricas: escenarios ejecutados, tasa de aprobación y defectos abiertos por severidad. Informe de ejecución del Sprint 2. Registro de evidencias. Matriz de trazabilidad entre objetivos, historias y casos. | N/A | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
-| **Total** | | _Por completar._ | OBJ-01 a OBJ-05 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
+| **Total** | | _Por completar._ | OBJ-01 a OBJ-08 | I1: _h_.<br>I2: _h_.<br>I3: _h_.<br>I4: _h_. |
 
 Tabla 6. Distribución de esfuerzo
 

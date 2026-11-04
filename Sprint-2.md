@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar las ocho historias del MVP.
+Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar las ocho historias del MVP. Además, crear premios y asignarlos a artistas, y agregar álbumes a un coleccionista.
 
 ## Planeación
 
@@ -13,8 +13,8 @@ Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar
 | Duración | Dos semanas |
 | Fecha de inicio | Por definir |
 | Fecha de cierre | Por definir |
-| Alcance | 4 historias · 16 puntos |
-| Acumulado esperado al cierre | 8 historias; MVP completo |
+| Alcance | 7 historias · 29 puntos |
+| Acumulado esperado al cierre | 11 historias; MVP completo y tres historias adicionales |
 | Tablero de seguimiento | Pendiente de enlazar |
 
 ## Historias y tareas
@@ -25,9 +25,19 @@ Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar
 | [HU04 · Consultar el detalle de un artista](HU04) | 5 | [Ver tareas y responsables](HU04#tareas) |
 | [HU05 · Consultar el listado de coleccionistas](HU05) | 3 | [Ver tareas y responsables](HU05#tareas) |
 | [HU06 · Consultar el detalle de un coleccionista](HU06) | 5 | [Ver tareas y responsables](HU06#tareas) |
-| **Total** | **16** | **24 tareas de historias** |
+| [HU13 · Crear premios](HU13) | 3 | [Ver tareas y responsables](HU13#tareas) |
+| [HU14 · Agregar un premio a un artista](HU14) | 5 | [Ver tareas y responsables](HU14#tareas) |
+| [HU11 · Agregar un álbum a un coleccionista](HU11) | 5 | [Ver tareas y responsables](HU11#tareas) |
+| **Total** | **29** | **42 tareas de historias** |
 
-Las cuatro historias suman **24 tareas**, distribuidas en diseño técnico, datos, UI, pruebas unitarias, pruebas E2E y pruebas de API. El detalle y los responsables se consultan en la página de cada historia.
+Las siete historias suman **42 tareas**, distribuidas en diseño técnico, datos, UI, pruebas unitarias, pruebas E2E y pruebas de API. El detalle y los responsables se consultan en la página de cada historia.
+
+## Orden de trabajo
+
+| Frente | Responsables | Orden |
+|---|---|---|
+| Artistas y premios | Yoimar: [HU03](HU03) y [HU13](HU13). Manfred: [HU04](HU04) y [HU14](HU14) | HU03 → HU04 → HU13 → HU14 |
+| Coleccionistas | Daniela: [HU05](HU05). Jhon: [HU06](HU06) y [HU11](HU11) | HU05 → HU06 → HU11 |
 
 Este sprint continúa sobre las funcionalidades y la base técnica de los sprints anteriores.
 

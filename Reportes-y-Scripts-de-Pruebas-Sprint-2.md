@@ -13,6 +13,9 @@ Las pruebas corresponden a las siguientes historias de usuario:
 - **HU04:** Consultar el detalle de un artista.
 - **HU05:** Consultar el listado de coleccionistas.
 - **HU06:** Consultar el detalle de un coleccionista.
+- **HU13:** Crear premios.
+- **HU14:** Agregar un premio a un artista.
+- **HU11:** Agregar un álbum a un coleccionista.
 
 ---
 
@@ -30,6 +33,9 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 | HU04: Consultar el detalle de un artista | _Pendiente (página `Ver-Scripts-HU4`)_ |
 | HU05: Consultar el listado de coleccionistas | _Pendiente (página `Ver-Scripts-HU5`)_ |
 | HU06: Consultar el detalle de un coleccionista | _Pendiente (página `Ver-Scripts-HU6`)_ |
+| HU13: Crear premios | _Pendiente (página `Ver-Scripts-HU13`)_ |
+| HU14: Agregar un premio a un artista | _Pendiente (página `Ver-Scripts-HU14`)_ |
+| HU11: Agregar un álbum a un coleccionista | _Pendiente (página `Ver-Scripts-HU11`)_ |
 
 ---
 
@@ -47,6 +53,9 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 | HU04: Consultar el detalle de un artista | _Pendiente (página `Ver-Reportes-HU4`)_ |
 | HU05: Consultar el listado de coleccionistas | _Pendiente (página `Ver-Reportes-HU5`)_ |
 | HU06: Consultar el detalle de un coleccionista | _Pendiente (página `Ver-Reportes-HU6`)_ |
+| HU13: Crear premios | _Pendiente (página `Ver-Reportes-HU13`)_ |
+| HU14: Agregar un premio a un artista | _Pendiente (página `Ver-Reportes-HU14`)_ |
+| HU11: Agregar un álbum a un coleccionista | _Pendiente (página `Ver-Reportes-HU11`)_ |
 
 Para crear cada página se puede tomar como modelo las del Sprint 1, por ejemplo [Ver scripts de HU01](Ver-Scripts-HU1) y [Ver reportes de HU01](Ver-Reportes-HU1). Al crearla, reemplazar el texto pendiente por el enlace `[Ver scripts](Ver-Scripts-HU3)`.
 

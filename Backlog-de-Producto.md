@@ -2,7 +2,7 @@
 
 ## Resumen
 
-El backlog de App Vinilos contiene las historias HU01 a HU08, que forman el MVP, y cuatro historias extra (HU09, HU15, HU12 y HU10). Son 12 historias que suman 46 puntos y se distribuyen en tres sprints de dos semanas, con 4 historias por sprint: el MVP queda completo al cierre del Sprint 2 y el Sprint 3 se dedica a las historias extra. Las historias HU13, HU14 y HU11 quedan como backlog alterno, que se toma solo si el avance lo permite.
+El backlog de App Vinilos contiene las historias HU01 a HU08, que forman el MVP, y siete historias extra (HU13, HU14, HU11, HU09, HU15, HU12 y HU10). Son 15 historias que suman 59 puntos y se distribuyen en tres sprints de dos semanas: 4 en el Sprint 1, 7 en el Sprint 2 y 4 en el Sprint 3. El MVP queda completo al cierre del Sprint 2, que además incorpora HU13, HU14 y HU11 del backlog alterno; el Sprint 3 se dedica a las demás historias extra.
 
 ## Historias, estimación y sprint
 
@@ -18,19 +18,24 @@ Estimación en puntos de historia con escala Fibonacci (1, 2, 3, 5, 8). La refer
 | 4 | [HU08](HU08) | Asociar tracks con un álbum | 3 | 1 | [@jrinconc23](https://github.com/jrinconc23) |
 | 5 | [HU03](HU03) | Consultar el listado de artistas | 3 | 2 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
 | 6 | [HU04](HU04) | Consultar el detalle de un artista | 5 | 2 | [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
-| 7 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 | [@daniela-mesa](https://github.com/daniela-mesa) |
-| 8 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 | [@jrinconc23](https://github.com/jrinconc23) |
-| 9 | [HU09](HU09) | Comentar un álbum | 5 | 3 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
-| 10 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 |  [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
-| 11 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 | [@daniela-mesa](https://github.com/daniela-mesa) |
-| 12 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 | [@jrinconc23](https://github.com/jrinconc23) |
+| 7 | [HU13](HU13) | Crear premios | 3 | 2 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| 8 | [HU14](HU14) | Agregar un premio a un artista | 5 | 2 | [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| 9 | [HU05](HU05) | Consultar el listado de coleccionistas | 3 | 2 | [@daniela-mesa](https://github.com/daniela-mesa) |
+| 10 | [HU06](HU06) | Consultar el detalle de un coleccionista | 5 | 2 | [@jrinconc23](https://github.com/jrinconc23) |
+| 11 | [HU11](HU11) | Agregar un álbum a un coleccionista | 5 | 2 | [@jrinconc23](https://github.com/jrinconc23) |
+| 12 | [HU09](HU09) | Comentar un álbum | 5 | 3 | [@yoimar-uniandes](https://github.com/yoimar-uniandes) |
+| 13 | [HU15](HU15) | Agregar un álbum a un artista | 3 | 3 |  [@ManfredAriel91122](https://github.com/ManfredAriel91122) |
+| 14 | [HU12](HU12) | Agregar músicos a una banda | 3 | 3 | [@daniela-mesa](https://github.com/daniela-mesa) |
+| 15 | [HU10](HU10) | Agregar artistas favoritos a un coleccionista | 3 | 3 | [@jrinconc23](https://github.com/jrinconc23) |
 
 | Sprint | Historias | Puntos | Historias acumuladas |
 |---|---|---|---|
 | 1 | [HU01](HU01), [HU02](HU02), [HU07](HU07), [HU08](HU08) | 16 | 4 |
-| 2 | [HU03](HU03), [HU04](HU04), [HU05](HU05), [HU06](HU06) | 16 | 8 (MVP completo) |
-| 3 | [HU09](HU09), [HU15](HU15), [HU12](HU12), [HU10](HU10) | 14 | 12 |
-| **Total** | **12 historias** | **46** | |
+| 2 | [HU03](HU03), [HU04](HU04), [HU05](HU05), [HU06](HU06), [HU13](HU13), [HU14](HU14), [HU11](HU11) | 29 | 11 (MVP completo) |
+| 3 | [HU09](HU09), [HU15](HU15), [HU12](HU12), [HU10](HU10) | 14 | 15 |
+| **Total** | **15 historias** | **59** | |
+
+El Sprint 2 se trabaja en dos frentes, cada uno en este orden: HU03 → HU04 → HU13 → HU14 (artistas y premios) y HU05 → HU06 → HU11 (coleccionistas).
 
 ## Tipos de tarea
 
@@ -58,10 +63,4 @@ Cada historia se divide en seis tareas; cada tarea es un issue del tablero. El n
 
 ## Backlog alterno
 
-Estas historias no forman parte del compromiso. Se pasan al tablero, en este orden, solo si el Sprint 3 avanza según lo planeado. Cada una se divide en las mismas seis tareas que las demás.
-
-| Orden | HU | Historia | Puntos | Nota |
-|---|---|---|---|---|
-| A1 | [HU13](HU13) | Crear premios | 3 | Solo tiene sentido junto con [HU14](HU14) |
-| A2 | [HU14](HU14) | Agregar un premio a un artista | 5 | Depende de HU13 o de premios existentes |
-| A3 | [HU11](HU11) | Agregar un álbum a un coleccionista | 5 | El backend no distingue entre vender e intercambiar; acordar la interpretación con los tutores |
+Queda vacío: [HU13](HU13), [HU14](HU14) y [HU11](HU11) pasaron al Sprint 2. Cada una se divide en las mismas seis tareas que las demás.

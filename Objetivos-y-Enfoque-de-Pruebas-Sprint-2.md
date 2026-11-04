@@ -3,7 +3,7 @@
 
 ## 1. Introducción
 
-La estrategia de pruebas del Sprint 2 de **MobileVynils** tiene como propósito verificar el correcto funcionamiento de las funcionalidades de consulta de artistas y coleccionistas, garantizando el cumplimiento de los criterios de aceptación establecidos para las historias de usuario seleccionadas.
+La estrategia de pruebas del Sprint 2 de **MobileVynils** tiene como propósito verificar el correcto funcionamiento de las funcionalidades de consulta de artistas y coleccionistas, de premios y de álbumes de un coleccionista, garantizando el cumplimiento de los criterios de aceptación establecidos para las historias de usuario seleccionadas.
 
 Para orientar las actividades de validación, se definen objetivos bajo el enfoque **SMART** (específicos, medibles, alcanzables, relevantes y delimitados en el tiempo). Estos objetivos permiten establecer criterios verificables, medir los resultados obtenidos y realizar seguimiento al cumplimiento de las pruebas durante la iteración.
 
@@ -13,7 +13,7 @@ El enfoque de pruebas contempla principalmente la ejecución de pruebas funciona
 
 ## 2. Objetivos de pruebas
 
-Los objetivos definidos para el Sprint 2 se encuentran orientados a validar las cuatro historias de usuario relacionadas con artistas y coleccionistas, así como los componentes transversales necesarios para su funcionamiento.
+Los objetivos definidos para el Sprint 2 se encuentran orientados a validar las siete historias de usuario relacionadas con artistas, premios y coleccionistas, así como los componentes transversales necesarios para su funcionamiento.
 
 | Código | Objetivo | Alcance |
 |---|---|---|
@@ -21,7 +21,10 @@ Los objetivos definidos para el Sprint 2 se encuentran orientados a validar las 
 | OBJ-02 | Consultar el detalle de un artista | HU04 |
 | OBJ-03 | Consultar el listado de coleccionistas | HU05 |
 | OBJ-04 | Consultar el detalle de un coleccionista | HU06 |
-| OBJ-05 | Componentes transversales y regresión del Sprint 1 | Navegación, conexión, almacenamiento, componentes compartidos y HU01, HU02, HU07 y HU08 |
+| OBJ-05 | Crear premios | HU13 |
+| OBJ-06 | Agregar un premio a un artista | HU14 |
+| OBJ-07 | Agregar un álbum a un coleccionista | HU11 |
+| OBJ-08 | Componentes transversales y regresión del Sprint 1 | Navegación, conexión, almacenamiento, componentes compartidos y HU01, HU02, HU07 y HU08 |
 
 ### 2.1. OBJ-01: Consultar el listado de artistas
 
@@ -71,7 +74,43 @@ _Por completar: descripción del objetivo._
 | **Relevante** | _Por completar._ |
 | **Temporal** | Finalizar las pruebas E2E de HU06 a más tardar el _dd_ de noviembre de 2026. |
 
-### 2.5. OBJ-05: Componentes transversales y regresión del Sprint 1
+### 2.5. OBJ-05: Crear premios
+
+_Por completar: descripción del objetivo._
+
+| Criterio SMART | Descripción |
+|---|---|
+| **Específico** | _Por completar._ |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU13. _Por completar._ |
+| **Alcanzable** | Se cuenta con el endpoint `POST /prizes`. _Por completar._ |
+| **Relevante** | _Por completar._ |
+| **Temporal** | Finalizar las pruebas E2E de HU13 a más tardar el _dd_ de noviembre de 2026. |
+
+### 2.6. OBJ-06: Agregar un premio a un artista
+
+_Por completar: descripción del objetivo._
+
+| Criterio SMART | Descripción |
+|---|---|
+| **Específico** | _Por completar._ |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU14. _Por completar._ |
+| **Alcanzable** | Se dispone de los endpoints `POST /prizes/:prizeId/musicians/:musicianId` y `POST /prizes/:prizeId/bands/:bandId`. _Por completar._ |
+| **Relevante** | _Por completar._ |
+| **Temporal** | Finalizar las pruebas E2E de HU14 a más tardar el _dd_ de noviembre de 2026. |
+
+### 2.7. OBJ-07: Agregar un álbum a un coleccionista
+
+_Por completar: descripción del objetivo._
+
+| Criterio SMART | Descripción |
+|---|---|
+| **Específico** | _Por completar._ |
+| **Medible** | Ejecutar y documentar el 100 % de los escenarios de HU11. _Por completar._ |
+| **Alcanzable** | Se cuenta con el endpoint `POST /collectors/:collectorId/albums/:albumId`. _Por completar._ |
+| **Relevante** | _Por completar._ |
+| **Temporal** | Finalizar las pruebas E2E de HU11 a más tardar el _dd_ de noviembre de 2026. |
+
+### 2.8. OBJ-08: Componentes transversales y regresión del Sprint 1
 
 _Por completar: descripción del objetivo y número de escenarios transversales._
 
@@ -87,7 +126,7 @@ _Por completar: descripción del objetivo y número de escenarios transversales.
 
 ## 3. Enfoque de pruebas
 
-El enfoque de pruebas del Sprint 2 se concentra en la **validación funcional** de las historias de usuario HU03, HU04, HU05 y HU06, considerando tanto el comportamiento esperado de las funcionalidades como el tratamiento de errores de conexión, respuestas vacías y restricciones de acceso según el rol del usuario.
+El enfoque de pruebas del Sprint 2 se concentra en la **validación funcional** de las historias de usuario HU03, HU04, HU05, HU06, HU13, HU14 y HU11, considerando tanto el comportamiento esperado de las funcionalidades como el tratamiento de errores de conexión, respuestas vacías y restricciones de acceso según el rol del usuario.
 
 Las pruebas se desarrollarán principalmente en el nivel de sistema, mediante la ejecución de escenarios E2E manuales y automatizados que permitan verificar los recorridos completos desde la interfaz de usuario hasta la interacción con los servicios del backend. En el nivel de aceptación se comprobará el cumplimiento de los criterios establecidos para cada historia de usuario.
 
@@ -136,11 +175,11 @@ La siguiente matriz presenta las combinaciones de técnicas, niveles y tipos de 
 
 | Nivel | Tipo | Técnica | Alcance de validación |
 |---|---|---|---|
-| **Unitario** | _Por completar_ | _Por completar_ | _Por completar._ **HU03 a HU06.** |
-| **Integración** | Funcional, mixto | Pruebas automatizadas de interacción con la API REST | Verificar las solicitudes y respuestas entre la aplicación y el backend para consultar artistas y coleccionistas, incluyendo el manejo de errores. **HU03, HU04, HU05 y HU06.** |
-| **Sistema** | Funcional, mixto | Pruebas E2E manuales basadas en escenarios | Recorrer las funcionalidades desde la interfaz hasta el backend y comprobar los resultados visibles y el manejo de errores. **HU03, HU04, HU05 y HU06.** |
-| **Sistema** | Funcional, positivo | Pruebas E2E automatizadas con Espresso | Implementar y ejecutar al menos un escenario automatizado del flujo principal de cada historia, verificando el resultado esperado en la interfaz. **HU03, HU04, HU05 y HU06.** |
-| **Aceptación** | Funcional, mixto | Pruebas manuales guiadas por checklist de criterios de aceptación | Comprobar el cumplimiento de los criterios de aceptación de las historias seleccionadas. **HU03, HU04, HU05 y HU06.** |
+| **Unitario** | _Por completar_ | _Por completar_ | _Por completar._ **HU03, HU04, HU05, HU06, HU13, HU14 y HU11.** |
+| **Integración** | Funcional, mixto | Pruebas automatizadas de interacción con la API REST | Verificar las solicitudes y respuestas entre la aplicación y el backend para consultar artistas y coleccionistas, crear y asignar premios y agregar álbumes a un coleccionista, incluyendo el manejo de errores. **HU03, HU04, HU05, HU06, HU13, HU14 y HU11.** |
+| **Sistema** | Funcional, mixto | Pruebas E2E manuales basadas en escenarios | Recorrer las funcionalidades desde la interfaz hasta el backend y comprobar los resultados visibles y el manejo de errores. **HU03, HU04, HU05, HU06, HU13, HU14 y HU11.** |
+| **Sistema** | Funcional, positivo | Pruebas E2E automatizadas con Espresso | Implementar y ejecutar al menos un escenario automatizado del flujo principal de cada historia, verificando el resultado esperado en la interfaz. **HU03, HU04, HU05, HU06, HU13, HU14 y HU11.** |
+| **Aceptación** | Funcional, mixto | Pruebas manuales guiadas por checklist de criterios de aceptación | Comprobar el cumplimiento de los criterios de aceptación de las historias seleccionadas. **HU03, HU04, HU05, HU06, HU13, HU14 y HU11.** |
 | **Sistema** | Funcional, positivo, regresión | Reejecución de escenarios E2E automatizados | Verificar que los flujos principales continúen funcionando después de integrar cambios y en la versión candidata a entrega. **HU01 a HU08 del MVP.** |
 
 > **Nota:** El término *mixto* se utiliza para identificar las pruebas que contemplan tanto escenarios positivos como negativos.
