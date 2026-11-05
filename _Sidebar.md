@@ -25,6 +25,7 @@
   * [Planificación y recursos](Planificacion-y-Recursos)
   * [Inventario de pruebas](Inventario-de-Pruebas)
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas)
+* [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
