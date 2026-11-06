@@ -52,16 +52,22 @@ Se definen seis escenarios para verificar la información del artista, la navega
 ---
 
 ## HU05: Consultar el listado de coleccionistas
-
+ 
 **Funcionalidad:** FC-07: Consultar el listado de coleccionistas.
 
-_Por completar: qué verifican los escenarios._
+Se definen seis escenarios para verificar los datos de cada coleccionista, el orden por nombre, la ausencia de la acción de creación en ambos roles, la actualización de la lista, la navegación al detalle y el manejo de fallos de conexión con y sin datos guardados.
 
-**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+**Total:** 6 escenarios | **Automatizados:** 6 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+| **PE-45** | 04/11/2026 | **Consultar coleccionistas como visitante:** El coleccionista creado para la prueba se muestra con su número de posición, iniciales, nombre, correo y "Sin álbumes aún". Cada coleccionista que responde `GET /collectors` aparece con su número, correo y resumen de álbumes y favoritos. La lista está ordenada por nombre y no muestra el botón "+". | Positivo | Automatizada |
+| **PE-46** | 04/11/2026 | **Consultar coleccionistas como coleccionista:** Al entrar con este rol y abrir la pestaña Coleccionistas se muestra la misma información y el mismo orden que como visitante. El botón "+" no se muestra en esta pestaña. | Positivo | Automatizada |
+| **PE-47** | 04/11/2026 | **Error sin datos guardados y reintento:** Sin coleccionistas guardados y con la conexión al backend cortada, al abrir la pestaña se muestra "No se pudieron cargar los coleccionistas" con la opción Reintentar. Al restablecer la conexión y tocar Reintentar, se carga la lista con los datos del coleccionista creado. | Mixto | Automatizada |
+| **PE-48** | 04/11/2026 | **Actualizar sin conexión con la lista guardada:** Con la lista abierta y la conexión cortada, al deslizar hacia abajo se muestra "Sin conexión. Mostrando los datos guardados". La fila del coleccionista conserva su número, iniciales, nombre y correo. | Negativo | Automatizada |
+| **PE-49** | 04/11/2026 | **Actualizar la lista:** Con la lista abierta se crea un coleccionista en el backend. Al deslizar hacia abajo, aparece con sus iniciales, nombre, correo y "Sin álbumes aún". | Positivo | Automatizada |
+| **PE-50** | 04/11/2026 | **Abrir el detalle desde la lista:** Al tocar la fila de un coleccionista se navega a su detalle con el identificador de ese coleccionista. En esta historia, el destino es la pantalla provisional hasta integrar HU06. | Positivo | Automatizada |
+
 
 ---
 
