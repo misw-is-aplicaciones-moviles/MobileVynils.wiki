@@ -1,4 +1,4 @@
-  # Planificación y Recursos
+  # Planificación y Recursos - Sprint 2
 
 ## 1. Duración de la iteración de pruebas
 
