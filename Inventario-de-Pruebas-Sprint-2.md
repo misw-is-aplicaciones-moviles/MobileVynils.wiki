@@ -22,13 +22,24 @@ Los escenarios se clasifican según las condiciones evaluadas:
 
 **Funcionalidad:** FC-05: Consultar el listado de artistas.
 
-_Por completar: qué verifican los escenarios._
+Se definen doce escenarios para verificar los datos de cada artista, el orden por nombre, los filtros por tipo, la ausencia de la acción de creación en ambos roles, la actualización de la lista, la navegación al detalle y el comportamiento ante problemas de conexión.
 
-**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+**Total:** 12 escenarios | **Automatizados:** 11 | **Manuales:** 1
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-27** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+| **PE-51** | 03/11/2026 | **Consultar artistas como visitante:** Se muestran músicos y bandas ordenados por nombre, con su tipo y año, incluidos los artistas creados para la prueba y los de los datos iniciales. El filtro Todos está seleccionado y no aparece el botón "+". | Positivo | Automatizada |
+| **PE-52** | 03/11/2026 | **Consultar artistas como coleccionista:** Al entrar con este rol y abrir la pestaña Artistas se muestra la misma información en el mismo orden, sin el botón "+". | Positivo | Automatizada |
+| **PE-53** | 03/11/2026 | **Tercera línea de cada fila:** Las bandas muestran sus álbumes e integrantes, como "2 álbumes · 2 integrantes" o "1 álbum · 1 integrante". Sus integrantes muestran "Integrante de" y el nombre de la banda; los demás músicos muestran sus álbumes. | Positivo | Automatizada |
+| **PE-54** | 03/11/2026 | **Filtrar músicos:** Al elegir Músicos se muestran solo músicos, ordenados por nombre, con ese filtro seleccionado. | Positivo | Automatizada |
+| **PE-55** | 03/11/2026 | **Filtrar bandas:** Al elegir Bandas se muestran solo bandas, ordenadas por nombre, con ese filtro seleccionado. | Positivo | Automatizada |
+| **PE-56** | 03/11/2026 | **Volver a todos los artistas:** Desde el filtro Bandas, al elegir Todos vuelven a mostrarse músicos y bandas. | Positivo | Automatizada |
+| **PE-57** | 03/11/2026 | **Conservar el filtro al recrear la pantalla:** Con Músicos seleccionado, después de recrear la actividad se conserva el filtro y la lista sigue mostrando solo músicos. | Positivo | Automatizada |
+| **PE-58** | 03/11/2026 | **Error sin datos guardados y reintento:** Sin artistas guardados y con la conexión al backend cortada, al abrir la pestaña se muestra "No se pudieron cargar los artistas" con la opción Reintentar. Al restablecer la conexión y tocar Reintentar, se carga la lista. | Mixto | Automatizada |
+| **PE-59** | 03/11/2026 | **Actualizar sin conexión con la lista guardada:** Con la lista abierta y la conexión cortada, al deslizar hacia abajo se muestra "Sin conexión. Mostrando los datos guardados" y las filas se conservan. | Negativo | Automatizada |
+| **PE-60** | 03/11/2026 | **Actualizar la lista:** Con la lista abierta se crea un músico en el backend. Al deslizar hacia abajo, aparece con su tipo, año y "0 álbumes". | Positivo | Automatizada |
+| **PE-61** | 03/11/2026 | **Abrir el detalle desde la lista:** Al tocar la fila de una banda se abre su detalle con el identificador y el tipo de ese artista. | Positivo | Automatizada |
+| **PE-62** | 08/11/2026 | **Abrir la aplicación sin conexión con artistas guardados:** Se cierra la aplicación después de consultar la lista y se desactiva la red del dispositivo. Al abrirla, se muestran los artistas guardados con el aviso "Sin conexión. Mostrando los datos guardados", sin cierres inesperados. Al recuperar la red y deslizar hacia abajo, la lista se actualiza. | Mixto | Manual |
 
 ---
 
@@ -95,13 +106,19 @@ Se definen siete escenarios para verificar el contacto, los favoritos y los álb
 
 **Funcionalidad:** FC-09: Crear premios.
 
-_Por completar: qué verifican los escenarios._
+Se definen siete escenarios para verificar la creación del premio y su continuidad hasta la asignación, los campos obligatorios, la cancelación sin escritura, los toques repetidos, el resultado incierto ante una falla de conexión y la presentación del formulario en un dispositivo físico.
 
-**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+**Total:** 7 escenarios | **Automatizados:** 6 | **Manuales:** 1
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+| **PE-63** | 05/11/2026 | **Crear un premio y volver al selector:** Como Coleccionista, desde "Elegir premio" se completa el formulario con espacios sobrantes. Se regresa al selector con el aviso "Premio creado", sin cubrir el botón Continuar. El premio es la primera fila y queda seleccionado. El backend registra un único premio con los valores recortados y el aviso no reaparece al recrear la actividad. | Positivo | Automatizada |
+| **PE-64** | 05/11/2026 | **Campos obligatorios sin enviar:** Con el formulario vacío, "Crear premio" muestra "Campo obligatorio" en los tres campos. Un nombre con solo espacios mantiene el error únicamente en ese campo. Los datos y el error se conservan al recrear la actividad; escribir un nombre retira su error. El backend no registra ningún premio. | Negativo | Automatizada |
+| **PE-65** | 05/11/2026 | **Cancelar y cerrar sin escritura:** Con un premio elegido en el selector, se abre el formulario, se escribe y se toca Cancelar; se repite con la X. En ambos casos se regresa al selector con el mismo premio elegido, sin aviso, el formulario vuelve a abrirse vacío y el backend no cambia. | Positivo | Automatizada |
+| **PE-66** | 05/11/2026 | **Crear y continuar hasta la asignación:** Con el premio recién creado se elige una fecha y se asigna al artista. El detalle muestra el premio y el backend registra la asociación con ese premio y esa fecha. | Positivo | Automatizada |
+| **PE-67** | 05/11/2026 | **Toques repetidos en "Crear un premio nuevo":** Dos toques seguidos abren un solo formulario; al cerrarlo con la X se regresa directamente al selector. | Positivo | Automatizada |
+| **PE-68** | 05/11/2026 | **Resultado incierto sin duplicar el premio:** Al interrumpir el envío se muestra que no se pudo confirmar si el premio se guardó, los campos se bloquean y el botón cambia a Comprobar. Sin conexión se muestra "No se pudo comprobar". Al restablecerla se muestra que el premio no aparece en el catálogo y "Crear premio" vuelve a estar disponible. Al final existe un único premio con ese nombre. | Mixto | Automatizada |
+| **PE-69** | 08/11/2026 | **Formulario con fuente grande y rotación real:** En un dispositivo físico, con el tamaño de fuente del sistema al máximo, los campos, los errores y los botones de "Nuevo premio" se pueden leer y usar. Al girar el dispositivo se conserva lo escrito, sin cierres inesperados. | Positivo | Manual |
 
 ---
 
