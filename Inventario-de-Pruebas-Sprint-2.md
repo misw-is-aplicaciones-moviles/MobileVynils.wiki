@@ -1,4 +1,3 @@
-
 # Inventario de pruebas: Sprint 2
 
 ## Descripción general
@@ -37,13 +36,18 @@ _Por completar: qué verifican los escenarios._
 
 **Funcionalidad:** FC-06: Consultar el detalle de un artista.
 
-_Por completar: qué verifican los escenarios._
+Se definen seis escenarios para verificar la información del artista, la navegación hacia álbumes e integrantes, la conservación del estado, el manejo de secciones vacías, las diferencias entre roles y la respuesta ante un artista inexistente.
 
-**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+**Total:** 6 escenarios | **Automatizados:** 6 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+| **PE-34** | 05/11/2026 | **Consultar músico, abrir un álbum y conservar el estado:** Como Visitante, se muestran nombre, descripción, año de nacimiento y contador de los ocho álbumes preparados para la prueba, sin acciones de escritura. Se abre el último álbum y se regresa al músico. Al recrear la actividad se conservan la fila visible, la posición y el rol; la pestaña Artistas permite regresar al listado. | Positivo | Automatizada |
+| **PE-35** | 05/11/2026 | **Consultar banda y navegar a un integrante como coleccionista:** Se muestran la cabecera de banda, su año de creación y el contador de los seis integrantes preparados. Se localiza el último integrante mediante desplazamiento, se abre su detalle de músico y Atrás devuelve a la banda conservando el rol. Agregar premio abre el selector de HU14; una búsqueda sin coincidencias muestra el mensaje correspondiente y cerrar devuelve a la banda. | Mixto | Automatizada |
+| **PE-36** | 05/11/2026 | **Artistas con secciones vacías:** Un músico sin álbumes conserva su detalle y muestra el mensaje de álbumes vacíos. Una banda sin integrantes ni álbumes conserva su detalle y muestra ambos mensajes informativos. | Positivo | Automatizada |
+| **PE-37** | 05/11/2026 | **Abrir artista desde un álbum y regresar al origen:** El enlace del artista en HU02 abre el detalle del músico asociado y selecciona la pestaña Artistas. Atrás regresa al mismo álbum y selecciona Álbumes. Al eliminar el músico preparado y volver a consultar el álbum, se muestra “sin artista” y el enlace deja de ser interactivo. | Mixto | Automatizada |
+| **PE-38** | 05/11/2026 | **Cambiar de rol desde el detalle:** Como Coleccionista, se abre el selector de premios y se regresa al detalle. El chip de rol abre el selector de roles sin barra inferior. Al entrar nuevamente como Visitante, se conserva ese rol y no aparece Agregar premio; Atrás devuelve al catálogo de artistas con el mismo rol. | Positivo | Automatizada |
+| **PE-39** | 05/11/2026 | **Consultar un músico eliminado:** Después de cargar su fila en el catálogo se elimina el músico preparado para la prueba. Abrir la fila muestra el estado de artista inexistente; reintentar mantiene ese estado mientras continúa eliminado. La cabecera permite regresar al listado sin mostrar una acción de creación. | Negativo | Automatizada |
 
 ---
 
@@ -99,13 +103,19 @@ _Por completar: qué verifican los escenarios._
 
 **Funcionalidad:** FC-10: Agregar un premio a un artista.
 
-_Por completar: qué verifican los escenarios._
+Se definen cinco escenarios para verificar la asignación a ambos tipos de artista, la búsqueda y las restricciones de selección, la fecha obligatoria, la conservación de entradas, la cancelación y la recuperación de un fallo de red.
 
-**Total:** _N_ escenarios | **Automatizados:** _N_ | **Manuales:** _N_
+La creación de un premio nuevo pertenece a HU13 y no se presenta como implementada o validada por estos escenarios.
+
+**Total:** 5 escenarios | **Automatizados:** 5 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-_NN_** | _dd/11/2026_ | **_Título_:** _Resultado esperado._ | _Tipo_ | _Ejecución_ |
+| **PE-40** | 05/11/2026 | **Asignar un premio a un músico:** Desde su detalle como Coleccionista, se busca y selecciona el premio preparado. Sin fecha no se permite guardar; al elegirla y confirmar se registra la asignación y se vuelve al detalle con aviso de éxito, contador actualizado, nombre, organización, fecha y fila resaltada. El GET del artista confirma una única asociación y la fecha en medianoche UTC; recrear la actividad no duplica la asignación. | Positivo | Automatizada |
+| **PE-41** | 05/11/2026 | **Asignar un premio a una banda:** Se completa el mismo recorrido para una banda. El detalle muestra el premio asignado y sus datos; el GET de la banda confirma una única asociación con la fecha elegida. Recrear la actividad conserva el premio sin duplicarlo. | Positivo | Automatizada |
+| **PE-42** | 05/11/2026 | **Buscar premios y bloquear asignaciones propias:** La búsqueda por nombre muestra el premio ya asignado al artista con su aviso visible y no habilita Continuar al intentar seleccionarlo. Una consulta sin coincidencias muestra el estado vacío. Un premio asignado únicamente a otro artista sí puede seleccionarse y habilita Continuar. Cerrar el selector conserva el contador y las asociaciones originales. | Mixto | Automatizada |
+| **PE-43** | 05/11/2026 | **Fecha obligatoria, recreación y cancelación sin escritura:** Sin fecha, Asignar premio permanece deshabilitado. Elegir una fecha y recrear la actividad conserva la fecha, el premio y el contexto del artista. Cerrar y reabrir la hoja conserva las entradas; volver a cerrarla y cancelar el selector devuelve al detalle sin registrar una asociación. | Mixto | Automatizada |
+| **PE-44** | 05/11/2026 | **Fallo de red y recuperación con revisión del artista:** Al interrumpir el envío se muestra el estado de resultado incierto y se bloquea otro envío desde esa hoja. Se restablece la conexión y se comprueba que no se registró una asociación. Revisar el artista devuelve al detalle sin premios nuevos; iniciar una nueva asignación explícita permite guardar una sola asociación y actualizar el detalle. | Mixto | Automatizada |
 
 ---
 
