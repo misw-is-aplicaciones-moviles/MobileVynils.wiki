@@ -114,5 +114,8 @@ Tabla 7. Distribución de esfuerzo
 Teniendo en cuenta la anterior tabla se genera un diagrama de GANTT con las actividades para ver de una manera gráfica la progresión a lo largo del Sprint 2 para esta estrategia de pruebas:
 
 <p align="center">
+
+   
+<img width="1280" height="720" alt="gantt-sprint2" src="https://github.com/user-attachments/assets/3b151b74-6051-409c-84c5-8e910ed7a6a5" />
   <em>Figura 1. Diagrama de GANTT Sprint 2.</em>
 </p>
