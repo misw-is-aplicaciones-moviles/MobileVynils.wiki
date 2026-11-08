@@ -32,7 +32,7 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 | HU03: Consultar el listado de artistas | _Pendiente (página `Ver-Scripts-HU3`)_ |
 | HU04: Consultar el detalle de un artista | [Ver scripts](Ver-Scripts-HU4) |
 | HU05: Consultar el listado de coleccionistas |  [Ver scripts](Ver-Scripts-HU5) |
-| HU06: Consultar el detalle de un coleccionista | _Pendiente (página `Ver-Scripts-HU6`)_ |
+| HU06: Consultar el detalle de un coleccionista | [Ver scripts](Ver-Scripts-HU6) |
 | HU11: Agregar un álbum a un coleccionista | [Ver scripts](Ver-Scripts-HU11) |
 | HU13: Crear premios | _Pendiente (página `Ver-Scripts-HU13`)_ |
 | HU14: Agregar un premio a un artista | _Pendiente (página `Ver-Scripts-HU14`)_ |
@@ -52,7 +52,7 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 | HU03: Consultar el listado de artistas | _Pendiente (página `Ver-Reportes-HU3`)_ |
 | HU04: Consultar el detalle de un artista | [Ver reportes](Ver-Reportes-HU4) |
 | HU05: Consultar el listado de coleccionistas | [Ver reportes](Ver-Reportes-HU5) |
-| HU06: Consultar el detalle de un coleccionista | _Pendiente (página `Ver-Reportes-HU6`)_ |
+| HU06: Consultar el detalle de un coleccionista | [Ver reportes](Ver-Reportes-HU6) |
 | HU11: Agregar un álbum a un coleccionista | [Ver reportes](Ver-Reportes-HU11) |
 | HU13: Crear premios | _Pendiente (página `Ver-Reportes-HU13`)_ |
 | HU14: Agregar un premio a un artista | _Pendiente (página `Ver-Reportes-HU14`)_ |
