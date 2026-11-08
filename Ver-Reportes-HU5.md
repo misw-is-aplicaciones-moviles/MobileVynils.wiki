@@ -23,7 +23,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 ### **1.1. Reporte:**  
 
-<img width="80%" alt="image" src="https://github.com/user-attachments/assets/f4ef21ea-1de7-469f-a140-503bc8687d95" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/f4ef21ea-1de7-469f-a140-503bc8687d95" />
  
 
 ---
@@ -45,4 +45,5 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 ### **2.1. Reporte:**
 
-<img width="1255" height="447" alt="image" src="https://github.com/user-attachments/assets/6e7486ac-4364-45b6-8168-11ebe674f9d2" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/54b8b168-4362-4a50-a29d-80e6a91290e0" />
+ 
