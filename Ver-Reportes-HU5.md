@@ -23,7 +23,8 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 ### **1.1. Reporte:**  
 
-<img width="1290" height="633" alt="image" src="https://github.com/user-attachments/assets/d07af57f-cac8-4758-9618-2be48c0064ae" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/f4ef21ea-1de7-469f-a140-503bc8687d95" />
+ 
 
 ---
 
