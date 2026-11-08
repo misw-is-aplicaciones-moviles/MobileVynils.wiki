@@ -37,6 +37,9 @@
   * [Planificación y recursos](Planificacion-y-Recursos-Sprint-2)
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-2)
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-2)
+* **Perfilamiento y Optimizaciones**
+  * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-2)
+  * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
 
 #### Desarrollo: Sprint 3
 * [Sprint 3 · Gestión musical adicional](Sprint-3)
