@@ -12,12 +12,13 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Fecha:** 08/11/2026
 
-**Resultado:** 6 pruebas exitosas.
+**Resultado:** 22 pruebas exitosas.
 
 **Comando ejecutado:**
 
 ```bash
-./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.CollectorListScreenTest"
+./gradlew testDebugUnitTest --tests "co.edu.uniandes.vinilos.viewmodels.CollectorListViewModelTest" --tests "co.edu.uniandes.vinilos.viewmodels.CollectorInitialsTest" --tests "co.edu.uniandes.vinilos.network.dto.CollectorMappersTest.the counts*" --tests "co.edu.uniandes.vinilos.network.dto.CollectorMappersTest.missing lists*" --tests "co.edu.uniandes.vinilos.network.dto.CollectorMappersTest.a collector without*" --tests "co.edu.uniandes.vinilos.database.CollectorEntityMappersTest" --tests "co.edu.uniandes.vinilos.repositories.CollectorRepositoryImplTest.filled Room*" --tests "co.edu.uniandes.vinilos.repositories.CollectorRepositoryImplTest.force refresh*" --tests "co.edu.uniandes.vinilos.repositories.CollectorRepositoryImplTest.an empty backend*" --tests "co.edu.uniandes.vinilos.repositories.CollectorRepositoryImplTest.a failed load*" --tests "co.edu.uniandes.vinilos.network.CollectorServiceAdapterTest.GET collectors*" --tests "co.edu.uniandes.vinilos.network.CollectorServiceAdapterTest.a failing call*" --tests "co.edu.uniandes.vinilos.network.CollectorServiceAdapterTest.constructing*" --tests "co.edu.uniandes.vinilos.network.CollectorServiceAdapterTest.api provider*"
+
 ```
 
 ### **1.1. Reporte:**  
@@ -32,12 +33,12 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Fecha:** 08/11/2026
 
-**Resultado:** 3 pruebas exitosas.
+**Resultado:** 6 pruebas exitosas.
 
 **Comando ejecutado:**
 
 ```bash
-./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.CollectorAdapterTest,co.edu.uniandes.vinilos.database.CollectorDaoTest"
+./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.CollectorListScreenTest"
 
 ```
 
