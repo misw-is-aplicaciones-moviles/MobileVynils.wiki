@@ -28,6 +28,9 @@
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas)
 * [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
+
+---
+
 #### Desarrollo: Sprint 2
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
@@ -41,6 +44,9 @@
 * **Perfilamiento y Optimizaciones**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-2)
   * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
+
+
+---
 
 #### Desarrollo: Sprint 3
 * [Sprint 3 · Gestión musical adicional](Sprint-3)
