@@ -68,22 +68,24 @@ Resultado por clase: `PrizePickerViewModelTest` 13, `PrizeRepositoryImplTest` 20
 
 ### 1.1. Reporte
 
-<img width="1400" height="900" alt="unitarias-api" src="https://github.com/user-attachments/assets/6c90e311-7bd7-43a2-9ba0-b7e3afcf0054" />
+<img width="1400" height="900" alt="unitarias-api" src="https://github.com/user-attachments/assets/047964cc-dbef-4461-adc4-14d8e319345e" />
 
 ---
 
-## 2. Pruebas E2E: Android API 31
+## 2. Pruebas E2E: Android API 37
 
-**Dispositivo:** Tablet Huawei DBY-W09, Android 12 / API 31, conectada por USB; BackVynils local mediante redirección del puerto 3000 de la tablet al puerto 3302 del equipo.
+**Dispositivo:** Emulador Medium_Phone_API_37.0, Android 17 / API 37; BackVynils local en el puerto 3000.
 
 **Fecha:** 08/11/2026
 
-**Resultado:** 5 pruebas ejecutadas: 1 exitosa y 4 fallidas (0 errores, 0 omitidas).
+**Resultado:** 5 pruebas exitosas (0 fallos, 0 errores, 0 omitidas) en la última ejecución completa.
 
 **Comando ejecutado:**
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_SERIAL=QEPBB21911200132 \
+/home/kausaustralis/Android/Sdk/platform-tools/adb -s emulator-5554 reverse tcp:3000 tcp:3000
+
+ANDROID_SERIAL=emulator-5554 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
 ./gradlew connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.PrizePickerScreenTest \
   -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true \
@@ -95,11 +97,14 @@ JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_SERIAL=QEPBB21911200132 \
   -Dorg.gradle.parallel=false
 ```
 
-Corresponden a los cinco métodos propios de `PrizePickerScreenTest`. La ejecución aprobó `required_date_and_selection_survive_recreation_and_cancel_does_not_write`.
+Antes de ejecutar Gradle se detuvo el Compose de BackVynils local, se eliminó `pgdata`, se levantaron sus contenedores y se cargó `sql/data.sql` mediante `psql -U postgres -d vinyls`, después de comprobar HTTP 200 en `/albums`. Esta preparación reproduce la receta indicada; no se añadió el ajuste de secuencias de las ejecuciones anteriores. Se guardó una copia de los datos anteriores fuera de `pgdata`.
 
-Los otros cuatro métodos fallaron en la limpieza de fixtures, dentro de `BackendPrizes.after()`: asignación a músico, asignación a banda, búsqueda de premios asignados y recuperación tras fallo de red. La comprobación inmediata después del DELETE indicó que el artista seguía vinculado al premio; por ejemplo, `DELETE /prizes/103/musicians/116 no quitó ese artista`. El resultado de esos métodos se conserva como fallido. La causa del comportamiento de eliminación requiere revisión; una consulta posterior no demuestra cuál fue el estado en el instante del fallo.
+Corresponden a los cinco métodos de `PrizePickerScreenTest`: asignación a músico, asignación a banda, búsqueda y premios ya asignados, fecha/recreación/cancelación y revisión de resultado incierto con recuperación. La ejecución se limitó a esta clase.
+
+Con esta preparación hubo primero un intento de 4 aprobadas y 1 fallida por `RootViewWithoutFocusException` en la recreación. El caso aislado pasó y la confirmación completa posterior aprobó las cinco. Se conservan ambos reportes; la intermitencia de foco sigue registrada para seguimiento. Los errores de eliminación de asociaciones de las ejecuciones anteriores no aparecieron en la confirmación.
 
 ### 2.1. Reporte
-<img width="1400" height="900" alt="e2e-api31" src="https://github.com/user-attachments/assets/da378b87-84b9-4349-892f-200ab6ea95e5" />
+
+<img width="1400" height="900" alt="e2e-api37" src="https://github.com/user-attachments/assets/e5643581-86a7-4dc3-b0ae-8bcadb3e4780" />
 
 ---
