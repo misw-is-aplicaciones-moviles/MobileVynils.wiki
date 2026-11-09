@@ -115,10 +115,12 @@ En el dispositivo 1 se estimaron picos de CPU de **≈ 40% (HU01), ≈ 30% (HU03
 
 Los picos de **HU08** y **HU11** representan el flujo completo del formulario (apertura, escritura, selección y guardado), no exclusivamente el tiempo de la acción Guardar.
 
-Los **tiempos E2E no se midieron**. Para HU11 sí se encontró una petición `POST /collectors/101/albums/103` que recibió **HTTP 200 en 384 ms**, según OkHttp; esto describe la solicitud de red y no la duración de la operación completa en pantalla.
-
 **Dispositivo 2:** [Análisis de CPU y tiempo.]  
+
+
 **Dispositivo 3:** [Análisis de CPU y tiempo.]  
+
+
 **Comparación entre dispositivos:** [Pendiente.]
 
 ### 5.4. Análisis de ANRs y estabilidad
