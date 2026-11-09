@@ -15,6 +15,7 @@
 * [Retrospectiva Inception (Sprint 0)](Retrospectiva-Inception)
   
 
+---
 #### Desarrollo: Sprint 1
 * [Sprint 1 · Álbumes](Sprint-1)
   * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
