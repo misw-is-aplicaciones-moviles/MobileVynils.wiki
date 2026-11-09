@@ -32,6 +32,7 @@
 ---
 
 #### Desarrollo: Sprint 2
+* [APK Entrega Avance Sprint 2](APK-Sprint-2-Avance)
 * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
 * **Estrategia de pruebas**
