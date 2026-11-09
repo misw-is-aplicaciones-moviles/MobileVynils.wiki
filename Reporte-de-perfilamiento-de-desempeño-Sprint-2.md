@@ -1,34 +1,31 @@
-
 # Reporte de Perfilamiento de Desempeño: Sprint 2
 
 **Proyecto:** Vinilos  
 **Iteración:** Sprint 2  
 **Equipo:** [Nombre del equipo]  
-**Fecha:** [DD/MM/AAAA]   
+**Fecha de las pruebas del dispositivo 1:** 08/11/2026  
+**Fecha de cierre del informe:** [DD/MM/AAAA]  
+**Estado del informe:** Dispositivo 1 documentado; dispositivos 2 y 3 pendientes.
 
 ---
 
 ## 1. Objetivo
 
-Evaluar el desempeño de la aplicación Vinilos durante la ejecución de las cinco historias de usuario implementadas en los sprints 1 y 2.
+Evaluar el desempeño de Vinilos durante la ejecución de cinco historias de usuario de los sprints 1 y 2, observando el **consumo de memoria**, la **utilización de CPU**, los **tiempos de respuesta disponibles** y la presencia de **errores o indicios de ANR**. El perfilamiento se realizará en **tres teléfonos Android físicos**, para comparar comportamientos asociados con distintos entornos de hardware y software.
 
-El perfilamiento busca analizar el consumo de memoria, la utilización de CPU, los tiempos de respuesta y la presencia de posibles bloqueos o errores ANR (Application Not Responding).
-
-Las pruebas se realizan en tres dispositivos Android físicos diferentes, con el propósito de identificar variaciones de rendimiento asociadas a las características de hardware y software.
+**Alcance actual:** se cuenta con una ejecución de cada una de las cinco historias en el dispositivo 1. Falta obtener resultados equivalentes de los otros dos dispositivos. La ausencia de un ANR en estas ejecuciones **no prueba que no pueda ocurrir en otras condiciones**.
 
 ## 2. Historias de usuario evaluadas
 
-Las siguientes historias de usuario forman parte del alcance del perfilamiento:
+| ID | Historia de usuario | Estado previo / inicio del escenario | Acción realizada | Fin del escenario |
+|---|---|---|---|---|
+| **HU01** | Catálogo de álbumes | Pantalla de selección de rol | Elegir Visitante o Coleccionista | Catálogo de álbumes cargado |
+| **HU03** | Listado de artistas | Catálogo de álbumes cargado | Pulsar **Artistas** | Listado de artistas cargado |
+| **HU06** | Detalle de coleccionista | Listado de coleccionistas cargado | Seleccionar un coleccionista | Detalle completo del coleccionista visible |
+| **HU08** | Asociar canción | Detalle del álbum seleccionado cargado | Pulsar **Agregar canción**, escribir nombre y duración, y guardar | Confirmación / resultado del guardado |
+| **HU11** | Agregar álbum a coleccionista | Detalle de un coleccionista cargado | Elegir **Agregar álbum**, seleccionar álbum, ingresar precio y estado, y confirmar | Confirmación / resultado de la asociación |
 
-| ID | Historia de usuario | Escenario evaluado |
-|---|---|---|
-| HU01 | [Nombre de la HU] | [Acciones realizadas] |
-| HU02 | [Nombre de la HU] | [Acciones realizadas] |
-| HU03 | [Nombre de la HU] | [Acciones realizadas] |
-| HU04 | [Nombre de la HU] | [Acciones realizadas] |
-| HU05 | [Nombre de la HU] | [Acciones realizadas] |
-
-Cada historia será evaluada en los tres dispositivos físicos definidos para las pruebas.
+Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 será **Guardar → confirmación** y el de HU11 será **Confirmar asociación → resultado**, sin contar el tiempo de escritura manual. Las mediciones de CPU y memoria comprenden todo el escenario observado en el Profiler.
 
 ## 3. Entorno de pruebas
 
@@ -36,196 +33,234 @@ Cada historia será evaluada en los tres dispositivos físicos definidos para la
 
 | Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Marca y modelo | [Completar] | [Completar] | [Completar] |
-| Versión de Android | [Completar] | [Completar] | [Completar] |
-| Memoria RAM | [Completar] | [Completar] | [Completar] |
-| Procesador | [Completar] | [Completar] | [Completar] |
-| Responsable | [Integrante] | [Integrante] | [Integrante] |
+| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | [Completar] | [Completar] |
+| Identificador del modelo | **23117RA68G** | [Completar] | [Completar] |
+| Versión de Android | **Android 15 (API 35)** | [Completar] | [Completar] |
+| Memoria RAM instalada | ** 8  GB ** | [Completar] | [Completar] |
+| Procesador | **MediaTek Helio G99-Ultra** | [Completar] | [Completar] |
+| Equipo físico | Sí | [Confirmar] | [Confirmar] |
 
-**Nota:** Todos los dispositivos utilizados corresponden a equipos físicos y no a emuladores.
 
 ### 3.2. Herramientas utilizadas
 
-| Herramienta | Propósito |
+| Herramienta | Uso real en estas pruebas |
 |---|---|
-| Android Studio Memory Profiler | Medición del consumo de memoria |
-| Android Studio CPU Profiler | Análisis del uso de CPU |
-| Android Studio System Trace | Identificación de bloqueos y operaciones costosas |
-| Logcat | Identificación de errores y posibles ANRs |
-
-> Ajustar la lista de acuerdo con las herramientas realmente utilizadas.
+| Android Studio → **View Live Telemetry** | Observar CPU (`App`) y memoria total del proceso Vinilos en el tiempo. Exportar `.asdb` y capturas. |
+| **Logcat** / `adb logcat` | Revisar advertencias de rendimiento, errores, posibles ANRs y, cuando estén presentes, peticiones HTTP. |
+| **System Trace / Heap Dump** | **No ejecutados** en estas cinco mediciones. Se pueden usar como análisis posterior si se investigan bloqueos o fugas. |
 
 ## 4. Metodología de perfilamiento
 
-Para cada dispositivo se ejecutaron los escenarios correspondientes a las cinco historias de usuario.
+### 4.1. Condiciones de ejecución
 
-### Procedimiento
+| Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
+|---|---|---|---|
+| Versión de la aplicación (tag/commit) | [Pendiente] | [Completar] | [Completar] |
+| Tipo de compilación | **Debuggable** (observado en Profiler) | [Completar] | [Completar] |
+| Conexión a internet | Wi-Fi  | [Completar] | [Completar] |
+| Repeticiones por HU | **1** | **1** | **1** |
+| Caché | Sin vaciado sistemático documentado; [confirmar] | [Completar] | [Completar] |
+| Rol / álbum / coleccionista usados | [Registrar datos de prueba] | [Completar] | [Completar] |
 
-1. Instalar y ejecutar la versión de Vinilos seleccionada.
-2. Conectar el dispositivo físico a Android Studio.
-3. Iniciar el perfilamiento de memoria y CPU.
-4. Ejecutar las acciones correspondientes a cada historia de usuario.
-5. Registrar el consumo máximo de memoria, uso de CPU y tiempo de respuesta.
-6. Verificar si se presentan bloqueos, cierres inesperados o ANRs.
-7. Guardar las capturas y resultados obtenidos.
 
-### Condiciones de ejecución
+### 4.3. Criterio de medición
 
-| Condición | Configuración |
-|---|---|
-| Versión de la aplicación | [Completar] |
-| Tipo de compilación | [Debug / Release / Profileable] |
-| Conexión a internet | [Wi-Fi / Datos móviles] |
-| Repeticiones por escenario | [Número] |
-| Estado inicial | [Inicio en frío / caliente] |
-| Estado de caché | [Completar] |
-
-### Métricas evaluadas
-
-- **Memoria:** consumo máximo de memoria de la aplicación (MB).
-- **CPU:** porcentaje máximo de utilización durante la ejecución.
-- **Tiempo de respuesta:** tiempo necesario para completar la acción evaluada (ms).
-- **ANR:** presencia o ausencia de bloqueos que generen errores Application Not Responding.
-
-**Criterio de medición:** [Indicar el tipo de memoria, cómo se calcula el porcentaje de CPU y cómo se mide el tiempo de respuesta. Mantener el mismo criterio en todos los dispositivos.]
+- **Memoria máxima (MB):** valor **Total** del gráfico `MEMORY` en Live Telemetry. Cuando no hay lectura sobre el máximo, se informa una **estimación visual**.
+- **CPU máxima (%):** máximo aproximado del área verde **App** de `LIVE_CPU`, no la suma con **Others**. Los porcentajes no están exportados como una serie numérica verificable en este reporte.
+- **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla termina de cargar o confirma el guardado. **No medido** en las pruebas disponibles.
+- **Tiempo HTTP (ms):** solo cuando aparece en OkHttp / Logcat; **no equivale** al tiempo E2E.
+- **ANR y estabilidad:** se reportan eventos observados en pantalla o en Logcat para el intervalo examinado; «no identificado» no asegura ausencia en todas las ejecuciones.
 
 ## 5. Resultados del perfilamiento
 
-A continuación se presentan los resultados de las cinco historias de usuario en los tres dispositivos.
-
 ### 5.1. Resultados por dispositivo e historia
 
-| Dispositivo | Historia | Memoria máxima (MB) | CPU máxima (%) | Tiempo (ms) | ANR |
-|---|---|---|---|---|---|
-| Dispositivo 1 | HU01 | - | - | - | - |
-| Dispositivo 1 | HU02 | - | - | - | - |
-| Dispositivo 1 | HU03 | - | - | - | - |
-| Dispositivo 1 | HU04 | - | - | - | - |
-| Dispositivo 1 | HU05 | - | - | - | - |
-| Dispositivo 2 | HU01 | - | - | - | - |
-| Dispositivo 2 | HU02 | - | - | - | - |
-| Dispositivo 2 | HU03 | - | - | - | - |
-| Dispositivo 2 | HU04 | - | - | - | - |
-| Dispositivo 2 | HU05 | - | - | - | - |
-| Dispositivo 3 | HU01 | - | - | - | - |
-| Dispositivo 3 | HU02 | - | - | - | - |
-| Dispositivo 3 | HU03 | - | - | - | - |
-| Dispositivo 3 | HU04 | - | - | - | - |
-| Dispositivo 3 | HU05 | - | - | - | - |
-
+| Dispositivo | Historia | Memoria máxima (MB) | CPU máxima App (%) | Tiempo E2E (ms) | ANR observado |
+|---|---|---:|---:|---|---|
+| **1 – Redmi Note 13 Pro** | **HU01** | **198** (lectura) | **≈ 40** | No medido | No identificado |
+| **1 – Redmi Note 13 Pro** | **HU03** | **≈ 188** | **≈ 30** | No medido | No identificado |
+| **1 – Redmi Note 13 Pro** | **HU06** | **≈ 170** (lectura de 169.9) | **≈ 20** | No medido | No identificado |
+| **1 – Redmi Note 13 Pro** | **HU08** | **≈ 200** | **≈ 25** | No medido | No identificado |
+| **1 – Redmi Note 13 Pro** | **HU11** | **≈ 205–210** | **≈ 20** | No medido (HTTP: 384 ms) | No identificado |
+| **2 – [Modelo]** | HU01 | — | — | — | — |
+| **2 – [Modelo]** | HU03 | — | — | — | — |
+| **2 – [Modelo]** | HU06 | — | — | — | — |
+| **2 – [Modelo]** | HU08 | — | — | — | — |
+| **2 – [Modelo]** | HU11 | — | — | — | — |
+| **3 – [Modelo]** | HU01 | — | — | — | — |
+| **3 – [Modelo]** | HU03 | — | — | — | — |
+| **3 – [Modelo]** | HU06 | — | — | — | — |
+| **3 – [Modelo]** | HU08 | — | — | — | — |
+| **3 – [Modelo]** | HU11 | — | — | — | — |
+ 
 ### 5.2. Análisis de consumo de memoria
 
-[Describir los resultados observados. Identificar qué historias presentaron mayor consumo, diferencias entre dispositivos y posibles incrementos anormales de memoria.]
+**Dispositivo 1: Redmi Note 13 Pro.**
+
+- **HU01:** al cargar el catálogo de álbumes, la memoria crece desde alrededor de 100 MB hasta una **lectura de 198 MB** cercana al segundo 11. La categoría **Graphics alcanza 68.6 MB** en ese punto; las imágenes y recursos de interfaz podrían contribuir al incremento. Posteriormente se observa alrededor de **189.7 MB**.
+- **HU03:** la grabación comienza con memoria relativamente alta (aproximadamente **188 MB**) y muestra una reducción hacia **157.3 MB**. El máximo puede incluir recursos de la pantalla de álbumes que ya estaba cargada antes de pulsar Artistas.
+- **HU06:** el consumo parte de aproximadamente **151 MB**, aumenta temporalmente a una **lectura de 169.9 MB** en el segundo 13.592 y retorna cerca de **151.2 MB**. En el punto inspeccionado se registraron 24.1 MB Java, 45.8 MB Native y 29.8 MB Graphics, entre otras categorías.
+- **HU08:** durante el flujo de agregar una canción, la memoria oscila y presenta un máximo **visual aproximado de 200 MB**; la lectura de cierre visible es **174.6 MB**.
+- **HU11:** durante la asociación de un álbum se observan varias oscilaciones, con un máximo estimado de **205–210 MB** y una lectura final de **185.4 MB**.
+
+**Hallazgo preliminar:** HU11 registra el mayor máximo de memoria estimado, seguido de HU08 y HU01. Sin embargo, cada escenario parte de pantallas diferentes y puede retener datos anteriores. **Ninguna de estas gráficas, por sí sola, demuestra una fuga de memoria**. Se recomienda analizar objetos retenidos con Heap Dump si el consumo crece al repetir la navegación.
+
+**Dispositivo 2:** [Añadir observaciones y comparación.]  
+**Dispositivo 3:** [Añadir observaciones y comparación.]  
+**Comparación entre dispositivos:** [Completar cuando existan los tres conjuntos.]
 
 ### 5.3. Análisis de CPU y tiempos de respuesta
 
-[Explicar qué funcionalidades generaron mayores picos de CPU o tiempos de respuesta y qué diferencias se presentaron entre los dispositivos.]
+En el dispositivo 1 se estimaron picos de CPU de **≈ 40% (HU01), ≈ 30% (HU03), ≈ 20% (HU06), ≈ 25% (HU08) y ≈ 20% (HU11)**. Son picos **transitorios** del área `App` en Live Telemetry; las gráficas muestran descensos después de la actividad. No se atribuyen a métodos concretos porque no se realizó una traza de métodos o System Trace.
+
+Los picos de **HU08** y **HU11** representan el flujo completo del formulario (apertura, escritura, selección y guardado), no exclusivamente el tiempo de la acción Guardar.
+
+Los **tiempos E2E no se midieron**. Para HU11 sí se encontró una petición `POST /collectors/101/albums/103` que recibió **HTTP 200 en 384 ms**, según OkHttp; esto describe la solicitud de red y no la duración de la operación completa en pantalla.
+
+**Dispositivo 2:** [Análisis de CPU y tiempo.]  
+**Dispositivo 3:** [Análisis de CPU y tiempo.]  
+**Comparación entre dispositivos:** [Pendiente.]
 
 ### 5.4. Análisis de ANRs y estabilidad
 
-[Indicar si se observaron bloqueos del hilo principal, ANRs, cierres inesperados u otros problemas de estabilidad.]
+En los registros examinados **no se identificaron ANRs ni cierres fatales de Vinilos correspondientes a los escenarios evaluados**. Se encontraron, no obstante, advertencias y fallos no fatales que conviene investigar:
+
+| HU | Hallazgo de Logcat | Interpretación / límite |
+|---|---|---|
+| HU01 | `MainActivity onStart took 142ms` y latencia del Looper de 619 ms (18:52:35) | Advertencias del **arranque**, no tiempo E2E del catálogo ni ANR. |
+| HU03 | `Slow handle traversal` (19:05:23) | Indicio de trabajo lento de interfaz; requiere análisis adicional para atribuir causa. |
+| HU06 | En el archivo hay tres `Slow handle traversal` a las 19:09:05–19:09:07 | Se registraron antes de la captura final; **no se ha probado que pertenezcan al instante exacto de apertura del detalle**. |
+| HU08 | Dos `Slow handle traversal` (19:14:06 y 19:14:23); Glide no pudo cargar un recurso remoto (19:14:19) | Posible lentitud visual y fallo de imagen; ninguno confirma fallo del guardado de canción. |
+| HU11 | `Slow handle traversal` (19:17:50), Glide falló al cargar una imagen (19:17:47) y advertencia `UntaggedSocketViolation` (19:17:46) | Posibles mejoras de UI, gestión de errores gráficos y etiquetado de tráfico. **El POST de asociación sí respondió HTTP 200.** |
+
+**Limitación:** las exportaciones de Logcat incluían registros históricos del sistema. Los mensajes se examinaron por timestamp y asociación con Vinilos, sin asumir que todos los errores del dispositivo fueran defectos de la aplicación. La ausencia de mensajes ANR no sustituye un análisis del hilo principal con System Trace.
 
 ## 6. Evidencias del perfilamiento
 
-Se adjuntan capturas y/o trazas obtenidas durante las pruebas realizadas en cada dispositivo.
+ 
+Dispositivo 1: 
 
-### 6.1. Dispositivo 1 – [Modelo]
+### 6.1. Dispositivo 1 – Xiaomi Redmi Note 13 Pro (4G)
+ 
+**Android:** 15 (API 35)  
+**Modelo:** 23117RA68G
 
-**Responsable:** [Integrante]
+#### HU01 – Catálogo de álbumes
+ 
+<img width="70%" alt="Captura de pantalla 2026-11-08 185313" src="https://github.com/user-attachments/assets/91706fef-010b-4e44-b3a1-29e168cf83b4" />
 
-**Evidencia de memoria:**
+**Observación:** pico de memoria de 198 MB; aumento de CPU transitorio (≈ 40%, lectura visual); advertencias de inicio de `MainActivity` sin ANR identificado.
 
-![Memoria dispositivo 1](URL_IMAGEN)
+#### HU03 – Listado de artistas
 
-**Evidencia de CPU:**
+ 
+<img width="70%"  alt="Captura de pantalla 2026-11-08 190543" src="https://github.com/user-attachments/assets/96c80abc-110d-41e7-a351-3f87347f2147" />
 
-![CPU dispositivo 1](URL_IMAGEN)
+**Observación:** memoria descendente durante la prueba, de ≈ 188 MB a 157.3 MB; CPU transitoria de ≈ 30%; una advertencia de interfaz.
 
-**Observaciones:**
+#### HU06 – Detalle de coleccionista
 
-[Resumen del comportamiento de la aplicación al ejecutar las cinco historias de usuario.]
+ 
+<img width="70%" alt="Captura de pantalla 2026-11-08 191154" src="https://github.com/user-attachments/assets/3625cd92-93dd-44a7-8091-f905ab366a9d" />
+
+**Observación:** memoria máxima observada ≈ 170 MB y descenso posterior; CPU ≈ 20%; advertencias históricas de interfaz no atribuibles con certeza al evento perfilado.
+
+#### HU08 – Asociar canción
+
+ 
+<img width="70%"  alt="Captura de pantalla 2026-11-08 191455" src="https://github.com/user-attachments/assets/707c3255-5cd9-4621-be5c-31949436ea0f" />
+
+**Observación:** memoria ≈ 200 MB y CPU ≈ 25%; avisos de procesamiento de interfaz lento y error de carga de imagen. Tiempo E2E del guardado pendiente.
+
+#### HU11 – Agregar álbum a coleccionista
+
+<img width="70%" alt="Captura de pantalla 2026-11-08 191805" src="https://github.com/user-attachments/assets/7c8d73b5-62db-474c-899f-d652c1bc9094" />
+
+**Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
 
 ### 6.2. Dispositivo 2 – [Modelo]
+ 
+**Android/API:** [Completar]  
+**Fecha y versión de Vinilos:** [Completar]
 
-**Responsable:** [Integrante]
-
-**Evidencia de memoria:**
-
-![Memoria dispositivo 2](URL_IMAGEN)
-
-**Evidencia de CPU:**
-
-![CPU dispositivo 2](URL_IMAGEN)
-
-**Observaciones:**
-
-[Resumen del comportamiento de la aplicación al ejecutar las cinco historias de usuario.]
+| HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
+|---|---|---|---|---|
+| HU01 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU03 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU06 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU08 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU11 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
 
 ### 6.3. Dispositivo 3 – [Modelo]
+ 
+**Android/API:** [Completar]  
+**Fecha y versión de Vinilos:** [Completar]
 
-**Responsable:** [Integrante]
+| HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
+|---|---|---|---|---|
+| HU01 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU03 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU06 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU08 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+| HU11 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
 
-**Evidencia de memoria:**
-
-![Memoria dispositivo 3](URL_IMAGEN)
-
-**Evidencia de CPU:**
-
-![CPU dispositivo 3](URL_IMAGEN)
-
-**Observaciones:**
-
-[Resumen del comportamiento de la aplicación al ejecutar las cinco historias de usuario.]
-
-> Se pueden adjuntar capturas adicionales o enlaces a trazas para respaldar los resultados de cada HU.
+> **A los compañeros:** guardar nuevas imágenes en `evidencias/[Nombre-del-dispositivo]/` y enlazarlas desde esta sección. Cambiar los textos `[Agregar]` por rutas relativas reales; no es necesario modificar las secciones de los demás.
 
 ## 7. Optimizaciones y mejoras de desempeño
 
-Durante el desarrollo de los sprints 1 y 2 se aplicaron las siguientes prácticas para mejorar el rendimiento de la aplicación.
+**Estado:** se han identificado oportunidades de mejora, pero no se proporcionó evidencia de PRs o código que permita afirmar que estas optimizaciones ya están implementadas. El equipo debe completar la columna de implementación con cambios reales.
 
-| HU | Problema u oportunidad | Optimización implementada | Evidencia (PR / Código) |
-|---|---|---|---|
-| [HU] | [Descripción] | [Mejora realizada] | [Enlace] |
-| [HU] | [Descripción] | [Mejora realizada] | [Enlace] |
-| [HU] | [Descripción] | [Mejora realizada] | [Enlace] |
+| HU | Problema u oportunidad observada | Optimización propuesta / implementada | Evidencia PR / código | Estado |
+|---|---|---|---|---|
+| HU01 | Memoria gráfica elevada durante carga de álbumes | Revisar escalado, caché y carga eficiente de imágenes | [Enlace] | Pendiente de validar |
+| HU03 / HU06 | Advertencias de interfaz `Slow handle traversal` | Revisar trabajo en hilo principal y renderizado | [Enlace] | Pendiente de validar |
+| HU08 / HU11 | Fallos de imagen remota con Glide | Manejo de errores, placeholders y límites de tamaño de imagen | [Enlace] | Pendiente de validar |
+| HU11 | `UntaggedSocketViolation` | Revisar etiquetado del tráfico de red / política StrictMode | [Enlace] | Pendiente de validar |
+| [HU] | [Otra micro-optimización basada en Android Lint] | [Detalle] | [Enlace] | [Estado] |
 
 ### 7.1. Gestión de memoria
 
-[Describir cómo se optimizó el uso de memoria. Por ejemplo, gestión eficiente de imágenes, liberación de recursos o uso adecuado del ciclo de vida de Android.]
+**Observación:** la memoria presenta picos y reducciones al ejecutar las HU. El perfilamiento no es suficiente para demostrar ausencia de fugas.
+
+**Implementaciones del equipo:** [Documentar manejo de imágenes y caché, referencias a vistas, liberación de recursos, ciclo de vida y enlaces a commits/PRs. No afirmar optimizaciones no verificadas.]
 
 ### 7.2. Prevención de ANRs
 
-[Explicar qué mecanismos se utilizaron para evitar operaciones costosas en el hilo principal, como corrutinas, Dispatchers o procesamiento asíncrono.]
+**Observación:** no se encontraron ANRs correspondientes a los escenarios revisados, pero sí advertencias de interfaz lenta.
+
+**Implementaciones del equipo:** [Indicar uso comprobado de corrutinas, `Dispatchers.IO`, procesamiento fuera del hilo principal y control de solicitudes a red, con rutas de código o PRs.]
 
 ### 7.3. Impacto de las optimizaciones
 
-[Describir si las optimizaciones mejoraron el comportamiento de la aplicación. Incluir mediciones antes y después si están disponibles.]
+[Si existen mediciones antes y después, registrar resultados y dispositivo. Si no, indicar «No se realizó una medición pre/post de optimizaciones; no es posible cuantificar su impacto».]
 
 ## 8. Problemas identificados
 
-Registrar cualquier defecto o comportamiento inesperado encontrado durante el perfilamiento.
+Estos hallazgos requieren **comprobación funcional** antes de clasificarlos como defectos confirmados:
 
-| Problema | Dispositivo / HU | Issue de GitHub | Estado |
+| Hallazgo | Dispositivo / HU | Issue GitHub | Estado |
 |---|---|---|---|
-| [Descripción] | [Modelo / HU] | [Enlace] | [Estado] |
-| [Descripción] | [Modelo / HU] | [Enlace] | [Estado] |
+| Glide no pudo cargar recurso de imagen remota (19:14:19) | Redmi Note 13 Pro / HU08 | [Crear si se reproduce en UI] | Por verificar |
+| Glide no pudo cargar recurso de imagen remota (19:17:47) | Redmi Note 13 Pro / HU11 | [Crear si se reproduce en UI] | Por verificar |
+| Advertencias `Slow handle traversal` | Redmi Note 13 Pro / HU03, HU06 (asociación temporal sin confirmar), HU08, HU11 | [Agregar issue de rendimiento si procede] | En investigación |
+| Advertencia de tráfico `UntaggedSocketViolation` | Redmi Note 13 Pro / HU11 | [Agregar issue] | Por revisar |
 
-Si no se identificaron defectos, indicar que no se observaron problemas durante las pruebas ejecutadas.
+El código de respuesta **HTTP 200** en HU11 aporta evidencia de petición exitosa, pero no valida por sí solo todos los cambios visuales de la asociación en la interfaz.
 
 ## 9. Conclusiones
 
-### Comportamiento general
+### 9.1. Comportamiento general
 
-[Describir cómo se comportó la aplicación durante las pruebas en los tres dispositivos.]
+En el primer dispositivo físico se completó una ejecución exploratoria de cada HU con Live Telemetry y Logcat. Se observaron **picos transitorios de CPU**, fluctuaciones de memoria y advertencias no fatales de renderizado y carga de imágenes. Entre las historias evaluadas, **HU11 registró el mayor consumo máximo estimado de memoria (≈ 205–210 MB)**. La aplicación no presentó ANRs identificables en los fragmentos de evidencia revisados.
 
-### Diferencias entre dispositivos
+### 9.2. Diferencias entre dispositivos
 
-[Explicar las diferencias de memoria, CPU y tiempos de respuesta observadas. Relacionarlas con las características de hardware cuando exista evidencia suficiente.]
+**Pendiente:** aún no existen resultados del dispositivo 2 y del dispositivo 3. No es válido extraer conclusiones sobre fragmentación o diferencias entre procesadores y memoria hasta contar con las mismas HU evaluadas en los tres teléfonos.
 
-### Estabilidad y optimizaciones
+### 9.3. Estabilidad y optimizaciones
 
-[Indicar si se presentaron ANRs, qué prácticas de optimización se implementaron y qué resultados se observaron.]
+Los registros ofrecen indicios de oportunidades de mejora, principalmente en el **renderizado de UI**, el **manejo de fallos al cargar imágenes** y la configuración de **tráfico de red**. Falta vincular estas observaciones con PRs, micro-optimizaciones y prácticas reales del proyecto. Una prueba sin ANR no sustituye la verificación de corrutinas/hilos ni una traza del hilo principal.
 
-### Conclusión final
+### 9.4. Conclusión final
 
-[Resumir los principales hallazgos del perfilamiento y las oportunidades de mejora identificadas para futuras iteraciones.]
+El primer perfilamiento físico aporta una **línea base exploratoria** de consumo de CPU y memoria para las cinco historias y documenta los hallazgos de Logcat. Para cerrar el reporte se deben incorporar los resultados de **dos dispositivos físicos adicionales**, verificar versión de APK y RAM del primer equipo, enlazar los artefactos originales y documentar las optimizaciones efectivamente aplicadas. Los **tiempos de respuesta E2E** siguen pendientes; en HU11 se dispone únicamente de un tiempo HTTP de 384 ms.
