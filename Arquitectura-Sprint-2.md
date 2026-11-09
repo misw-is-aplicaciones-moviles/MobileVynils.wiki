@@ -20,9 +20,13 @@ La comunicación sigue el flujo **View → ViewModel → Model → API REST**, m
 
 
 <p align="center">
-  
-
-
+  <img
+    src="https://github.com/user-attachments/assets/0d6c4ab8-f9f4-4863-afa2-934b1b5d5fd8"
+    alt="Arquitectura general de Vinilos"
+    width="760"
+  />
+</p>
+<p align="center">
   <em>Figura 1. Arquitectura general de la aplicación móvil Vinilos.</em>
 </p>
 
