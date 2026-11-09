@@ -1,4 +1,4 @@
-# APK – Avance Entrega 2
+# APK: Avance Entrega 2
 
 El APK correspondiente al **avance de la Entrega 2** del proyecto **Vinilos** se encuentra disponible en una rama independiente, mientras se finaliza el desarrollo y se completan las actividades del **Sprint 2**.
 
