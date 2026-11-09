@@ -55,7 +55,7 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 | HU06: Consultar el detalle de un coleccionista | [Ver reportes](Ver-Reportes-HU6) |
 | HU11: Agregar un álbum a un coleccionista | [Ver reportes](Ver-Reportes-HU11) |
 | HU13: Crear premios | _Pendiente (página `Ver-Reportes-HU13`)_ |
-| HU14: Agregar un premio a un artista | _Pendiente (página `Ver-Reportes-HU14`)_ |
+| HU14: Agregar un premio a un artista | [Ver reportes](Ver-Reportes-HU14)  |
  
 
 ---
