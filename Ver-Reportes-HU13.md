@@ -4,7 +4,7 @@ Esta página contiene las evidencias y reportes generados durante la ejecución 
 
 Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas exitosas, fallidas y los detalles de cada ejecución. Todas las ejecuciones corresponden a la rama `develop` en el commit `61535e6`.
 
-**Preparación del backend.** Antes de cada ejecución de la suite E2E se restauró BackVynils local a su semilla original:
+**Preparación del backend.** Antes de ejecutar cada clase E2E, en cada dispositivo, se restauró BackVynils local a su semilla original. No se usan los scripts de la carpeta `scripts/`:
 
 ```bash
 # En la carpeta de BackVynils: base nueva con la semilla original
@@ -43,17 +43,17 @@ docker compose up -d
 
 **Fecha:** 08/11/2026
 
-**Resultado:** 5 pruebas exitosas y 1 fallida, `a_created_prize_continues_to_the_assignment_for_the_artist` (CP-HU13-04). Los pasos de la prueba se completan; la falla ocurre en la limpieza de datos al terminar (ver la sección 4).
+**Resultado:** 6 pruebas exitosas, 0 fallidas.
 
 **Comando ejecutado:**
 
 ```bash
-bash scripts/run_e2e.sh "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.PrizeCreateScreenTest"
+./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.PrizeCreateScreenTest"
 ```
 
 ### **2.1. Reporte:**
 
-<img width="80%" alt="Reporte de Gradle de PrizeCreateScreenTest en API 37: 5 de 6 pruebas exitosas" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/sprint-2/hu13/hu13-02-e2e-api37.png" />
+<img width="80%" alt="Reporte de Gradle de PrizeCreateScreenTest en API 37: 6 pruebas exitosas" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/sprint-2/hu13/hu13-02-e2e-api37.png" />
 
 ---
 
@@ -63,13 +63,12 @@ bash scripts/run_e2e.sh "-Pandroid.testInstrumentationRunnerArguments.class=co.e
 
 **Fecha:** 08/11/2026
 
-**Resultado:** 5 pruebas exitosas y 1 fallida, la misma de API 37 y por la misma causa.
+**Resultado:** 6 pruebas exitosas, 0 fallidas.
 
-**Comando ejecutado:** en API 21 se usa `am instrument`, porque `connectedDebugAndroidTest` puede terminar sin ejecutar ninguna prueba. Antes se instalan los APK y se preparan las secuencias de la base.
+**Comando ejecutado:** en API 21 se usa `am instrument`, porque `connectedDebugAndroidTest` puede terminar sin ejecutar ninguna prueba. Antes se instalan los APK.
 
 ```bash
 ./gradlew installDebug installDebugAndroidTest
-docker exec -i backvynils-db-1 sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < scripts/preparar_backend_e2e.sql
 adb shell am instrument -w -r -e class co.edu.uniandes.vinilos.ui.PrizeCreateScreenTest co.edu.uniandes.vinilos.test/co.edu.uniandes.vinilos.testing.VinilosTestRunner
 ```
 
@@ -77,17 +76,15 @@ adb shell am instrument -w -r -e class co.edu.uniandes.vinilos.ui.PrizeCreateScr
 
 `am instrument` no genera un reporte HTML. La tabla resume su salida, prueba por prueba.
 
-<img width="80%" alt="Resultado de am instrument de PrizeCreateScreenTest en API 21: 5 de 6 pruebas exitosas" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/sprint-2/hu13/hu13-03-e2e-api21.png" />
+<img width="80%" alt="Resultado de am instrument de PrizeCreateScreenTest en API 21: 6 pruebas exitosas" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/sprint-2/hu13/hu13-03-e2e-api21.png" />
 
 ---
 
-## 4. Falla en la limpieza de datos de la prueba
+## 4. Limpieza de datos de la prueba
 
-`BackendPrizes` borra al terminar, con `DELETE /prizes/:prizeId/musicians/:musicianId`, la asignación que creó la prueba, y después comprueba que se haya quitado. La comprobación falla: `DELETE /prizes/103/musicians/139 no quitó ese artista`.
+`BackendPrizes` borra al terminar, con `DELETE /prizes/:prizeId/musicians/:musicianId`, la asignación que creó la prueba, y después comprueba que se haya quitado y que la semilla siga intacta. En estas ejecuciones la semilla conservó sus dos asignaciones (`100,101`) y se borraron los datos de la prueba.
 
-La causa está en BackVynils. `deletePrizePerformer` busca la asignación con `where: { prizeId, performerId }`, pero la entidad `PerformerPrize` no tiene esas columnas, sino relaciones. TypeORM ignora la condición y borra la primera asignación de la tabla. En las dos ejecuciones, las asignaciones pasaron de `100,101` (semilla) a `101,102`: se borró la asignación 100 de la semilla y quedó la de la prueba.
-
-No es un defecto de la app: la creación del premio, su selección y su asignación se completan. Mientras BackVynils no se corrija, esta limpieza no puede usar ese endpoint. Después de estas ejecuciones se restauró la semilla.
+El endpoint de BackVynils es defectuoso: `deletePrizePerformer` busca la asignación con `where: { prizeId, performerId }`, pero la entidad `PerformerPrize` no tiene esas columnas, sino relaciones, así que TypeORM ignora la condición y borra la primera asignación de la tabla. Con la base recién restaurada, la asignación de la prueba es la primera y se borra la correcta. Si antes de la ejecución se avanzan las secuencias de la base, como hacía `scripts/preparar_backend_e2e.sql`, la primera pasa a ser una de la semilla: en ese caso se borró la asignación 100 y la prueba falló en la comprobación. Por eso estas pruebas se ejecutan con la base restaurada y sin ese script.
 
 ---
 

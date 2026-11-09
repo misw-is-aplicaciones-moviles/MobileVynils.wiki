@@ -4,7 +4,7 @@ Esta página contiene las evidencias y reportes generados durante la ejecución 
 
 Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas exitosas, fallidas y los detalles de cada ejecución. Todas las ejecuciones corresponden a la rama `develop` en el commit `61535e6`.
 
-**Preparación del backend.** Antes de cada ejecución de la suite E2E se restauró BackVynils local a su semilla original:
+**Preparación del backend.** Antes de ejecutar cada clase E2E, en cada dispositivo, se restauró BackVynils local a su semilla original. No se usan los scripts de la carpeta `scripts/`:
 
 ```bash
 # En la carpeta de BackVynils: base nueva con la semilla original
@@ -49,7 +49,7 @@ docker compose up -d
 **Comando ejecutado:**
 
 ```bash
-bash scripts/run_e2e.sh "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.PerformerListScreenTest"
+./gradlew connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=co.edu.uniandes.vinilos.ui.PerformerListScreenTest"
 ```
 
 ### **2.1. Reporte:**
@@ -68,11 +68,10 @@ bash scripts/run_e2e.sh "-Pandroid.testInstrumentationRunnerArguments.class=co.e
 
 **Resultado:** 11 pruebas exitosas, 0 fallidas.
 
-**Comando ejecutado:** en API 21 se usa `am instrument`, porque `connectedDebugAndroidTest` puede terminar sin ejecutar ninguna prueba. Antes se instalan los APK y se preparan las secuencias de la base.
+**Comando ejecutado:** en API 21 se usa `am instrument`, porque `connectedDebugAndroidTest` puede terminar sin ejecutar ninguna prueba. Antes se instalan los APK.
 
 ```bash
 ./gradlew installDebug installDebugAndroidTest
-docker exec -i backvynils-db-1 sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < scripts/preparar_backend_e2e.sql
 adb shell am instrument -w -r -e class co.edu.uniandes.vinilos.ui.PerformerListScreenTest co.edu.uniandes.vinilos.test/co.edu.uniandes.vinilos.testing.VinilosTestRunner
 ```
 
