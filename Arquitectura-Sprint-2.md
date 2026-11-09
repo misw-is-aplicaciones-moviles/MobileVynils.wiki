@@ -18,9 +18,11 @@ La arquitectura se organiza en tres capas principales:
 
 La comunicación sigue el flujo **View → ViewModel → Model → API REST**, mientras que los resultados regresan a la interfaz mediante los estados observables.
 
-_Por completar: figura de la arquitectura general actualizada al Sprint 2._
 
 <p align="center">
+  
+
+
   <em>Figura 1. Arquitectura general de la aplicación móvil Vinilos.</em>
 </p>
 
@@ -38,9 +40,10 @@ _Por completar: vistas, ViewModels, repositorios y Service Adapters de artistas 
 - **Repository, caché y Service Adapter:** _Por completar._
 - **API externa:** BackVynils se considera un sistema independiente, por lo que la aplicación solo necesita conocer los servicios que consume.
 
-_Por completar: figura del diagrama de componentes._
-
 <p align="center">
+
+<img width="1220" height="720" alt="image" src="https://github.com/user-attachments/assets/4b63068a-c6cf-4a04-92b1-9fdf16e22cdc" />
+
   <em>Figura 2. Componentes y comunicación entre las capas MVVM.</em>
 </p>
 
@@ -58,9 +61,10 @@ _Por completar: Fragments, ViewModels, repositorios, adaptadores y modelos de da
 - **Repositorios:** _Por completar._
 - **Modelos de datos:** _Por completar._
 
-_Por completar: figura del diagrama de clases._
+
 
 <p align="center">
+<img width="1220" height="720" alt="image" src="https://github.com/user-attachments/assets/ee03e58f-2ecc-4671-9347-e1dd1316dec2" />
   <em>Figura 3. Clases principales, atributos y relaciones de la aplicación.</em>
 </p>
 
@@ -89,8 +93,9 @@ El diagrama muestra la organización del código fuente dentro del proyecto Andr
 - **Dependencias hacia capas inferiores:** las dependencias siguen el flujo ui → viewmodels → repositories → network / database.
 - _Por completar: cambios del Sprint 2._
 
-_Por completar: figura del diagrama de paquetes._
 
 <p align="center">
+<img width="1220" height="720" alt="image" src="https://github.com/user-attachments/assets/cc19c577-a8f5-41aa-ad2a-8a6a5f2d92cc" />
+
   <em>Figura 4. Organización de paquetes y dependencias de la aplicación.</em>
 </p>
