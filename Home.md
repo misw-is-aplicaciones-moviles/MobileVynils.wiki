@@ -1,6 +1,6 @@
 
 
-> [!IMPORTANT]
+> [!NOTE]
 > ### Avance de la Entrega 2: Sprint 2
 > El avance del **Sprint 2** se encuentra disponible en una rama independiente mientras se finaliza el desarrollo y la integración de todas las funcionalidades correspondientes a esta entrega.
 >
