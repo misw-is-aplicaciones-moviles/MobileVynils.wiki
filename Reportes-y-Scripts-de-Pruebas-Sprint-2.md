@@ -35,7 +35,7 @@ Los enlaces proporcionados permiten consultar directamente los archivos de códi
 | HU06: Consultar el detalle de un coleccionista | [Ver scripts](Ver-Scripts-HU6) |
 | HU11: Agregar un álbum a un coleccionista | [Ver scripts](Ver-Scripts-HU11) |
 | HU13: Crear premios | _Pendiente (página `Ver-Scripts-HU13`)_ |
-| HU14: Agregar un premio a un artista | [Ver scripts](Ver-Scripts-HU6)  |
+| HU14: Agregar un premio a un artista | [Ver scripts](Ver-Scripts-HU14)  |
 
 ---
 
