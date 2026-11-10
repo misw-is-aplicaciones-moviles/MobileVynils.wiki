@@ -124,9 +124,7 @@ En el dispositivo 1 se estimaron picos de CPU de **≈ 40% (HU01), ≈ 30% (HU03
 
 Los picos de **HU08** y **HU11** representan el flujo completo del formulario (apertura, escritura, selección y guardado), no exclusivamente el tiempo de la acción Guardar.
 
-En el dispositivo 2 las medianas de los picos de CPU App van de 12,1 % a 16,7 %. Son máximos de muestras breves del proceso completo, con el Profiler conectado; no son utilización exclusiva del hilo principal ni una prueba de ausencia de ANR. No se capturó una traza de métodos en estas sesiones, por lo que no se atribuyen los picos a un método específico.
-
-En las tres creaciones de canciones y las tres asociaciones de álbum se verificaron tanto el cambio visible en la app como el registro correspondiente en el backend. Los tiempos E2E no se midieron.
+**Dispositivo 2:** las medianas de los máximos de CPU App son **16,7 % en HU01**, **15,5 % en HU03**, **12,1 % en HU06**, **13,1 % en HU08** y **16,6 % en HU11**. Proceden de las muestras de los `.asdb`, sin sumar Others ni hilos. No representan promedios de CPU ni tiempo exclusivo del hilo principal; el Profiler agrega carga al proceso. Sin System Trace o traza de métodos en estas sesiones no se atribuyen los picos a métodos concretos. Las tres canciones y las tres asociaciones se confirmaron en la app y en el backend; **no se midió tiempo E2E**.
 
 
 **Dispositivo 3:** [Análisis de CPU y tiempo.]  
