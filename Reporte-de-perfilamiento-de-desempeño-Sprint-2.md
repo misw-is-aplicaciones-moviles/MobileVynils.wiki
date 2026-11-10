@@ -198,29 +198,29 @@ Dispositivo 1:
 Las capturas muestran la repetición 2 de cada historia. Los valores de las observaciones son la mediana de los máximos de las tres repeticiones, extraídos de las exportaciones originales de Live Telemetry.
 
 #### HU01 – Catálogo de álbumes
-<img width="1851" height="740" alt="live-telemetry-vista-general" src="https://github.com/user-attachments/assets/77e84174-5c5a-481e-9b85-77667942e154" />
+<img width="70%" alt="Live Telemetry HU01, Huawei MatePad 11, repetición 2" src="https://github.com/user-attachments/assets/77e84174-5c5a-481e-9b85-77667942e154" />
 
 **Observación:** memoria máxima de 190,4 MB y CPU App máxima de 16,7 % (medianas de tres repeticiones); sin ANR identificado en los registros conservados. La primera repetición tiene cobertura de Logcat limitada.
 
 #### HU03 – Listado de artistas
 
-<img width="1851" height="740" alt="live-telemetry-vista-general" src="https://github.com/user-attachments/assets/d93b4a30-55f0-45e5-ba9b-1cb65cc476f6" />
+<img width="70%" alt="Live Telemetry HU03, Huawei MatePad 11, repetición 2" src="https://github.com/user-attachments/assets/d93b4a30-55f0-45e5-ba9b-1cb65cc476f6" />
 
 **Observación:** memoria máxima de 201,1 MB y CPU App máxima de 15,5 % (medianas de tres repeticiones); advertencias de carga de imágenes y StrictMode, sin ANR identificado en los registros conservados.
 
 #### HU06 – Detalle de coleccionista
 
-<img width="1851" height="740" alt="live-telemetry-vista-general" src="https://github.com/user-attachments/assets/dba80aee-f155-4d55-ac3c-bd53500a175e" />
+<img width="70%" alt="Live Telemetry HU06, Huawei MatePad 11, repetición 2"src="https://github.com/user-attachments/assets/dba80aee-f155-4d55-ac3c-bd53500a175e" />
 
 **Observación:** memoria máxima de 193,5 MB y CPU App máxima de 12,1 % (medianas de tres repeticiones); se confirmó el contacto y las secciones de Manolo Bellon. Se registraron advertencias de imágenes y StrictMode, sin ANR identificado en los registros conservados.
 
 #### HU08 – Asociar canción
-<img width="1851" height="740" alt="live-telemetry-vista-general" src="https://github.com/user-attachments/assets/5c5541d4-fa62-4b56-a38b-59a36d4c8a1e" />
+<img width="70%" alt="Live Telemetry HU08, Huawei MatePad 11, repetición 2" src="https://github.com/user-attachments/assets/5c5541d4-fa62-4b56-a38b-59a36d4c8a1e" />
 
 **Observación:** memoria máxima de 289,0 MB y CPU App máxima de 13,1 % (medianas de tres repeticiones); las tres canciones se confirmaron en la app y el backend. Glide registró un modelo nulo después del guardado; tiempo E2E no medido.
 
 #### HU11 – Agregar álbum a coleccionista
-<img width="1851" height="740" alt="live-telemetry-vista-general" src="https://github.com/user-attachments/assets/39e7ebfc-e14b-4908-baab-73bc9c1533d9" />
+<img width="70%" alt="Live Telemetry HU11, Huawei MatePad 11, repetición 2" src="https://github.com/user-attachments/assets/39e7ebfc-e14b-4908-baab-73bc9c1533d9" />
 
 **Observación:** memoria máxima de 289,7 MB y CPU App máxima de 16,6 % (medianas de tres repeticiones); las tres asociaciones por 150 y estado Disponible se confirmaron en la app y el backend. Se registraron advertencias de imágenes y StrictMode; tiempo E2E no medido.
 
