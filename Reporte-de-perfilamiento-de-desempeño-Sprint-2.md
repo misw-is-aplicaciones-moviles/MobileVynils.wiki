@@ -115,7 +115,9 @@ En el dispositivo 1 se estimaron picos de CPU de **≈ 40% (HU01), ≈ 30% (HU03
 
 Los picos de **HU08** y **HU11** representan el flujo completo del formulario (apertura, escritura, selección y guardado), no exclusivamente el tiempo de la acción Guardar.
 
-**Dispositivo 2:** [Análisis de CPU y tiempo.]  
+En el dispositivo 2 las medianas de los picos de CPU App van de 12,1 % a 16,7 %. Son máximos de muestras breves del proceso completo, con el Profiler conectado; no son utilización exclusiva del hilo principal ni una prueba de ausencia de ANR. No se capturó una traza de métodos en estas sesiones, por lo que no se atribuyen los picos a un método específico.
+
+En las tres creaciones de canciones y las tres asociaciones de álbum se verificaron tanto el cambio visible en la app como el registro correspondiente en el backend. Los tiempos E2E no se midieron.
 
 
 **Dispositivo 3:** [Análisis de CPU y tiempo.]  
@@ -180,10 +182,10 @@ Dispositivo 1:
 
 **Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
 
-### 6.2. Dispositivo 2 – [Modelo]
+### 6.2. Dispositivo 2 – HUAWEI MatePad 11
  
-**Android/API:** [Completar]  
-**Fecha y versión de Vinilos:** [Completar]
+**Android/API:** Android 12 / API 31; HarmonyOS 3.0.0. 
+**Fecha y versión de Vinilos:** 09/11/2026 
 
 | HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
 |---|---|---|---|---|
