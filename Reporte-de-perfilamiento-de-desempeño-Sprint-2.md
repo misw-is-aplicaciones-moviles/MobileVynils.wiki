@@ -105,7 +105,16 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 **Hallazgo preliminar:** HU11 registra el mayor máximo de memoria estimado, seguido de HU08 y HU01. Sin embargo, cada escenario parte de pantallas diferentes y puede retener datos anteriores. **Ninguna de estas gráficas, por sí sola, demuestra una fuga de memoria**. Se recomienda analizar objetos retenidos con Heap Dump si el consumo crece al repetir la navegación.
 
-**Dispositivo 2:** [Añadir observaciones y comparación.]  
+**Dispositivo 2: HUAWEI MatePad 11.**
+
+- **HU01:** máximos entre **186,2 y 192,2 MB**; mediana **190,4 MB**. El proceso y su caché ya existían: no es una medición de arranque limpio.
+- **HU03:** máximos entre **185,4 y 201,8 MB**; mediana **201,1 MB**. El proceso conserva recursos de las pantallas anteriores.
+- **HU06:** máximos entre **178,6 y 221,5 MB**; mediana **193,5 MB**. En la primera repetición se ve un pico y una caída posterior; eso no demuestra por sí solo una fuga ni una optimización.
+- **HU08:** máximos entre **281,9 y 297,4 MB**; mediana **289,0 MB**. La memoria aumenta durante el formulario y disminuye al cerrarlo; el álbum pasa de cero a tres canciones entre repeticiones.
+- **HU11:** máximos entre **266,9 y 315,3 MB**; mediana **289,7 MB**. El mayor pico individual de esta tablet aparece en HU11; la colección pasa de cero a tres álbumes.
+
+Los formularios de HU08 y HU11 concentran los mayores máximos observados en la tablet. Estas sesiones no incluyen GC normalizado ni análisis de objetos retenidos: **no prueban fuga ni ahorro de memoria causado por las optimizaciones**.
+
 **Dispositivo 3:** [Añadir observaciones y comparación.]  
 **Comparación entre dispositivos:** [Completar cuando existan los tres conjuntos.]
 
