@@ -82,11 +82,11 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 | **1 – Redmi Note 13 Pro** | **HU06** | **≈ 170** (lectura de 169.9) | **≈ 20** | No medido | No identificado |
 | **1 – Redmi Note 13 Pro** | **HU08** | **≈ 200** | **≈ 25** | No medido | No identificado |
 | **1 – Redmi Note 13 Pro** | **HU11** | **≈ 205–210** | **≈ 20** | No medido (HTTP: 384 ms) | No identificado |
-| **2 – [Modelo]** | HU01 | — | — | — | — |
-| **2 – [Modelo]** | HU03 | — | — | — | — |
-| **2 – [Modelo]** | HU06 | — | — | — | — |
-| **2 – [Modelo]** | HU08 | — | — | — | — |
-| **2 – [Modelo]** | HU11 | — | — | — | — |
+| **2 – Huawei MatePad 11** | **HU01** | **≈ 190.4 (186.2–192.2)** | **≈ 16.7 (11.0–16.7)** | No medido | No identificado |
+| **2 – Huawei MatePad 11** | **HU03** | **≈ 201.1 (185.4–201.8)** | **≈ 15.5 (10.8–17.3)** | No medido | No identificado |
+| **2 – Huawei MatePad 11** | **HU06** | **≈ 193.5 (178.6–221.5)** | **≈ 12.1 (6.3–19.6)** | No medido | No identificado |
+| **2 – Huawei MatePad 11** | **HU08** | **≈ 289.0 (281.9–297.4)** | **≈ 13.1 (12.7–13.5)** | No medido |  No identificado |
+| **2 – Huawei MatePad 11** | **HU11** | **≈ 289.7 (266.9–315.3)** | **≈ 16.6 (14.7–17.3)** | No medido |  No identificado |
 | **3 – [Modelo]** | HU01 | — | — | — | — |
 | **3 – [Modelo]** | HU03 | — | — | — | — |
 | **3 – [Modelo]** | HU06 | — | — | — | — |
