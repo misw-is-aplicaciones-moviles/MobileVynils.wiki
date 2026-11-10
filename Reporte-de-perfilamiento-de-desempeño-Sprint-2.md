@@ -33,12 +33,12 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 | Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | [Completar] | [Completar] |
-| Identificador del modelo | **23117RA68G** | [Completar] | [Completar] |
-| Versión de Android | **Android 15 (API 35)** | [Completar] | [Completar] |
-| Memoria RAM instalada | ** 8  GB ** | [Completar] | [Completar] |
-| Procesador | **MediaTek Helio G99-Ultra** | [Completar] | [Completar] |
-| Equipo físico | Sí | [Confirmar] | [Confirmar] |
+| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **HUAWEI MatePad 11** | [Completar] |
+| Identificador del modelo | **23117RA68G** | **DBY-W09** | [Completar] |
+| Versión de Android | **Android 15 (API 35)** | **Android 12 (API 31), con HarmonyOS 3.0.0** | [Completar] |
+| Memoria RAM instalada | **8  GB** | **6 GB** | [Completar] |
+| Procesador | **MediaTek Helio G99-Ultra** | **Qualcomm Snapdragon 865** | [Completar] |
+| Equipo físico | Sí | Sí | [Confirmar] |
 
 
 ### 3.2. Herramientas utilizadas
