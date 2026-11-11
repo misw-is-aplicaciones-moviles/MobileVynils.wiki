@@ -55,12 +55,13 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 | Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Versión de la aplicación (tag/commit) | [Pendiente] | [Completar] | [Completar] |
-| Tipo de compilación | **Debuggable** (observado en Profiler) | [Completar] | [Completar] |
-| Conexión a internet | Wi-Fi  | [Completar] | [Completar] |
-| Repeticiones por HU | **1** | **1** | **1** |
-| Caché | Sin vaciado sistemático documentado; [confirmar] | [Completar] | [Completar] |
-| Rol / álbum / coleccionista usados | [Registrar datos de prueba] | [Completar] | [Completar] |
+| Versión de la aplicación (tag/commit) | [Pendiente] | APK compilado sobre `1911e49` con optimizaciones locales posteriormente guardadas en `aff186a` y `24b9ae2`. SHA-256: `be77ee0961de6b5f4c64e4a248177eee979c0b24d3162764355f671fad3b77a6`. | [Completar] |
+| Tipo de compilación | **Debuggable** (observado en Profiler) | **Debuggable**, `versionName=1.0`. Mismo APK durante las 15 ejecuciones. | [Completar] |
+| Conexión a internet | Wi-Fi | Backend local mediante USB con `adb reverse tcp:3000 tcp:3000`; URL de la app: `http://127.0.0.1:3000/`. No se registró el tipo de conexión para descargar imágenes remotas. | [Completar] |
+| Repeticiones por HU | **1** | **3 por HU**, para un total de **15 ejecuciones**. Una sesión Live Telemetry por repetición. | **1** |
+| Caché | Sin vaciado sistemático documentado; [confirmar] | Datos y cachés conservados entre ejecuciones, sin reinstalar la app ni solicitar recolección de basura. No son arranques en frío. | [Completar] |
+| Rol / álbum / coleccionista usados | [Registrar datos de prueba] | **Coleccionista** en todas las historias. HU06: **Manolo Bellon**. HU08: álbum **“00 Perfilamiento Huawei HU08”**, con tres canciones distintas de **1:45**. HU11: colección **“Perfil Huawei HU11”**, asociando **“00 Perfilamiento Huawei HU08”**, **“0 Catálogo 1794196133322”** y **“A Day at the Races”**, por **150** y estado **Disponible**. | [Completar] |
+
 
 
 ### 4.3. Criterio de medición
