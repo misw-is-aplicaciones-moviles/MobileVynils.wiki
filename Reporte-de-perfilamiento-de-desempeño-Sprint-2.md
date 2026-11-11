@@ -210,7 +210,7 @@ Las capturas muestran la repetición 2 de cada historia. Los valores de las obse
 
 #### HU06 – Detalle de coleccionista
 
-<img width="70%" alt="Live Telemetry HU06, Huawei MatePad 11, repetición 2"src="https://github.com/user-attachments/assets/dba80aee-f155-4d55-ac3c-bd53500a175e" />
+<img width="70%" alt="Live Telemetry HU06, Huawei MatePad 11, repetición 2" src="https://github.com/user-attachments/assets/dba80aee-f155-4d55-ac3c-bd53500a175e" />
 
 **Observación:** memoria máxima de 193,5 MB y CPU App máxima de 12,1 % (medianas de tres repeticiones); se confirmó el contacto y las secciones de Manolo Bellon. Se registraron advertencias de imágenes y StrictMode, sin ANR identificado en los registros conservados.
 
