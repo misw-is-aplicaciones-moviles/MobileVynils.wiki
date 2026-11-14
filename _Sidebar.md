@@ -53,12 +53,6 @@
 
 <br>
 
-# 🔹  Sprint 3 (Pronto)
-* [Sprint 3 · Gestión musical adicional](Sprint-3)
-  * [Milestone: Gestión musical adicional](MILESTONE_3)
-
-<br>
-
 # 🔹  Actas de reunión (Planeación: Lunes)
 * [Acta reunión semana 1](acta-reunión-semana-1)
 * [Acta reunión semana 2](acta-reunión-semana-2)
@@ -70,3 +64,9 @@
 
 # 🔹 Estrategia de ramificación 
 * [Gitflow Workflow](Gitflow-Workflow)
+
+<br>
+
+# 🔹  Sprint 3 (Pronto)
+* [Sprint 3 · Gestión musical adicional](Sprint-3)
+  * [Milestone: Gestión musical adicional](MILESTONE_3)
