@@ -36,7 +36,7 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 | Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | [Completar] | [Completar] |
 | Identificador del modelo | **23117RA68G** | [Completar] | [Completar] |
 | Versión de Android | **Android 15 (API 35)** | [Completar] | [Completar] |
-| Memoria RAM instalada | ** 8  GB ** | [Completar] | [Completar] |
+| Memoria RAM instalada | ** 8  GB** | [Completar] | [Completar] |
 | Procesador | **MediaTek Helio G99-Ultra** | [Completar] | [Completar] |
 | Equipo físico | Sí | [Confirmar] | [Confirmar] |
 
