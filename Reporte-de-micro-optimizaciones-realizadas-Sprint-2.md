@@ -32,7 +32,7 @@ Este trabajo parte de una condición de la app: Vinilos debe funcionar en dispos
 El siguiente diagrama resume las técnicas aplicadas, sus categorías y las historias donde se usó cada una. Cada tarjeta corresponde a una subsección de este documento.
 
 <p align="center">
-  <img width="80%" alt="image" src="https://github.com/user-attachments/assets/985bcc7d-23fb-45fb-8137-f6836db3be14" />
+  <img width="100%" alt="image" src="https://github.com/user-attachments/assets/985bcc7d-23fb-45fb-8137-f6836db3be14" />
 </p>
 
 ---
