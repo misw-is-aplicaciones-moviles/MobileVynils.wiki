@@ -65,12 +65,6 @@
   * [Backlog de Producto](Backlog-de-Producto)
   * [Diseño UX/UI: Wireframe navegable ](Wireframe-navegable)
 
-
-<br>
-
-# 🔹 Estrategia de ramificación 
-* [Gitflow Workflow](Gitflow-Workflow)
-
 <br>
 
 # 🔹  Sprint 3 (Pronto)
@@ -78,3 +72,7 @@
   * [Milestone: Gestión musical adicional](MILESTONE_3)
 
 <br>
+
+# 🔹 Estrategia de ramificación 
+* [Gitflow Workflow](Gitflow-Workflow)
+
