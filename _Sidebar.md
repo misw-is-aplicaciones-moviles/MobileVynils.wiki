@@ -21,8 +21,6 @@
 ###  **Sprint 2 - Contexto**
   * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
-### **APK Sprint 2**
-  * [APK Entrega Avance Sprint 2](APK-Sprint-2-Avance)
 ### **Estrategia de pruebas**
   * [Contexto](Contexto-Sprint-2)
   * [Arquitectura](Arquitectura-Sprint-2)
