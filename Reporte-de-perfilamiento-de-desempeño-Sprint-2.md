@@ -226,10 +226,42 @@ Dispositivo 1:
 | HU08 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
 | HU11 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
 
-### 6.3. Dispositivo 3 – [Modelo]
+### 6.3. Dispositivo 3 – HUAWEI P20
  
-**Android/API:** [Completar]  
-**Fecha y versión de Vinilos:** [Completar]
+**Android/API:** 10 / API 29
+**Fecha y versión de Vinilos:**  13/11/2026, `develop-bo` / `61535e6`
+
+Cada captura muestra las tres repeticiones de la HU. Los valores de las observaciones se calcularon desde las exportaciones originales, no desde el valor final de la cabecera.
+
+#### HU01 – Catálogo de álbumes
+
+<img width="70%" alt="live-telemetry-tres-repeticiones" src="https://github.com/user-attachments/assets/9a4ce28e-5527-4239-ac54-d770d9d03be0" />
+
+**Observación:** memoria máxima 186.3 MB y CPU App máxima 27.4 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
+
+#### HU03 – Listado de artistas
+
+<img width="70%" alt="live-telemetry-tres-repeticiones" src="https://github.com/user-attachments/assets/1da2d608-574a-4dbe-8f4b-94822af7c890" />
+
+**Observación:** memoria máxima 176.8 MB y CPU App máxima 21.7 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
+
+#### HU06 – Detalle de coleccionista
+
+<img width="70%" alt="live-telemetry-tres-repeticiones" src="https://github.com/user-attachments/assets/b578716d-7e22-46d9-a9bb-572bea459484" />
+
+**Observación:** memoria máxima 165.1 MB y CPU App máxima 27.3 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
+
+#### HU08 – Asociar canción
+
+<img width="70%" alt="live-telemetry-tres-repeticiones" src="https://github.com/user-attachments/assets/324acbcf-dee3-4b01-a3d2-a01c5d8adf56" />
+
+**Observación:** memoria máxima 183.6 MB y CPU App máxima 23.2 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
+
+#### HU11 – Agregar álbum a coleccionista
+
+<img width="70%"  alt="live-telemetry-tres-repeticiones" src="https://github.com/user-attachments/assets/1db243b5-e455-45bc-99c9-ee3bafb11635" />
+
+**Observación:** memoria máxima 200.1 MB y CPU App máxima 25.0 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
 
 | HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
 |---|---|---|---|---|
