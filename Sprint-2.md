@@ -11,11 +11,10 @@ Permitir consultar artistas y coleccionistas, navegar a sus detalles y completar
 | Dato | Valor |
 |---|---|
 | Duración | Dos semanas |
-| Fecha de inicio | Por definir |
-| Fecha de cierre | Por definir |
+| Fecha de inicio | 3 de Noviembre del 2026 |
+| Fecha de cierre | 15 de Noviembre del 2026 |
 | Alcance | 7 historias · 29 puntos |
 | Acumulado esperado al cierre | 11 historias; MVP completo y tres historias adicionales |
-| Tablero de seguimiento | Pendiente de enlazar |
 
 ## Historias y tareas
 
@@ -49,8 +48,6 @@ Este sprint continúa sobre las funcionalidades y la base técnica de los sprint
 
 | Registro | Evidencia |
 |---|---|
-| Reuniones y acuerdos | Pendiente de registrar |
-| Avance de tareas en el tablero | Pendiente de enlazar |
-| Resultados de pruebas unitarias, E2E y de API | Pendiente de registrar |
-| Demostración de las historias | Pendiente de registrar |
-| Retroalimentación y ajustes | Pendiente de registrar |
+| Reuniones y acuerdos | [Acta reunión semana 5](Acta-Reunión-Semana-5), [Acta reunión semana 6](Acta-Reunión-Semana-6) |
+| Tareas en el tablero | https://github.com/orgs/misw-is-aplicaciones-moviles/projects/1  |
+| Resultados de pruebas unitarias, E2E y de API | [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-2)  |
