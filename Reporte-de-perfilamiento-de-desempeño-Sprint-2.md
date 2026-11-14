@@ -185,6 +185,38 @@ Dispositivo 1:
 **Android/API:** [Completar]  
 **Fecha y versión de Vinilos:** [Completar]
 
+#### HU01 – Catálogo de álbumes
+ 
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/e1dd5210-fceb-44e1-8318-b311da045f40" />
+
+#### HU03 – Listado de artistas
+
+ 
+<img width="70%"  alt="Captura de pantalla 2026-11-08 190543" src="https://github.com/user-attachments/assets/96c80abc-110d-41e7-a351-3f87347f2147" />
+
+**Observación:** memoria descendente durante la prueba, de ≈ 188 MB a 157.3 MB; CPU transitoria de ≈ 30%; una advertencia de interfaz.
+
+#### HU06 – Detalle de coleccionista
+
+ 
+<img width="70%" alt="Captura de pantalla 2026-11-08 191154" src="https://github.com/user-attachments/assets/3625cd92-93dd-44a7-8091-f905ab366a9d" />
+
+**Observación:** memoria máxima observada ≈ 170 MB y descenso posterior; CPU ≈ 20%; advertencias históricas de interfaz no atribuibles con certeza al evento perfilado.
+
+#### HU08 – Asociar canción
+
+ 
+<img width="70%"  alt="Captura de pantalla 2026-11-08 191455" src="https://github.com/user-attachments/assets/707c3255-5cd9-4621-be5c-31949436ea0f" />
+
+**Observación:** memoria ≈ 200 MB y CPU ≈ 25%; avisos de procesamiento de interfaz lento y error de carga de imagen. Tiempo E2E del guardado pendiente.
+
+#### HU11 – Agregar álbum a coleccionista
+
+<img width="70%" alt="Captura de pantalla 2026-11-08 191805" src="https://github.com/user-attachments/assets/7c8d73b5-62db-474c-899f-d652c1bc9094" />
+
+**Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
+**Observación:** pico de memoria de 198 MB; aumento de CPU transitorio (≈ 40%, lectura visual); advertencias de inicio de `MainActivity` sin ANR identificado.
+
 | HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
 |---|---|---|---|---|
 | HU01 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
