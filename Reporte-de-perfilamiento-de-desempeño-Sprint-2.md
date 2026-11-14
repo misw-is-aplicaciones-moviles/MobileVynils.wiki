@@ -29,7 +29,6 @@
    - [8.1. Estabilidad](#81-estabilidad)
    - [8.2. Efecto de las optimizaciones](#82-efecto-de-las-optimizaciones)
    - [8.3. Diferencias entre dispositivos](#83-diferencias-entre-dispositivos)
-   - [8.4. Trabajo siguiente](#84-trabajo-siguiente)
 - [9. Evidencias del perfilamiento](#9-evidencias-del-perfilamiento)
    - [9.1. Antes de optimizar](#91-antes-de-optimizar)
    - [9.2. Después de optimizar](#92-después-de-optimizar)
@@ -374,16 +373,6 @@ La fragmentación se notó sobre todo en la memoria. El consumo depende más de 
 - **Graphics** es la categoría que domina la memoria; el heap Java se mantiene por debajo de 40 MB.
 - **HU08 y HU11**, las historias con formularios, son las de mayor pico de memoria.
 - Las diferencias de CPU reflejan sobre todo la potencia del procesador: el Snapdragon 8 Gen 3 resuelve el mismo trabajo con una fracción menor del CPU disponible que el Helio G99 y el Kirin 970.
-
-### 8.4. Trabajo siguiente
-
-Para confirmar estas conclusiones y cerrar los hallazgos abiertos, el equipo debería:
-
-1. Ejecutar un **Heap Dump** en el Redmi al abrir varias veces los formularios de HU08 y HU11, para confirmar o descartar retención de memoria.
-2. Ejecutar un **System Trace** en las pantallas con avisos de interfaz lenta.
-3. Corregir los dos defectos de la § 7: la `DiskReadViolation` y los fallos de carga de imágenes.
-4. Repetir las mediciones con el **mismo procedimiento en los tres teléfonos**: tres repeticiones, arranque en frío controlado, mismos datos y una build de release perfilable.
-5. Medir el **tiempo E2E** de acción a resultado, en especial en HU08 y HU11.
 
 ---
 
