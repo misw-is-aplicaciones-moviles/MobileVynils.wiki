@@ -5,6 +5,17 @@
 
 <br>
 
+# 🔹  Actas de reunión (Planeación: Lunes)
+* [Acta reunión semana 1](acta-reunión-semana-1)
+* [Acta reunión semana 2](acta-reunión-semana-2)
+* [Acta reunión semana 3](acta-reunión-semana-3)
+* [Acta reunión semana 4](Acta-Reunión-Semana-4)
+* [Acta reunión semana 5](Acta-Reunión-Semana-5)
+* [Acta reunión semana 6](Acta-Reunión-Semana-6)
+
+
+<br>
+
 # 🔹 Sprint 2
 
 ###  **Sprint 2 - Contexto**
@@ -54,14 +65,6 @@
   * [Backlog de Producto](Backlog-de-Producto)
   * [Diseño UX/UI: Wireframe navegable ](Wireframe-navegable)
 
-<br>
-
-# 🔹  Actas de reunión (Planeación: Lunes)
-* [Acta reunión semana 1](acta-reunión-semana-1)
-* [Acta reunión semana 2](acta-reunión-semana-2)
-* [Acta reunión semana 3](acta-reunión-semana-3)
-* [Acta reunión semana 4](Acta-Reunión-Semana-4)
-* [Acta reunión semana 5](Acta-Reunión-Semana-5)
 
 <br>
 
