@@ -256,17 +256,16 @@ El MainActivity del Redmi registró, antes de optimizar, `onStart took 142ms` y 
 
 En esta sección se listan los cambios de código que se hicieron para mejorar el desempeño, con el enlace a cada archivo. La columna **Tipo** indica si el cambio busca reducir memoria, evitar ANRs o es una micro-optimización.
 
-Todos los enlaces apuntan al commit `f327ed2` de `develop`, que es la versión optimizada medida en el P20.
 
-| HU | Tipo | Cambio | Evidencia |
+| HU | Tipo | Cambio | Archivo |
 |---|---|---|---|
-| HU01 | ANR | Consulta de existencia de caché y mapeo de filas con `defaultDispatcher`, fuera del hilo principal | [AlbumDao.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/database/dao/AlbumDao.kt) |
-| HU01 / HU03 | ANR · robustez | Mapeo de filas fuera de `Main`; respaldo con el backend ante `SQLiteException` | [AlbumRepositoryImpl.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/repositories/AlbumRepositoryImpl.kt) |
-| HU03 | Memoria | Reutilización de vistas en el listado de artistas | [Enlace pendiente] |
-| HU06 | Memoria · ANR | Reciclaje y vinculación en la tira de favoritos; detalle y álbumes cargados con `async(ioDispatcher)` | [CollectorDetailAdapter.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/ui/collectors/CollectorDetailAdapter.kt) |
-| HU08 | Micro-optimización | `RectF` reutilizado en la vista de duración, en lugar de crearlo en cada dibujo | [TrackDurationView.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/ui/albums/TrackDurationView.kt) |
-| HU11 | ANR · memoria | Filtrado del selector en `Dispatchers.Default` con cancelación de búsquedas anteriores; `RequestManager` de Glide ligado al Fragment, `clear()` al reciclar filas y tamaño fijo de lista | [CollectorAlbumPickerFragment.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/ui/collectors/CollectorAlbumPickerFragment.kt) |
-| Transversal | StrictMode | Etiquetado de tráfico (`TrafficStats`) del hilo que crea los sockets de OkHttp | [NetworkClient.kt](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/f327ed218b664a22d09a3e5622bbae64c18612f6/app/src/main/java/co/edu/uniandes/vinilos/network/NetworkClient.kt) |
+| HU01 | ANR | Consulta de existencia de caché y mapeo de filas con `defaultDispatcher`, fuera del hilo principal | `AlbumDao.kt` |
+| HU01 / HU03 | ANR · robustez | Mapeo de filas fuera de `Main`; respaldo con el backend ante `SQLiteException` | `AlbumRepositoryImpl.kt` |
+| HU03 | Memoria | Reutilización de vistas en el listado de artistas | — |
+| HU06 | Memoria · ANR | Reciclaje y vinculación en la tira de favoritos; detalle y álbumes cargados con `async(ioDispatcher)` | `CollectorDetailAdapter.kt` |
+| HU08 | Micro-optimización | `RectF` reutilizado en la vista de duración, en lugar de crearlo en cada dibujo | `TrackDurationView.kt` |
+| HU11 | ANR · memoria | Filtrado del selector en `Dispatchers.Default` con cancelación de búsquedas anteriores; `RequestManager` de Glide ligado al Fragment, `clear()` al reciclar filas y tamaño fijo de lista | `CollectorAlbumPickerFragment.kt` |
+| Transversal | StrictMode | Etiquetado de tráfico (`TrafficStats`) del hilo que crea los sockets de OkHttp | `NetworkClient.kt` |
 
 El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [Micro-optimizaciones](#) *(enlazar la página correspondiente de la wiki)*.
 
