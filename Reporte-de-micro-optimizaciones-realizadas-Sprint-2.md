@@ -186,4 +186,4 @@ Para resolverlo aplicamos un mismo criterio en todos los cambios:
 - Liberar los recursos que dejan de usarse.
 - Dejar el hilo principal dedicado a la interfaz.
 
-Como resultado, las cinco historias hacen menos trabajo en cada carga, búsqueda, dibujo y desplazamiento, sin cambios en la funcionalidad ni en la interfaz, lo que confirman las pruebas unitarias y Espresso en API 21 y API 37. El efecto de estos cambios sobre el consumo de CPU, memoria y fluidez en tres dispositivos físicos se analiza en el [Reporte de perfilamiento](Reporte-de-Perfilamiento).
+Como resultado, las cinco historias hacen menos trabajo en cada carga, búsqueda, dibujo y desplazamiento, sin cambios en la funcionalidad ni en la interfaz, lo que confirman las pruebas unitarias y Espresso en API 21 y API 37. El efecto de estos cambios sobre el consumo de CPU, memoria y fluidez en tres dispositivos físicos se analiza en el [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-2)
