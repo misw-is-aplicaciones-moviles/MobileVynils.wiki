@@ -7,7 +7,7 @@
 
 # 🔹 Sprint 2
 
-* **Sprint 2 Contexto**
+* **Sprint 2 - Contexto**
   * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
 * **APK Sprint 2**
@@ -30,7 +30,7 @@
 
 # 🔹 Sprint 1 (Finalizado)
 
-* **Sprint 1**
+* **Sprint 1 - Contexto**
   * [Sprint 1 · Álbumes - Contexto](Sprint-1)
   * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
 * **Estrategia de pruebas**
