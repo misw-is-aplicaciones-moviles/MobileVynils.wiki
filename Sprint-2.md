@@ -35,8 +35,8 @@ Las siete historias suman **42 tareas**, distribuidas en diseño técnico, datos
 
 | Frente | Responsables | Orden |
 |---|---|---|
-| Artistas y premios | Yoimar: [HU03](HU03) y [HU13](HU13). Manfred: [HU04](HU04) y [HU14](HU14) | HU03 → HU04 → HU13 → HU14. HU13 inicia cuando "Elegir premio", de HU14, esté habilitada |
-| Coleccionistas | Daniela: [HU05](HU05). Jhon: [HU06](HU06) y [HU11](HU11) | HU05 → HU06 → HU11 |
+| Artistas y premios | [HU03](HU03) y [HU13](HU13). [HU04](HU04) y [HU14](HU14) | HU03 → HU04 → HU13 → HU14. HU13 inicia cuando "Elegir premio", de HU14, esté habilitada |
+| Coleccionistas | [HU05](HU05). [HU06](HU06) y [HU11](HU11) | HU05 → HU06 → HU11 |
 
 Este sprint continúa sobre las funcionalidades y la base técnica de los sprints anteriores.
 
