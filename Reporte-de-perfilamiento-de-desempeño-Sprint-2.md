@@ -87,11 +87,12 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 | **2 – [Modelo]** | HU06 | — | — | — | — |
 | **2 – [Modelo]** | HU08 | — | — | — | — |
 | **2 – [Modelo]** | HU11 | — | — | — | — |
-| **3 – [Modelo]** | HU01 | — | — | — | — |
-| **3 – [Modelo]** | HU03 | — | — | — | — |
-| **3 – [Modelo]** | HU06 | — | — | — | — |
-| **3 – [Modelo]** | HU08 | — | — | — | — |
-| **3 – [Modelo]** | HU11 | — | — | — | — |
+| **3 - Huawei P20** | **HU01** | **186.3 (181.4–191.9)** | **27.4 (24.1–28.4)** | No medido | **No identificado en registros conservados** |
+| **3 - Huawei P20** | **HU03** | **176.8 (168.1–191.9)** | **21.7 (19.0–23.0)** | No medido | **No identificado en registros conservados** |
+| **3 - Huawei P20** | **HU06** | **165.1 (152.8–174.6)** | **27.3 (22.1–27.5)** | No medido | **No identificado en registros conservados** |
+| **3 - Huawei P20** | **HU08** | **183.6 (183.5–189.4)** | **23.2 (17.8–25.2)** | No medido | **No identificado en registros conservados** |
+| **3 - Huawei P20** | **HU11** | **200.1 (188.9–201.0)** | **25.0 (21.6–27.0)** | No medido | **No identificado en registros conservados** |
+
  
 ### 5.2. Análisis de consumo de memoria
 
