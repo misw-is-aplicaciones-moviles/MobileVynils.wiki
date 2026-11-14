@@ -7,22 +7,22 @@
 
 # 🔹 Sprint 2
 
-* **Sprint 2 - Contexto**
+###  **Sprint 2 - Contexto**
   * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
   * [Milestone: Artistas y coleccionistas — cierre del MVP](MILESTONE_2)
-* **APK Sprint 2**
+### **APK Sprint 2**
   * [APK Entrega Avance Sprint 2](APK-Sprint-2-Avance)
-* **Estrategia de pruebas**
+### **Estrategia de pruebas**
   * [Contexto](Contexto-Sprint-2)
   * [Arquitectura](Arquitectura-Sprint-2)
   * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas-Sprint-2)
   * [Planificación y recursos](Planificacion-y-Recursos-Sprint-2)
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-2)
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-2)
-* **Perfilamiento y Optimizaciones**
+### **Perfilamiento y Optimizaciones**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-2)
   * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
-* **Retrospectiva Sprint 1**
+### **Retrospectiva Sprint 1**
   * [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
 <br>
@@ -30,24 +30,26 @@
 
 # 🔹 Sprint 1 (Finalizado)
 
-* **Sprint 1 - Contexto**
+### **Sprint 1 - Contexto**
   * [Sprint 1 · Álbumes - Contexto](Sprint-1)
   * [Milestone: Catálogo y gestión de álbumes](MILESTONE_1)
-* **Estrategia de pruebas**
+### **Estrategia de pruebas**
   * [Contexto](Contexto)
   * [Arquitectura](Arquitectura)
   * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas)
   * [Planificación y recursos](Planificacion-y-Recursos)
   * [Inventario de pruebas](Inventario-de-Pruebas)
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas)
-* **Retrospectiva Sprint 0**
+### **Retrospectiva Sprint 0**
   * [Retrospectiva Inception (Sprint 0)](Retrospectiva-Inception)
  
 <br>
 
 # 🔹 Sprint 0: Inception  (Finalizado)
 
-* [Inception](Inception)
+
+### **Inception**
+  * [Inception Contexto](Incep tion)
   * [Backlog de Producto](Backlog-de-Producto)
   * [Diseño UX/UI: Wireframe navegable ](Wireframe-navegable)
 
