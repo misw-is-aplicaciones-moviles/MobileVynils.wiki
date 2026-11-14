@@ -1,13 +1,5 @@
 # Reporte de Perfilamiento de Desempeño: Sprint 2
-
-**Proyecto:** Vinilos  
-**Iteración:** Sprint 2  
-**Equipo:** [Nombre del equipo]  
-**Fecha de las pruebas del dispositivo 1:** 08/11/2026  
-**Fecha de cierre del informe:** [DD/MM/AAAA]  
-**Estado del informe:** Dispositivo 1 documentado; dispositivos 2 y 3 pendientes.
-
----
+ 
 
 ## 1. Objetivo
 
