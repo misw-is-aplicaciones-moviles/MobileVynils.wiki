@@ -55,12 +55,12 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 | Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Versión de la aplicación (tag/commit) | [Pendiente] | [Completar] | [Completar] |
-| Tipo de compilación | **Debuggable** (observado en Profiler) | [Completar] | [Completar] |
-| Conexión a internet | Wi-Fi  | [Completar] | [Completar] |
-| Repeticiones por HU | **1** | **1** | **1** |
-| Caché | Sin vaciado sistemático documentado; [confirmar] | [Completar] | [Completar] |
-| Rol / álbum / coleccionista usados | [Registrar datos de prueba] | [Completar] | [Completar] |
+| Versión de la aplicación (tag/commit) | [Pendiente] | [Completar] | Rama develop-bo, commit 61535e6aedfc3b25aa9a1d24f9a0d06bfdffd798 |
+| Tipo de compilación | **Debuggable** (observado en Profiler) | [Completar] | Debuggable, versionName=1.0; mismo APK durante las mediciones |
+| Conexión a internet | Wi-Fi  | [Completar] | Backend local por USB mediante adb reverse tcp:3000 tcp:3000; URL del APK http://127.0.0.1:3000/. No se registró el tipo de acceso a Internet para imágenes remotas|
+| Repeticiones por HU | **1** | **1** | **3** |
+| Caché | Sin vaciado sistemático documentado; [confirmar] | [Completar] | App inicialmente sin instalar; tras instalar se completó una entrada al catálogo y se volvió al selector como calentamiento. Después se conservaron proceso, datos y cachés; sin GC solicitado ni vaciado sistemático |
+| Rol / álbum / coleccionista usados | [Registrar datos de prueba] | [Completar] | Coleccionista. HU06: Manolo Bellon. HU08: álbum de prueba 25, inicialmente vacío, con tres canciones de 1:45. HU11: colección de prueba 10, inicialmente vacía, con tres álbumes distintos por 150 y estado Active|
 
 
 ### 4.3. Criterio de medición
