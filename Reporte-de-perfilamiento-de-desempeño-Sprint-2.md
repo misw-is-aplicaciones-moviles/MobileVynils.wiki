@@ -25,12 +25,12 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 | Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | [Completar] | **HUAWEI P20**  |
-| Identificador del modelo | **23117RA68G** | [Completar] |  **EML-L09**  |
-| Versión de Android | **Android 15 (API 35)** | [Completar] |  **Android 10 (API 29)**  |
-| Memoria RAM instalada | **8  GB** | [Completar] |  **4 GB**  |
-| Procesador | **MediaTek Helio G99-Ultra** | [Completar] |  **Kirin 970; plataforma kirin970**  |
-| Equipo físico | Sí | [Confirmar] | Sí |
+| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **Samsung Galaxy S24 Ultra** | **HUAWEI P20**  |
+| Identificador del modelo | **23117RA68G** | **SM-S928B** |  **EML-L09**  |
+| Versión de Android | **Android 15 (API 35)** | **Android 17 (API 37)** |  **Android 10 (API 29)**  |
+| Memoria RAM instalada | **8  GB** | **12 GB** |  **4 GB**  |
+| Procesador | **MediaTek Helio G99-Ultra** | **Qualcomm Snapdragon 8 Gen 3 (SM8650); plataforma pineapple** |  **Kirin 970; plataforma kirin970**  |
+| Equipo físico | Sí | Sí | Sí |
 
 
 ### 3.2. Herramientas utilizadas
