@@ -29,11 +29,11 @@ Este trabajo parte de una condición de la app: Vinilos debe funcionar en dispos
 
 ## Resumen por técnica
 
-| Técnica solicitada | Categorías | Historias |
-|---|---|---|
-| 1. Micro-optimizaciones | Micro-optimización con Lint, Micro-optimización (CPU), Micro-optimización (layout) | HU01, HU03, HU06, HU11, barra inferior |
-| 2. Hilos y corrutinas para evitar ANRs | ANR (hilos/corrutinas), Red / diagnóstico (StrictMode) | HU01, HU03, HU11, toda la app |
-| 3. Reducción del consumo de memoria | Memoria (asignaciones), Memoria (imágenes / Glide), Memoria (retención de vistas) | HU01, HU03, HU06, HU08, HU11 |
+El siguiente diagrama resume las técnicas aplicadas, sus categorías y las historias donde se usó cada una. Cada tarjeta corresponde a una subsección de este documento.
+
+<p align="center">
+  <img width="80%" alt="image" src="https://github.com/user-attachments/assets/985bcc7d-23fb-45fb-8137-f6836db3be14" />
+</p>
 
 ---
 
