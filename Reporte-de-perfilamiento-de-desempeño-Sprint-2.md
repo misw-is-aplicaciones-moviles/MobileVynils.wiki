@@ -2,6 +2,38 @@
 
 **Antes y después de las optimizaciones · Vinilos (MobileVynils)**
 
+## Tabla de contenidos
+
+- [1. Objetivo](#1-objetivo)
+- [2. Historias de usuario evaluadas](#2-historias-de-usuario-evaluadas)
+- [3. Entorno de pruebas](#3-entorno-de-pruebas)
+   - [3.1. Dispositivos utilizados](#31-dispositivos-utilizados)
+   - [3.2. Herramientas utilizadas](#32-herramientas-utilizadas)
+- [4. Metodología de perfilamiento](#4-metodología-de-perfilamiento)
+   - [4.1. Versiones comparadas](#41-versiones-comparadas)
+   - [4.2. Condiciones de ejecución](#42-condiciones-de-ejecución)
+   - [4.3. Criterio de medición](#43-criterio-de-medición)
+   - [4.4. Comparabilidad y limitaciones](#44-comparabilidad-y-limitaciones)
+- [5. Resultados del perfilamiento](#5-resultados-del-perfilamiento)
+   - [5.1. Resultados consolidados antes y después](#51-resultados-consolidados-antes-y-después)
+   - [5.2. Análisis de consumo de memoria](#52-análisis-de-consumo-de-memoria)
+   - [5.3. Análisis de CPU y tiempos de respuesta](#53-análisis-de-cpu-y-tiempos-de-respuesta)
+   - [5.4. Comparación entre dispositivos (fragmentación)](#54-comparación-entre-dispositivos-fragmentación)
+   - [5.5. Análisis de ANRs y estabilidad](#55-análisis-de-anrs-y-estabilidad)
+- [6. Optimizaciones implementadas](#6-optimizaciones-implementadas)
+   - [6.1. Gestión de memoria](#61-gestión-de-memoria)
+   - [6.2. Prevención de ANRs](#62-prevención-de-anrs)
+   - [6.3. Impacto de las optimizaciones](#63-impacto-de-las-optimizaciones)
+- [7. Problemas identificados](#7-problemas-identificados)
+- [8. Conclusiones](#8-conclusiones)
+   - [8.1. Estabilidad](#81-estabilidad)
+   - [8.2. Efecto de las optimizaciones](#82-efecto-de-las-optimizaciones)
+   - [8.3. Diferencias entre dispositivos](#83-diferencias-entre-dispositivos)
+   - [8.4. Trabajo siguiente](#84-trabajo-siguiente)
+- [9. Evidencias del perfilamiento](#9-evidencias-del-perfilamiento)
+   - [9.1. Antes de optimizar](#91-antes-de-optimizar)
+   - [9.2. Después de optimizar](#92-después-de-optimizar)
+
 ## 1. Objetivo
 
 Evaluar el desempeño de Vinilos durante cinco historias de usuario de los sprints 1 y 2. Se observaron el **consumo de memoria**, la **utilización de CPU**, los **tiempos de respuesta disponibles** y la presencia de **errores o indicios de ANR**. El objetivo fue doble:
@@ -201,8 +233,7 @@ En esta parte se compara el pico de CPU de la app antes y después de optimizar,
 
 <img width="90%" alt="Huawei P20: cambio relativo de medianas de CPU y memoria" src="https://github.com/user-attachments/assets/8aedd8fc-c3ee-4135-8474-dd7e1047b28c" /> 
 
-<img width="90%" alt="Huawei P20: medianas y
- rangos de tres repeticiones antes y después" src="https://github.com/user-attachments/assets/e3c00271-f0bb-41d2-8cd3-56c2f049d357" />
+<img width="90%" alt="Huawei P20: medianas y rangos de tres repeticiones antes y después" src="https://github.com/user-attachments/assets/e3c00271-f0bb-41d2-8cd3-56c2f049d357" />
  
 
 *Gráficas 5 y 6. Huawei P20: cambio relativo de las medianas, y medianas con rango de las tres repeticiones. Las barras de rango no son intervalos de confianza.*
@@ -254,7 +285,7 @@ El MainActivity del Redmi registró, antes de optimizar, `onStart took 142ms` y 
 
 ## 6. Optimizaciones implementadas
 
-En esta sección se listan los cambios de código que se hicieron para mejorar el desempeño, con el enlace a cada archivo. La columna **Tipo** indica si el cambio busca reducir memoria, evitar ANRs o es una micro-optimización.
+En esta sección se listan los cambios de código que se hicieron para mejorar el desempeño, con el archivo donde se hizo cada uno. La columna **Tipo** indica si el cambio busca reducir memoria, evitar ANRs o es una micro-optimización.
 
 
 | HU | Tipo | Cambio | Archivo |
@@ -267,7 +298,7 @@ En esta sección se listan los cambios de código que se hicieron para mejorar e
 | HU11 | ANR · memoria | Filtrado del selector en `Dispatchers.Default` con cancelación de búsquedas anteriores; `RequestManager` de Glide ligado al Fragment, `clear()` al reciclar filas y tamaño fijo de lista | `CollectorAlbumPickerFragment.kt` |
 | Transversal | StrictMode | Etiquetado de tráfico (`TrafficStats`) del hilo que crea los sockets de OkHttp | `NetworkClient.kt` |
 
-El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
+El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2).
 
 ### 6.1. Gestión de memoria
 
@@ -300,17 +331,17 @@ La tabla compara dos versiones de la aplicación. No aísla el efecto de cada co
 
 ## 7. Problemas identificados
 
-Estos son los problemas que aparecieron durante el perfilamiento. Para cada uno se indica dónde se observó, qué tan grave parece y qué falta hacer:
+Estos son los problemas que aparecieron durante el perfilamiento. Se clasificaron en tres tipos: **defecto** (un error de la app que hay que corregir), **investigación** (un comportamiento que hay que analizar antes de saber si es un error) y **observación** (una advertencia del sistema o un problema externo a la app, que se deja registrado pero no requiere corrección en la app).
 
-| Hallazgo | Dispositivo / HU | Severidad sugerida | Issue | Estado |
+| Hallazgo | Dispositivo / HU | Tipo | Severidad | Siguiente paso |
 |---|---|---|---|---|
-| Pico de memoria de ≈ 320 MB al abrir los formularios (+55–60 % frente a la versión previa) | Redmi / HU08, HU11 | Media | [Crear issue] | Investigar con Heap Dump |
-| Glide no carga imágenes remotas (HTTP 400 de Wikimedia Commons, o sin conexión) | Redmi y P20 / todas las HU | Media | [Crear issue] | Revisar las URL del backend y agregar `placeholder()` / `error()` |
-| `DiskReadViolation` de ≈ 65 ms en el hilo principal | Redmi / HU11 | Media (riesgo de ANR) | [Crear issue] | Mover la lectura a `Dispatchers.IO` |
-| `UntaggedSocketViolation` persiste | Redmi / HU11 | Baja | [Crear issue] | Verificar la build y el origen del socket (Glide) |
-| `Slow handle traversal`, `Slow issue draw commands` y `Slow handle animation` | Redmi / todas las HU | Baja | [Crear issue] | Analizar con System Trace |
-| Secuencia de IDs de álbumes desalineada en el backend | Backend local | Baja (fuera de la app) | [Crear issue] | Confirmado; no se modificó la secuencia |
-| Filtro de eliminación de asociaciones selecciona registros incorrectos | Backend local | Media (fuera de la app) | [Crear issue] | Confirmado en revisión de solo lectura |
+| Glide no carga imágenes remotas (HTTP 400 de Wikimedia Commons, o sin conexión) | Redmi y P20 / todas las HU | Defecto | Media | Revisar las URL de imágenes y agregar `placeholder()` / `error()` en Glide |
+| `DiskReadViolation` de ≈ 65 ms en el hilo principal | Redmi / HU11 | Defecto | Media (riesgo de ANR) | Mover la lectura de disco a `Dispatchers.IO` |
+| Pico de memoria de ≈ 320 MB al abrir los formularios (+55–60 % frente a la versión previa) | Redmi / HU08, HU11 | Investigación | Media | Analizar con Heap Dump para confirmar o descartar retención de memoria |
+| `UntaggedSocketViolation` persiste | Redmi / HU11 | Investigación | Baja | Verificar la build y si el socket viene de Glide |
+| `Slow handle traversal`, `Slow issue draw commands` y `Slow handle animation` | Redmi / todas las HU | Observación | Baja | Advertencias de HyperOS; analizar con System Trace si se vuelven frecuentes |
+| Secuencia de IDs de álbumes desalineada | Backend local | Observación | Baja | Problema del backend, fuera del alcance de la app |
+| Filtro de eliminación de asociaciones selecciona registros incorrectos | Backend local | Observación | Media | Problema del backend, fuera del alcance de la app |
 
 Los intentos piloto de HU08 en el P20, interrumpidos por la autocorrección del teclado al escribir el nombre y la duración por ADB, no se consideran fallos de la app.
 
@@ -350,7 +381,7 @@ Para confirmar estas conclusiones y cerrar los hallazgos abiertos, el equipo deb
 
 1. Ejecutar un **Heap Dump** en el Redmi al abrir varias veces los formularios de HU08 y HU11, para confirmar o descartar retención de memoria.
 2. Ejecutar un **System Trace** en las pantallas con avisos de interfaz lenta.
-3. Corregir la `DiskReadViolation` y los fallos de imágenes, y registrar como issues los problemas de la § 7.
+3. Corregir los dos defectos de la § 7: la `DiskReadViolation` y los fallos de carga de imágenes.
 4. Repetir las mediciones con el **mismo procedimiento en los tres teléfonos**: tres repeticiones, arranque en frío controlado, mismos datos y una build de release perfilable.
 5. Medir el **tiempo E2E** de acción a resultado, en especial en HU08 y HU11.
 
