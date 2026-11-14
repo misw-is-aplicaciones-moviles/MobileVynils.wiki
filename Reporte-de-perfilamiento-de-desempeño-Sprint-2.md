@@ -302,6 +302,10 @@ Estos hallazgos requieren **comprobación funcional** antes de clasificarlos com
 | Glide no pudo cargar recurso de imagen remota (19:17:47) | Redmi Note 13 Pro / HU11 | [Crear si se reproduce en UI] | Por verificar |
 | Advertencias `Slow handle traversal` | Redmi Note 13 Pro / HU03, HU06 (asociación temporal sin confirmar), HU08, HU11 | [Agregar issue de rendimiento si procede] | En investigación |
 | Advertencia de tráfico `UntaggedSocketViolation` | Redmi Note 13 Pro / HU11 | [Agregar issue] | Por revisar |
+| Advertencias de sockets sin etiqueta | Huawei P20 / varias HU | No creado | Revisar trazas antes de atribuir causa |
+| Fallos de imágenes de Glide | Huawei P20 / varias HU | No creado | Comprobar recurso y efecto visual |
+| Autocorrección en búsqueda | Huawei P20 / piloto HU11 | No creado | Resuelto para el procedimiento usando búsqueda numérica; intento excluido |
+| Riesgo de colisión de IDs de álbum al crear nuevos registros | Backend local / preparación | No creado | Se reutilizaron álbumes existentes; no se modificó la secuencia |
 
 El código de respuesta **HTTP 200** en HU11 aporta evidencia de petición exitosa, pero no valida por sí solo todos los cambios visuales de la asociación en la interfaz.
 
