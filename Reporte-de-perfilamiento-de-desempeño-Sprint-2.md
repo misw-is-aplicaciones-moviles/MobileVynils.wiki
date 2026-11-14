@@ -68,7 +68,7 @@ Esta tabla indica qué versión de la app se midió antes y después de optimiza
 
 | Dispositivo | Versión antes de optimizar | Versión después de optimizar | Repeticiones por HU |
 |---|---|---|---|
-| 1 – Redmi Note 13 Pro | Rama y commit no registrados; capturas del 08/11/2026 | Rama y commit no registrados | 1 antes · 1 después |
+| 1 – Redmi Note 13 Pro |  `develop-bo` · `61535e6` (13/11/2026)| Rama y commit no registrados | 1 antes · 1 después |
 | 2 – Galaxy S24 Ultra | `develop-bo` · `61535e6` (`profile-bo.asdb`, 14/11/2026 12:22) | `develop` con optimizaciones (`profile-ao.asdb`, 14/11/2026 15:43). La exportación no guarda el commit. | 1 sesión antes · 1 sesión después (varias pasadas por HU) |
 | 3 – Huawei P20 | `develop-bo` · `61535e6` (13/11/2026) | `develop` · `f327ed2` (14/11/2026) | 3 antes · 3 después |
 
