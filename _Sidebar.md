@@ -22,7 +22,8 @@
 ### **Perfilamiento y Optimizaciones**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-2)
   * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
-### **Retrospectiva Sprint 1**
+### **Retrospectiva y análisis Sprint 1**
+  * [Burn Down y reflexión del Sprint 1](Burn-Down-y-reflexión-del-Sprint-1)
   * [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
 <br>
