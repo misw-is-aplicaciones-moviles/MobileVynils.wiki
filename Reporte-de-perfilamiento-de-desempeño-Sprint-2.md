@@ -180,32 +180,28 @@ Dispositivo 1:
 
 #### HU01 – Catálogo de álbumes
  
-<img width="70%" alt="image" src="https://github.com/user-attachments/assets/e1dd5210-fceb-44e1-8318-b311da045f40" />
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/0b11b428-fcf9-4c64-a78b-bdd4b350a67b" />
 
 #### HU03 – Listado de artistas
 
- 
-<img width="70%"  alt="Captura de pantalla 2026-11-08 190543" src="https://github.com/user-attachments/assets/96c80abc-110d-41e7-a351-3f87347f2147" />
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/e721f55a-ba3e-4626-97c4-531597c5b764" />
 
 **Observación:** memoria descendente durante la prueba, de ≈ 188 MB a 157.3 MB; CPU transitoria de ≈ 30%; una advertencia de interfaz.
 
 #### HU06 – Detalle de coleccionista
-
  
-<img width="70%" alt="Captura de pantalla 2026-11-08 191154" src="https://github.com/user-attachments/assets/3625cd92-93dd-44a7-8091-f905ab366a9d" />
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/c7f8454a-1c71-4545-b7aa-465ea9eb0223" />
 
 **Observación:** memoria máxima observada ≈ 170 MB y descenso posterior; CPU ≈ 20%; advertencias históricas de interfaz no atribuibles con certeza al evento perfilado.
 
 #### HU08 – Asociar canción
 
- 
-<img width="70%"  alt="Captura de pantalla 2026-11-08 191455" src="https://github.com/user-attachments/assets/707c3255-5cd9-4621-be5c-31949436ea0f" />
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/334e5c31-ffa1-4839-9ed7-20364e9d8172" />
 
 **Observación:** memoria ≈ 200 MB y CPU ≈ 25%; avisos de procesamiento de interfaz lento y error de carga de imagen. Tiempo E2E del guardado pendiente.
 
 #### HU11 – Agregar álbum a coleccionista
-
-<img width="70%" alt="Captura de pantalla 2026-11-08 191805" src="https://github.com/user-attachments/assets/7c8d73b5-62db-474c-899f-d652c1bc9094" />
+<img width="70%" alt="image" src="https://github.com/user-attachments/assets/54b24490-2c8c-4e8f-8518-d1da5ece99a8" />
 
 **Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
 **Observación:** pico de memoria de 198 MB; aumento de CPU transitorio (≈ 40%, lectura visual); advertencias de inicio de `MainActivity` sin ANR identificado.
