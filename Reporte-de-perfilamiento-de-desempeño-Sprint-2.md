@@ -74,11 +74,11 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 | **1 – Redmi Note 13 Pro** | **HU06** | **≈ 170** (lectura de 169.9) | **≈ 20** | No medido | No identificado |
 | **1 – Redmi Note 13 Pro** | **HU08** | **≈ 200** | **≈ 25** | No medido | No identificado |
 | **1 – Redmi Note 13 Pro** | **HU11** | **≈ 205–210** | **≈ 20** | No medido (HTTP: 384 ms) | No identificado |
-| **2 – [Modelo]** | HU01 | — | — | — | — |
-| **2 – [Modelo]** | HU03 | — | — | — | — |
-| **2 – [Modelo]** | HU06 | — | — | — | — |
-| **2 – [Modelo]** | HU08 | — | — | — | — |
-| **2 – [Modelo]** | HU11 | — | — | — | — |
+| **2 – Samsung Galaxy S24 Ultra** | **HU01** | **345.6** | **10.2** | No medido | No identificado en el archivo |
+| **2 – Samsung Galaxy S24 Ultra** | **HU03** | **440.1** | **13.2** | No medido | No identificado en el archivo |
+| **2 – Samsung Galaxy S24 Ultra** | **HU06** | **438.9** | **11.0** | No medido | No identificado en el archivo |
+| **2 – Samsung Galaxy S24 Ultra** | **HU08** | **540.8** | **12.6** | No medido | No identificado en el archivo |
+| **2 – Samsung Galaxy S24 Ultra** | **HU11** | **537.2** | **14.0** | No medido | No identificado en el archivo |
 | **3 - Huawei P20** | **HU01** | **186.3 (181.4–191.9)** | **27.4 (24.1–28.4)** | No medido | **No identificado en registros conservados** |
 | **3 - Huawei P20** | **HU03** | **176.8 (168.1–191.9)** | **21.7 (19.0–23.0)** | No medido | **No identificado en registros conservados** |
 | **3 - Huawei P20** | **HU06** | **165.1 (152.8–174.6)** | **27.3 (22.1–27.5)** | No medido | **No identificado en registros conservados** |
@@ -155,14 +155,12 @@ Dispositivo 1:
 
 #### HU06 – Detalle de coleccionista
 
- 
 <img width="70%" alt="Captura de pantalla 2026-11-08 191154" src="https://github.com/user-attachments/assets/3625cd92-93dd-44a7-8091-f905ab366a9d" />
 
 **Observación:** memoria máxima observada ≈ 170 MB y descenso posterior; CPU ≈ 20%; advertencias históricas de interfaz no atribuibles con certeza al evento perfilado.
 
 #### HU08 – Asociar canción
 
- 
 <img width="70%"  alt="Captura de pantalla 2026-11-08 191455" src="https://github.com/user-attachments/assets/707c3255-5cd9-4621-be5c-31949436ea0f" />
 
 **Observación:** memoria ≈ 200 MB y CPU ≈ 25%; avisos de procesamiento de interfaz lento y error de carga de imagen. Tiempo E2E del guardado pendiente.
@@ -173,46 +171,41 @@ Dispositivo 1:
 
 **Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
 
-### 6.2. Dispositivo 2 – [Modelo]
+### 6.2. Dispositivo 2 – **Samsung Galaxy S24 Ultra**
  
-**Android/API:** [Completar]  
-**Fecha y versión de Vinilos:** [Completar]
+**Android/API:** 17 / 37  
+**Modelo:** SM-S928B
+**Fecha y versión de Vinilos:**  13/11/2026, `develop-bo` / `61535e6`
+
+Cada captura muestra las dos repeticiones de la HU. Los valores de las observaciones se calcularon desde las exportaciones originales, no desde el valor final de la cabecera.
 
 #### HU01 – Catálogo de álbumes
  
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/0b11b428-fcf9-4c64-a78b-bdd4b350a67b" />
+**Observación:** en la visita sostenida al catálogo (entra hacia el segundo 4.8 y sale hacia el 14.9), la memoria pasa de **329.0 MB** en el cambio de pantalla a **345.6 MB** cerca del segundo 5.1 y se mantiene en ese valor mientras el listado sigue visible. En el máximo, Graphics aporta **207.1 MB**, Native **63.9 MB** y Java **22.7 MB**. La CPU App llega a **10.2 %** en la entrada al catálogo y baja enseguida. Hubo una pasada anterior de unos 2.5 s, con máximo de 319.9 MB; no entra en esta lectura. Sin ANR identificable en el archivo.
 
 #### HU03 – Listado de artistas
 
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/e721f55a-ba3e-4626-97c4-531597c5b764" />
 
-**Observación:** memoria descendente durante la prueba, de ≈ 188 MB a 157.3 MB; CPU transitoria de ≈ 30%; una advertencia de interfaz.
+**Observación:** al pulsar Artistas la memoria está en **440.1 MB** (Graphics **263.2 MB**, Native **96.1 MB**, Java **28.8 MB**), arrastrada de las pantallas previas de la misma sesión. Ya con el listado de artistas en pantalla, el total baja a **370.7 MB** y cierra en **368.5 MB**. En ese tramo estable, Java queda en **19.6 MB** y Native en **46.7 MB**; Graphics sigue en **252.2 MB**. La CPU App marca **13.2 %** en la transición y después permanece baja. Una visita previa de cerca de 1 s llegó a 384.5 MB y no se mezcla con este máximo. Sin ANR identificable en el archivo.
 
 #### HU06 – Detalle de coleccionista
  
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/c7f8454a-1c71-4545-b7aa-465ea9eb0223" />
 
-**Observación:** memoria máxima observada ≈ 170 MB y descenso posterior; CPU ≈ 20%; advertencias históricas de interfaz no atribuibles con certeza al evento perfilado.
+**Observación:** en la visita larga al detalle (entra hacia el segundo 38.7 y sale hacia el 51.2), la memoria sube de **427.6 MB** a **438.9 MB** cerca del segundo 39.6 y se queda junto a **434.9 MB** hasta salir. En el máximo, Graphics aporta **263.8 MB**, Native **93.6 MB** y Java **29.1 MB**. La CPU App llega a **11.0 %** al abrir el detalle. Una apertura anterior, de unos 2 s, tuvo máximo de 393.5 MB y no entra en esta lectura. Sin ANR identificable en el archivo.
 
 #### HU08 – Asociar canción
 
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/334e5c31-ffa1-4839-9ed7-20364e9d8172" />
 
-**Observación:** memoria ≈ 200 MB y CPU ≈ 25%; avisos de procesamiento de interfaz lento y error de carga de imagen. Tiempo E2E del guardado pendiente.
+**Observación:** el detalle del álbum permanece desde el segundo 55.4 hasta el 94.9 y la hoja de agregar canción se abre dos veces. El máximo del escenario es **540.8 MB** cerca del segundo 61, durante la primera hoja: Graphics **387.8 MB**, Native **74.7 MB** y Java **23.5 MB**. Al cerrar esa hoja el total baja hasta **350.0 MB**. La segunda hoja sube hasta **452.4 MB** y, al salir del detalle, la memoria queda en **378.1 MB**. La CPU App marca **12.6 %** al abrir el álbum; durante las hojas el pico de esa serie queda en 10.8 % y 10.5 %. El archivo no trae el resultado del guardado ni tiempo E2E. Sin ANR identificable en el archivo.
 
 #### HU11 – Agregar álbum a coleccionista
 <img width="70%" alt="image" src="https://github.com/user-attachments/assets/54b24490-2c8c-4e8f-8518-d1da5ece99a8" />
 
-**Observación:** memoria ≈ 205–210 MB; CPU ≈ 20%; POST de asociación HTTP 200 en 384 ms; advertencias de Glide, interfaz y StrictMode.
-**Observación:** pico de memoria de 198 MB; aumento de CPU transitorio (≈ 40%, lectura visual); advertencias de inicio de `MainActivity` sin ANR identificado.
-
-| HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
-|---|---|---|---|---|
-| HU01 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU03 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU06 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU08 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU11 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
+**Observación:** en la misma grabación el flujo de asociar álbum se recorre dos veces. En la primera hoja el total pasa de **413.1 MB** a un máximo de **537.2 MB** cerca del segundo 105.5 (Graphics **392.2 MB**, Native **65.8 MB**, Java **24.4 MB**). La CPU App llega a **14.0 %** al cerrar ese intento. La segunda hoja alcanza **508.3 MB** y, al cerrarla, el total vuelve a **424.5 MB**. El archivo no contiene la petición HTTP ni el tiempo E2E de la asociación. Sin ANR identificable en el archivo.
 
 ### 6.3. Dispositivo 3 – HUAWEI P20
  
