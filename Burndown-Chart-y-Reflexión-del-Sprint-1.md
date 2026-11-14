@@ -126,12 +126,8 @@ A partir de los resultados del Sprint 1, planteamos los siguientes ajustes para 
 
    Esta decisión se apoya en que las nuevas historias pueden reutilizar la base que construimos en el primer sprint. Aun así, sabemos que es casi el doble de nuestra velocidad inicial y que esta iteración suma trabajo de optimización y perfilamiento. Por eso revisaremos el avance en cada reunión de seguimiento y, si notamos atrasos, moveremos al Sprint 3 las historias agregadas en este orden: HU11, HU14 y HU13.
 
-2. **Ajustar las estimaciones de interfaz y datos.** Tendremos en cuenta los componentes que ya podemos reutilizar para evitar estimar nuevamente esfuerzos que corresponden a funcionalidades existentes. Para las pruebas mantendremos estimaciones similares, dado que estuvieron cerca de los tiempos registrados.
+2. **Actualizar oportunamente el tablero.** Cada integrante deberá actualizar el estado de sus issues conforme avance y registrar las horas reales al finalizar cada tarea. De esta manera, el Burn Down Chart podrá reflejar mejor el progreso del equipo.
 
-3. **Incluir las actividades de desempeño en la planeación.** Las micro-optimizaciones, la revisión del consumo de memoria, la prevención de ANRs y el perfilamiento en tres dispositivos físicos se registrarán como tareas independientes, con sus respectivas estimaciones y responsables.
-
-4. **Actualizar oportunamente el tablero.** Cada integrante deberá actualizar el estado de sus issues conforme avance y registrar las horas reales al finalizar cada tarea. De esta manera, el Burn Down Chart podrá reflejar mejor el progreso del equipo.
-
-5. **Revisar el avance durante las reuniones de seguimiento.** Aprovecharemos las reuniones de los lunes, miércoles y viernes para revisar las tareas pendientes, identificar dificultades y realizar ajustes a la planeación cuando sea necesario.
+3. **Revisar el avance durante las reuniones de seguimiento.** Aprovecharemos las reuniones de los lunes, miércoles y viernes para revisar las tareas pendientes, identificar dificultades y realizar ajustes a la planeación cuando sea necesario.
 
 Con estos cambios esperamos aprovechar la experiencia del primer sprint para realizar estimaciones más cercanas a la realidad y tener mayor visibilidad del avance del equipo durante la segunda iteración.
