@@ -98,7 +98,15 @@ Para **tiempo de respuesta** (si se mide posteriormente), el intervalo de HU08 s
 
 **Hallazgo preliminar:** HU11 registra el mayor máximo de memoria estimado, seguido de HU08 y HU01. Sin embargo, cada escenario parte de pantallas diferentes y puede retener datos anteriores. **Ninguna de estas gráficas, por sí sola, demuestra una fuga de memoria**. Se recomienda analizar objetos retenidos con Heap Dump si el consumo crece al repetir la navegación.
 
-**Dispositivo 2:** [Añadir observaciones y comparación.]  
+**Dispositivo 2: Samsung Galaxy S24 Ultra.**
+
+- **HU01:** en la visita sostenida al catálogo la memoria pasa de 329.0 MB, en el cambio desde el selector de rol, a **345.6 MB** cerca del segundo 5.1 y se mantiene ahí mientras el listado sigue en pantalla. En ese máximo, Graphics aporta **207.1 MB**, Native **63.9 MB** y Java **22.7 MB**. Una pasada anterior de unos 2.5 s llegó a 319.9 MB y queda fuera de esta lectura.
+- **HU03:** al pulsar Artistas el total está en **440.1 MB**. Esa lectura arrastra lo que ya ocupaban las pantallas anteriores de la misma sesión: Graphics 263.2 MB, Native 96.1 MB y Java 28.8 MB. Con el listado de artistas visible, el total baja a **370.7 MB** y cierra en **368.5 MB**. En ese tramo, Java queda en 19.6 MB, Native en 46.7 MB y Graphics en 252.2 MB.
+- **HU06:** en la visita larga al detalle la memoria sube de 427.6 MB a **438.9 MB** cerca del segundo 39.6 y se queda junto a 434.9 MB hasta salir. En el máximo se registran 29.1 MB Java, 93.6 MB Native y 263.8 MB Graphics. Una apertura anterior, de unos 2 s, tuvo máximo de 393.5 MB.
+- **HU08:** el detalle del álbum permanece abierto y la hoja de agregar canción se abre dos veces. El máximo del escenario es **540.8 MB** cerca del segundo 61, durante la primera hoja: Graphics **387.8 MB**, Native 74.7 MB y Java 23.5 MB. Al cerrar esa hoja el total baja hasta 350.0 MB. La segunda hoja llega a 452.4 MB y, al salir del detalle, la memoria queda en **378.1 MB**.
+- **HU11:** el flujo de asociar un álbum se recorre dos veces en la misma grabación. En la primera hoja el total pasa de 413.1 MB a **537.2 MB** cerca del segundo 105.5, con Graphics **392.2 MB**, Native 65.8 MB y Java 24.4 MB. La segunda hoja alcanza 508.3 MB y, al cerrarla, el total vuelve a **424.5 MB**.
+
+**Hallazgo en el dispositivo 2:** el mayor máximo es HU08 (540.8 MB), seguido de HU11 (537.2 MB). En ambos el pico coincide con la hoja abierta y el total desciende al cerrarla. Durante los 132 s de la grabación, Java se mueve entre unos 19 MB y 33 MB. El Total acompaña a Graphics, que va de 207 MB en el catálogo a 388 MB y 392 MB en las hojas de HU08 y HU11. El proceso siguió vivo de una historia a la siguiente, así que cada escenario parte con memoria de las pantallas anteriores. Estas curvas, por sí solas, no alcanzan para afirmar una fuga. Si el consumo crece al repetir la navegación, el siguiente paso es un Heap Dump.  
 **Dispositivo 3:** [Añadir observaciones y comparación.]  
 **Comparación entre dispositivos:** [Completar cuando existan los tres conjuntos.]
 
@@ -108,7 +116,9 @@ En el dispositivo 1 se estimaron picos de CPU de **≈ 40% (HU01), ≈ 30% (HU03
 
 Los picos de **HU08** y **HU11** representan el flujo completo del formulario (apertura, escritura, selección y guardado), no exclusivamente el tiempo de la acción Guardar.
 
-**Dispositivo 2:** [Análisis de CPU y tiempo.]  
+**Dispositivo 2:** en el Galaxy S24 Ultra los máximos de CPU App, calculados desde la exportación con la misma serie verde de Live Telemetry, son **10.2 % (HU01), 13.2 % (HU03), 11.0 % (HU06), 12.6 % (HU08) y 14.0 % (HU11)**. Cada uno es una muestra de cerca de 0.2 s en el cambio de pantalla. Con la pantalla quieta, la serie App queda alrededor de **0.6 %**. El porcentaje es la fracción del tiempo de CPU disponible en los 8 núcleos, no la carga de un solo núcleo. Dentro de las cinco historias el mayor pico es HU11. En todo el archivo, la muestra más alta es **15.2 %** cerca del segundo 52, al salir del detalle de coleccionista y volver hacia el catálogo, entre HU06 y HU08. No se atribuyen a métodos concretos: la exportación es Live View y no incluye System Trace ni traza de métodos.
+
+Los picos de **HU08** y **HU11** cubren el flujo completo de cada formulario, incluida la segunda apertura de la hoja. En HU08 el 12.6 % ocurre al abrir el álbum; durante las dos hojas las muestras llegan a 10.8 % y 10.5 %. En HU11 el 14.0 % ocurre al cerrar el primer intento de asociación.
 
 
 **Dispositivo 3:** [Análisis de CPU y tiempo.]  
