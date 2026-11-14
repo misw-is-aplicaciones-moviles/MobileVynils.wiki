@@ -263,15 +263,6 @@ Cada captura muestra las tres repeticiones de la HU. Los valores de las observac
 
 **Observación:** memoria máxima 200.1 MB y CPU App máxima 25.0 % como medianas de tres máximos. Se conserva el rango en la tabla de resultados.
 
-| HU | Enlace a captura de CPU/memoria | Enlace a Logcat | Enlace a `.asdb` | Observaciones |
-|---|---|---|---|---|
-| HU01 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU03 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU06 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU08 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-| HU11 | [Agregar] | [Agregar] | [Agregar] | [Completar] |
-
-> **A los compañeros:** guardar nuevas imágenes en `evidencias/[Nombre-del-dispositivo]/` y enlazarlas desde esta sección. Cambiar los textos `[Agregar]` por rutas relativas reales; no es necesario modificar las secciones de los demás.
 
 ## 7. Optimizaciones y mejoras de desempeño
 
