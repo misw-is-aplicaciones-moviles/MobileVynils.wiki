@@ -267,7 +267,7 @@ En esta sección se listan los cambios de código que se hicieron para mejorar e
 | HU11 | ANR · memoria | Filtrado del selector en `Dispatchers.Default` con cancelación de búsquedas anteriores; `RequestManager` de Glide ligado al Fragment, `clear()` al reciclar filas y tamaño fijo de lista | `CollectorAlbumPickerFragment.kt` |
 | Transversal | StrictMode | Etiquetado de tráfico (`TrafficStats`) del hilo que crea los sockets de OkHttp | `NetworkClient.kt` |
 
-El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [Micro-optimizaciones](#) *(enlazar la página correspondiente de la wiki)*.
+El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-2)
 
 ### 6.1. Gestión de memoria
 
