@@ -63,15 +63,23 @@ Se definen los escenarios necesarios para verificar los criterios de aceptación
 
 ## HU15
 
-**Funcionalidad:** Pendiente de incorporar el nombre oficial.
+**Funcionalidad:** Agregar un álbum a un artista.
 
-Se definen los escenarios necesarios para verificar los criterios de aceptación de la HU15.
+Se definen nueve escenarios para verificar la asociación de álbumes a músicos y bandas, las restricciones de selección y rol, la búsqueda, la conservación del estado, el manejo de errores y la actualización de los datos.
 
-**Total:** Pendiente | **Automatizados:** Pendiente | **Manuales:** Pendiente
+**Total:** 9 escenarios | **Automatizados:** 9 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| Por asignar | Por definir | Pendiente de definir según los criterios de aceptación. | Por definir | Por definir |
+| Por asignar | 18/11/2026 | **Agregar un álbum a un músico:** Como Coleccionista, se selecciona un álbum libre y se confirma. El detalle muestra el álbum resaltado y el contador actualizado. El backend confirma una única relación. Al regresar, Artistas actualiza el contador y los catálogos de HU01 y HU11 muestran el músico asociado. | Positivo | Automatizada |
+| Por asignar | 18/11/2026 | **Agregar un álbum a una banda:** Se asocia un álbum libre a una banda que ya tiene un álbum y un integrante. El detalle muestra los dos álbumes y conserva el integrante; el backend confirma las relaciones. | Positivo | Automatizada |
+| Por asignar | 18/11/2026 | **Bloquear álbumes propios y ajenos:** Un álbum del artista aparece como «Ya agregado» y no permite confirmar. Otro asociado a un artista diferente tampoco puede seleccionarse para guardar. Las relaciones originales permanecen intactas. | Negativo | Automatizada |
+| Por asignar | 18/11/2026 | **Buscar, recrear y cancelar:** Una búsqueda sin coincidencias muestra el estado vacío. Al seleccionar un álbum libre y recrear la actividad, se conservan la búsqueda y la selección. Cerrar devuelve al detalle sin registrar la asociación. | Positivo | Automatizada |
+| Por asignar | 18/11/2026 | **Restringir la acción al Coleccionista:** Al consultar el detalle como Visitante, no aparece Agregar álbum y el artista conserva sus álbumes sin cambios. | Negativo | Automatizada |
+| Por asignar | 18/11/2026 | **Revalidar un álbum ocupado durante la selección:** Otro artista ocupa el álbum después de seleccionarlo. Al confirmar, la app informa que ya no está disponible, deshabilita la confirmación y conserva la asociación ajena. | Negativo | Automatizada |
+| Por asignar | 18/11/2026 | **Artista eliminado antes de confirmar:** Se elimina el músico con el selector abierto. Confirmar informa que la asociación no se guardó, mantiene el selector disponible y no anuncia éxito. El álbum continúa sin artista. | Negativo | Automatizada |
+| Por asignar | 18/11/2026 | **Error de carga y reintento:** Se elimina el artista antes de abrir el selector. Se muestra el error con Reintentar y la confirmación deshabilitada. Reintentar mantiene el error mientras el artista siga inexistente; cerrar devuelve al detalle sin asociar el álbum. | Negativo | Automatizada |
+| Por asignar | 18/11/2026 | **Combinar HU12 y HU15:** Se agrega un integrante y después un álbum a la misma banda. El detalle y el backend conservan ambos cambios. Al regresar a Artistas se actualizan los conteos y la pertenencia del músico; al reabrir la banda, los datos permanecen. | Positivo | Automatizada |
 
 ---
 
