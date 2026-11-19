@@ -12,6 +12,7 @@
 * [Acta reunión semana 4](Acta-Reunión-Semana-4)
 * [Acta reunión semana 5](Acta-Reunión-Semana-5)
 * [Acta reunión semana 6](Acta-Reunión-Semana-6)
+* [Acta reunión semana 7](Acta-Reunión-Semana-7)
 
 
 <br>
