@@ -19,17 +19,27 @@ Los escenarios se clasifican según las condiciones evaluadas:
 
 ---
 
-## HU09
+## HU09: Comentar un álbum
 
-**Funcionalidad:** Pendiente de incorporar el nombre oficial.
+**Funcionalidad:** FC-12: Comentar un álbum.
 
-Se definen los escenarios necesarios para verificar los criterios de aceptación de la HU09.
+Se definen nueve escenarios para verificar la publicación de un comentario con coleccionista, valoración y texto, y su aparición al final del detalle con el nombre de su autor. También se verifican los campos obligatorios, la cancelación sin escritura, la restricción del rol visitante, la pérdida de conexión al publicar con un solo reintento, la conservación de la hoja al recrear la pantalla, la convivencia con las canciones de HU08 y la presentación con los datos iniciales en vertical y en horizontal.
 
-**Total:** Pendiente | **Automatizados:** Pendiente | **Manuales:** Pendiente
+El envío es un único `POST /albums/{albumId}/comments` cuyo cuerpo contiene exactamente `description`, `rating` y `collector.id`. La valoración se elige con cinco estrellas, de 1 a 5, y el texto se envía sin espacios al inicio ni al final. Como `GET /albums/:id` no trae el coleccionista de cada comentario, el nombre del autor se obtiene de `GET /collectors`. Los escenarios automatizados crean su álbum y sus coleccionistas para la prueba y no dependen de los datos iniciales.
+
+**Total:** 9 escenarios | **Automatizados:** 8 | **Manuales:** 1
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| **PE-78** | Por definir | Pendiente de definir según los criterios de aceptación. | Por definir | Por definir |
+| **PE-78** | 17/11/2026 | **Publicar un comentario y verlo con su autor:** Como Coleccionista, se abre un álbum sin comentarios. En la sección "Comentarios" se toca "Comentar" y se abre la hoja "Comentar álbum" con el nombre del álbum. En "¿Quién comenta?" se elige el coleccionista creado para la prueba, se marcan 4 estrellas y la etiqueta cambia a "Valoración · 4 de 5". Se escribe "Una obra que no envejece." y se toca "Publicar comentario". La hoja se cierra con el aviso "Comentario publicado" y deja de mostrarse "Este álbum no tiene comentarios.". La tarjeta queda al final de la lista con las iniciales y el nombre del coleccionista, 4 de 5 estrellas y el texto, y se describe como un solo elemento: "Nombre, 4 de 5 estrellas. Una obra que no envejece.". El backend registra un único comentario en ese álbum, con esa valoración y ese texto, atribuido a ese coleccionista. | Positivo | Automatizada |
+| **PE-79** | 17/11/2026 | **Campos obligatorios sin publicar:** Al abrir la hoja no se muestran errores. Al tocar "Publicar comentario" con la hoja vacía aparecen "Selecciona un coleccionista", "Selecciona una valoración" y "Campo obligatorio", y la hoja sigue abierta. Elegir el coleccionista retira solo su error y elegir 2 estrellas retira el de la valoración. Un comentario con solo espacios mantiene "Campo obligatorio" al publicar; escribir un texto lo retira. Al cancelar, el álbum sigue sin comentarios y el backend no registra ninguno. | Negativo | Automatizada |
+| **PE-80** | 17/11/2026 | **Cancelar y cerrar sin escritura:** Se completa la hoja y se toca "Cancelar"; se repite con la X. En ambos casos la hoja se cierra sin el aviso "Comentario publicado" y el detalle sigue mostrando "Este álbum no tiene comentarios.". La hoja vuelve a abrirse sin coleccionista elegido, sin valoración y sin texto, y el backend no registra comentarios. | Positivo | Automatizada |
+| **PE-81** | 17/11/2026 | **Pérdida de conexión al publicar y un solo reintento:** Con la hoja completa (coleccionista, 3 estrellas y texto) se corta la conexión al backend y se toca "Publicar comentario". La hoja sigue abierta, conserva el coleccionista, la valoración y el texto, y muestra "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo." Al restablecer la conexión, el mismo toque publica el comentario: la tarjeta aparece en el detalle con su autor y el backend registra exactamente un comentario. | Mixto | Automatizada |
+| **PE-82** | 17/11/2026 | **El visitante no comenta:** Como Visitante, el detalle de un álbum sin comentarios muestra el encabezado "Comentarios" y "Este álbum no tiene comentarios.", sin el botón "Comentar". El backend no registra comentarios en ese álbum. | Negativo | Automatizada |
+| **PE-83** | 17/11/2026 | **Conservar la hoja al recrear la pantalla:** Con la hoja abierta, un coleccionista elegido, 2 estrellas y un texto, se recrea la actividad. La hoja sigue abierta con el mismo coleccionista marcado, "Valoración · 2 de 5", la segunda estrella seleccionada y el texto, sin errores. Al publicar queda un único comentario con esos datos. | Positivo | Automatizada |
+| **PE-84** | 17/11/2026 | **Comentarios y canciones en el mismo álbum:** Se publica un comentario de 5 estrellas. Desde el botón "+" se agrega la canción "Después la canción" con duración 03:05 y después se publica otro comentario de 3 estrellas. El conteo de canciones pasa a "1" y la lista muestra "01", "Después la canción" y "3:05". Los dos comentarios se mantienen, el último queda al final y el backend registra ambos. | Positivo | Automatizada |
+| **PE-85** | 17/11/2026 | **Autor de los comentarios al volver a entrar:** El álbum tiene un comentario publicado fuera de la aplicación por otro coleccionista creado para la prueba. Al abrirlo, la tarjeta muestra el nombre y las iniciales de ese coleccionista. Se publica un segundo comentario desde la aplicación, se regresa al catálogo y se vuelve a abrir el álbum. Ambas tarjetas muestran el nombre y las iniciales de su autor, el comentario nuevo sigue al final y ninguna muestra "Coleccionista" en lugar del nombre. | Positivo | Automatizada |
+| **PE-86** | 17/11/2026 | **Presentación con los datos iniciales, en vertical y en horizontal:** En el emulador de API 37, como Coleccionista, se abre "Buscando América". La hoja "Comentar álbum" muestra el nombre del álbum, "¿Quién comenta?" con los coleccionistas y sus iniciales, "Valoración (0 a 5)" con cinco estrellas, "Comentario" con "Escribe tu opinión", "Cancelar" y "Publicar comentario". Publicar con la hoja vacía muestra los tres errores. Se publica un comentario de Jaime Monsalve con 4 estrellas: aparece "Comentario publicado" y la tarjeta queda después de la de Manolo Bellon, ambas con nombre e iniciales. Al girar a horizontal con la hoja abierta, se ven el coleccionista elegido y la valoración marcada, sin cierres inesperados. | Mixto | Manual |
 
 ---
 
