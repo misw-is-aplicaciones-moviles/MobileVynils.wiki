@@ -11,10 +11,10 @@
 
 ## 1. Participantes (Equipo 3)
 
-- Yoimar Moreno Bertel
-- Manfred Ariel Martínez Bastos
-- Jhon Jairo Rincón Castro
 - Daniela Mesa Muñoz
+- Yoimar Moreno Bertel
+- Jhon Jairo Rincón Castro
+- Manfred Ariel Martínez Bastos
 
 ## 2. Objetivo de la semana
 
