@@ -45,4 +45,5 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 ### **2.1. Reporte:**
 
-<img width="80%" alt="image" src="URL_DE_LA_CAPTURA" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/744cc0e3-cfd0-4276-934d-d9dc07fd43a4" />
+ 
