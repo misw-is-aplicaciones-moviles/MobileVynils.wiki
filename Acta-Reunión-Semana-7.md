@@ -6,7 +6,7 @@
 **Proyecto:** App Vinilos  
 **Curso:** Ingeniería de Software para Aplicaciones Móviles  
 **Fecha:** Martes, 17 de noviembre de 2026  
-**Iteración:** Sprint 3 - Semana 1  
+**Iteración:** Sprint 3
 **Periodo:** 16 al 22 de noviembre de 2026
 
 ## 1. Participantes (Equipo 3)
