@@ -14,10 +14,30 @@
 * [Acta reunión semana 6](Acta-Reunión-Semana-6)
 * [Acta reunión semana 7](Acta-Reunión-Semana-7)
 
+<br>
+
+# 🔹  Sprint 3
+* [Sprint 3 · Gestión musical adicional](Sprint-3)
+  * [Milestone: Gestión musical adicional](MILESTONE_3)
+### **Estrategia de pruebas**
+  * [Contexto](Contexto-Sprint-3)
+  * [Arquitectura](Arquitectura-Sprint-3)
+  * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas-Sprint-3)
+  * [Planificación y recursos](Planificacion-y-Recursos-Sprint-3)
+  * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-3)
+  * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-3)
+  * [Defectos del backend](Defectos-del-backend-Sprint-3)
+### **Perfilamiento y Optimizaciones**
+  * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-3)
+  * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-3)
+### **Retrospectiva y análisis Sprint 2**
+  * [Burndown Chart y Reflexión del Sprint 2](Burndown-Chart-y-Reflexión-del-Sprint-2)
+  * [Retrospectiva Sprint 2](Retrospectiva-Sprint-2)
 
 <br>
 
-# 🔹 Sprint 2
+
+# 🔹 Sprint 2 (Finalizado)
 
 ###  **Sprint 2 - Contexto**
   * [Sprint 2 · Artistas y coleccionistas](Sprint-2)
@@ -64,12 +84,6 @@
   * [Inception Contexto](Inception)
   * [Backlog de Producto](Backlog-de-Producto)
   * [Diseño UX/UI: Wireframe navegable ](Wireframe-navegable)
-
-<br>
-
-# 🔹  Sprint 3 (Pronto)
-* [Sprint 3 · Gestión musical adicional](Sprint-3)
-  * [Milestone: Gestión musical adicional](MILESTONE_3)
 
 <br>
 
