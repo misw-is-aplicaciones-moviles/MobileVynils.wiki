@@ -56,18 +56,31 @@ Se definen los escenarios necesarios para verificar los criterios de aceptación
 | Por asignar | Por definir | Pendiente de definir según los criterios de aceptación. | Por definir | Por definir |
 
 ---
-
 ## HU12
 
-**Funcionalidad:** Pendiente de incorporar el nombre oficial.
+**Funcionalidad:** Agregar músicos a una banda
 
 Se definen los escenarios necesarios para verificar los criterios de aceptación de la HU12.
 
-**Total:** Pendiente | **Automatizados:** Pendiente | **Manuales:** Pendiente
+**Total:** 14 | **Automatizados:** 14 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| Por asignar | Por definir | Pendiente de definir según los criterios de aceptación. | Por definir | Por definir |
+| PE-78 | 2026-11-17 | Como Coleccionista, agregar un músico sin banda desde el detalle de la banda: aparece "Integrante agregado a la banda", el músico queda al final de la tira y el conteo de integrantes sube. | Positivo | Automatizada |
+| PE-79 | 2026-11-18 | Volver a Artistas después de agregar: la banda muestra su nuevo conteo y el músico dice "Integrante de {banda}". Al abrir de nuevo la banda, el integrante sigue ahí. | Positivo | Automatizada |
+| PE-80 | 2026-11-17 | Abrir el selector de músicos: los integrantes actuales aparecen como "YA INTEGRANTE", no se pueden seleccionar y el botón sigue deshabilitado. | Negativo | Automatizada |
+| PE-81 | 2026-11-17 | Elegir un músico que ya pertenece a otra banda y tocar "Agregar a {banda}": aparece el aviso "ya pertenece a otra banda", la pantalla no se cierra y el backend no cambia. | Negativo | Automatizada |
+| PE-82 | 2026-11-17 | Buscar un músico por nombre: solo aparece ese músico. Con un texto sin coincidencias se muestra "No hay músicos que coincidan con tu búsqueda". | Positivo | Automatizada |
+| PE-83 | 2026-11-17 | Elegir un músico y salir del selector con la X o con Atrás: se vuelve al detalle sin aviso y sin agregar a nadie. | Positivo | Automatizada |
+| PE-84 | 2026-11-17 | Como Visitante, abrir el detalle de una banda: no se ve el botón "Agregar integrante". | Negativo | Automatizada |
+| PE-85 | 2026-11-17 | Como Coleccionista, abrir el detalle de un músico: no hay sección de integrantes ni botón para agregar. | Negativo | Automatizada |
+| PE-86 | 2026-11-17 | Agregar el primer integrante a una banda sin integrantes: el texto "Esta banda aún no tiene integrantes registrados." se reemplaza por la tira con "Integrantes · 1". | Positivo | Automatizada |
+| PE-87 | 2026-11-17 | Rotar la pantalla en el selector con una búsqueda escrita y un músico elegido: se conservan la búsqueda, la selección y el texto del botón. | Positivo | Automatizada |
+| PE-88 | 2026-11-17 | Tocar el chip de rol desde el selector: se abre la pantalla para elegir rol. | Positivo | Automatizada |
+| PE-89 | 2026-11-17 | Abrir el selector sin conexión: se muestra el error con "Reintentar". Al recuperar la red y reintentar, aparece la lista de músicos. | Negativo | Automatizada |
+| PE-90 | 2026-11-17 | Se corta la red justo al tocar "Agregar": aparece el aviso de resultado incierto y el botón "Revisar banda". Al tocarlo, el detalle se recarga sin aviso de éxito ni integrantes duplicados. | Negativo | Automatizada |
+| PE-91 | 2026-11-17 | El músico elegido se elimina mientras el selector está abierto: al tocar "Agregar" aparece el aviso de que ya no existe, se sigue en el selector y el backend no cambia. | Negativo | Automatizada |
+ 
 
 ---
 
