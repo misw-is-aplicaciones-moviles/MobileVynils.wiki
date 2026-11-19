@@ -2,7 +2,7 @@
 
 Esta página contiene los scripts de pruebas automatizadas implementados para la historia de usuario **HU12: Agregar músicos a una banda** de la aplicación Android MobileVynils.
 
-Los archivos se encuentran en el repositorio del proyecto e incluyen pruebas E2E de la interfaz, los page objects del selector de músicos y de la lista y el detalle de artistas, la preparación del backend, la prueba contra el backend real, las pruebas de Room y las pruebas unitarias y de API. Los enlaces apuntan al commit `6c263d50d6df0e3f5ff9974fc133eb1bf222516f`.
+Los archivos se encuentran en el repositorio del proyecto e incluyen pruebas E2E de la interfaz, los page objects del selector de músicos y de la lista y el detalle de artistas, la preparación del backend, la prueba contra el backend real, las pruebas de Room y las pruebas unitarias y de API.  
 
 ## Scripts implementados
 
