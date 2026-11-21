@@ -37,14 +37,14 @@
 
 Evaluar el desempeño de Vinilos durante diez historias de usuario de los sprints 1, 2 y 3. Se observaron el **consumo de memoria**, la **utilización de CPU**, los **tiempos de respuesta disponibles** y la presencia de **errores o indicios de ANR**. El objetivo fue doble:
 
-1. Comparar el comportamiento en tres teléfonos con hardware y versiones de Android distintas (fragmentación).
-2. Comparar cada teléfono consigo mismo antes y después de aplicar las optimizaciones de memoria, de ANRs y las micro-optimizaciones.
+1. Comparar el comportamiento en tres teléfonos y un emulador con Android 5.0 (API 21), con hardware y versiones de Android distintas (fragmentación).
+2. Comparar cada dispositivo consigo mismo antes y después de aplicar las optimizaciones de memoria, de ANRs y las micro-optimizaciones.
 
-**Alcance:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres teléfonos Android físicos y dos versiones de la aplicación. La versión previa es el commit `[COMPLETAR]` de la rama `[COMPLETAR]`. La versión optimizada es la rama `[COMPLETAR]`, commit `[COMPLETAR]`.
+**Alcance:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres teléfonos Android físicos, un emulador con Android 5.0 (API 21) y dos versiones de la aplicación. La versión previa es el commit `[COMPLETAR]` de la rama `[COMPLETAR]`. La versión optimizada es la rama `[COMPLETAR]`, commit `[COMPLETAR]`.
 
 ## 2. Historias de usuario evaluadas
 
-Estas son las diez historias de usuario que se perfilaron y sobre las que se aplicaron las optimizaciones (micro-optimizaciones, buenas prácticas de memoria y prevención de ANRs). La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. Esos pasos se repitieron igual en los tres dispositivos, para que las mediciones fueran comparables entre sí.
+Estas son las diez historias de usuario que se perfilaron y sobre las que se aplicaron las optimizaciones (micro-optimizaciones, buenas prácticas de memoria y prevención de ANRs). La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. Esos pasos se repitieron igual en los cuatro dispositivos, para que las mediciones fueran comparables entre sí.
 
 | ID | Historia de usuario | Inicio del escenario | Acción realizada | Fin del escenario |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ Las mediciones de CPU y memoria de las historias con formulario o selector (HU07
 
 ## 3. Entorno de pruebas
 
-En esta sección se describen los teléfonos y las herramientas con los que se hicieron las mediciones.
+En esta sección se describen los dispositivos y las herramientas con los que se hicieron las mediciones.
 
 ### 3.1. Dispositivos utilizados
 
@@ -96,29 +96,30 @@ Las herramientas utilizadas fueron las siguientes. Para cada una se indica para 
 
 ## 4. Metodología de perfilamiento
 
-La metodología fue la misma para las dos versiones de la app: instalar la versión en cada teléfono, recorrer las diez historias de usuario con Live Telemetry grabando, y registrar el máximo de memoria y de CPU de cada historia junto con los avisos de Logcat. Después se compararon los valores de antes y de después en el mismo teléfono. En esta sección se detallan las versiones comparadas, las condiciones de ejecución, cómo se tomó cada medida y qué limita la comparación.
+La metodología fue la misma para las dos versiones de la app: instalar la versión en cada dispositivo, recorrer las diez historias de usuario con Live Telemetry grabando, y registrar el máximo de memoria y de CPU de cada historia junto con los avisos de Logcat. Después se compararon los valores de antes y de después en el mismo dispositivo. En esta sección se detallan las versiones comparadas, las condiciones de ejecución, cómo se tomó cada medida y qué limita la comparación.
 
 ### 4.1. Versiones comparadas
 
-Esta tabla indica qué versión de la app se midió antes y después de optimizar en cada teléfono, y cuántas veces se repitió cada historia:
+Esta tabla indica qué versión de la app se midió antes y después de optimizar en cada dispositivo, y cuántas veces se repitió cada historia:
 
 | Dispositivo | Versión antes de optimizar | Versión después de optimizar | Repeticiones por HU |
 |---|---|---|---|
 | 1 – Redmi Note 13 Pro | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | [COMPLETAR] antes · [COMPLETAR] después |
 | 2 – Galaxy S24 Ultra | `[COMPLETAR rama]` · `[COMPLETAR commit]` (`[COMPLETAR].asdb`, [COMPLETAR fecha y hora]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` (`[COMPLETAR].asdb`, [COMPLETAR fecha y hora]) | [COMPLETAR] |
 | 3 – Huawei P20 | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | [COMPLETAR] antes · [COMPLETAR] después |
+| 4 – Emulador API 21 | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | [COMPLETAR] antes · [COMPLETAR] después |
 
 En todos los casos se usó un APK **debuggable** perfilado con Live Telemetry. [COMPLETAR: SHA-256 del APK instalado, si se verificó.]
 
 ### 4.2. Condiciones de ejecución
 
-Estas son las condiciones en las que se corrió la app en cada teléfono: cómo se conectó al backend, en qué estado estaba el proceso y qué datos se usaron:
+Estas son las condiciones en las que se ejecutó la app en cada dispositivo: cómo se conectó al backend, en qué estado estaba el proceso y qué datos se usaron:
 
-| Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
-|---|---|---|---|
-| Conexión | [COMPLETAR: Wi-Fi / `adb reverse tcp:3000 tcp:3000`] | [COMPLETAR] | [COMPLETAR] |
-| Estado del proceso | [COMPLETAR: frío / caliente; si se conservó entre historias; GC manual sí/no] | [COMPLETAR] | [COMPLETAR] |
-| Datos de prueba | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 | Dispositivo 4 |
+|---|---|---|---|---|
+| Conexión | [COMPLETAR: Wi-Fi / `adb reverse tcp:3000 tcp:3000`] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR: p. ej. `10.0.2.2:3000` desde el emulador] |
+| Estado del proceso | [COMPLETAR: frío / caliente; si se conservó entre historias; GC manual sí/no] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Datos de prueba | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 
 ### 4.3. Criterio de medición
 
@@ -130,6 +131,7 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
   - Redmi: [COMPLETAR: estimación visual (≈) o exportación].
   - S24 Ultra: [COMPLETAR].
   - P20: [COMPLETAR: p. ej. mediana de los máximos de tres repeticiones, con el rango mínimo–máximo, en ventanas alineadas con los eventos táctiles].
+  - Emulador API 21: [COMPLETAR].
 - **Ventanas de medición:** [COMPLETAR: duración por HU, p. ej. HU02/HU04/HU05 = __ s; HU07 = __ s; HU09 = __ s; HU10 = __ s; HU12 = __ s; HU13 = __ s; HU14 = __ s; HU15 = __ s].
 - **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla carga o confirma. [COMPLETAR: medido o no, y cómo.]
 - **Tiempo HTTP (ms):** solo cuando aparece en los registros de OkHttp en Logcat. **No equivale** al tiempo E2E.
@@ -139,21 +141,22 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 
 Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al leer los resultados:
 
-1. **Procedimientos por dispositivo.** [COMPLETAR: si los tres teléfonos usaron el mismo método o no. Si no, la comparación entre dispositivos es cualitativa.]
+1. **Procedimientos por dispositivo.** [COMPLETAR: si los cuatro dispositivos usaron el mismo método o no. Si no, la comparación entre dispositivos es cualitativa.]
 2. **Estado previo del proceso.** [COMPLETAR: si el proceso se reinició o no entre historias.]
 3. **Arranque en frío vs. caliente.** [COMPLETAR: qué grabaciones parten en frío y cuáles en caliente.]
 4. **Datos de prueba no idénticos.** [COMPLETAR]
 5. **Varios cambios acumulados.** La comparación mide dos versiones de la app, no el efecto aislado de cada optimización.
 6. **Build debuggable bajo Profiler.** Los valores absolutos son más altos que en una build de release.
-7. **Cobertura de versiones.** Los dispositivos físicos cubren Android 10 a 17. Las versiones desde Android 5 (L) hasta la 9 no se perfilaron en dispositivo físico.
+7. **Cobertura de versiones.** Los dispositivos físicos cubren Android 10 a 17. Android 5.0 (API 21), la versión mínima de la app, se perfiló solo en emulador. Las versiones de Android 5.1 a 9 no se perfilaron.
+8. **Emulador.** Los valores del Dispositivo 4 dependen del equipo anfitrión y de la CPU virtual x86_64. Se comparan antes y después en el mismo emulador, no directamente con los teléfonos físicos.
 
 ## 5. Resultados del perfilamiento
 
-En esta sección se presentan los resultados obtenidos. Primero se muestra una tabla con todas las mediciones y tres gráficas que las resumen. Después se analizan por separado la memoria, la CPU, la comparación entre teléfonos y la estabilidad.
+En esta sección se presentan los resultados obtenidos. Primero se muestra una tabla con todas las mediciones y tres gráficas que las resumen. Después se analizan por separado la memoria, la CPU, la comparación entre dispositivos y la estabilidad.
 
 ### 5.1. Resultados consolidados antes y después
 
-La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usuario en un teléfono. Para cada una se muestra la memoria máxima y el pico de CPU antes y después de optimizar, y la columna **Δ** indica cuánto cambió en porcentaje: un valor negativo significa que bajó (mejoró) y uno positivo que subió.
+La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usuario en un dispositivo. Para cada una se muestra la memoria máxima y el pico de CPU antes y después de optimizar, y la columna **Δ** indica cuánto cambió en porcentaje: un valor negativo significa que bajó (mejoró) y uno positivo que subió.
 
 | Dispositivo | HU | Memoria antes (MB) | Memoria después (MB) | Δ memoria | CPU App antes (%) | CPU App después (%) | Δ CPU | ANR |
 |---|---|---:|---:|---:|---:|---:|---:|---|
@@ -187,6 +190,16 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 | | HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | | HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | | HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| **4 – Emulador API 21** | HU02 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU04 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU05 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU07 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU09 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU10 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU12 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| | HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 
 [COMPLETAR: notas al pie de la tabla. P. ej.: qué significa el valor entre paréntesis, qué valores son medianas, si se midió o no el tiempo E2E.]
 
@@ -204,7 +217,7 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 
 ### 5.2. Análisis de consumo de memoria
 
-En esta parte se explica cómo cambió la memoria en cada teléfono y qué la explica. La memoria se analiza con el valor Total del Profiler y su desglose por categoría (Java, Native, Graphics, etc.), porque permite ver qué parte de la app ocupa más.
+En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la explica. La memoria se analiza con el valor Total del Profiler y su desglose por categoría (Java, Native, Graphics, etc.), porque permite ver qué parte de la app ocupa más.
 
 **Dispositivo 1: Redmi Note 13 Pro.** [COMPLETAR: la memoria máxima subió / bajó / fue mixta en X de 10 historias.]
 
@@ -230,7 +243,9 @@ En esta parte se explica cómo cambió la memoria en cada teléfono y qué la ex
 - **Suben:** [COMPLETAR]
 - [COMPLETAR: si los rangos de las repeticiones se solapan y si alguna diferencia es concluyente]
 
-**Síntesis.** [COMPLETAR: qué explica el consumo en los tres teléfonos (imágenes, buffers gráficos, heap Java) y si concuerda con las optimizaciones de memoria aplicadas.]
+**Dispositivo 4: Emulador API 21.** [COMPLETAR]
+
+**Síntesis.** [COMPLETAR: qué explica el consumo en los cuatro dispositivos (imágenes, buffers gráficos, heap Java) y si concuerda con las optimizaciones de memoria aplicadas.]
 
 ### 5.3. Análisis de CPU y tiempos de respuesta
 
@@ -250,6 +265,8 @@ En esta parte se compara el pico de CPU de la app antes y después de optimizar,
 
 *Gráficas 5 y 6. Huawei P20: cambio relativo de las medianas, y medianas con rango de las repeticiones. Las barras de rango no son intervalos de confianza.*
 
+**Dispositivo 4: Emulador API 21.** [COMPLETAR]
+
 **Tiempos de respuesta.** [COMPLETAR: si se midió el tiempo E2E. Si no, aclarar que los únicos tiempos son los de OkHttp.]
 
 | HU | Petición | Antes | Después |
@@ -262,14 +279,14 @@ Estos tiempos dependen de la red y del servidor, por lo que un cambio entre ante
 
 ### 5.4. Comparación entre dispositivos (fragmentación)
 
-Aquí se comparan los tres teléfonos entre sí con la versión optimizada, para ver cómo influyen el hardware y la versión de Android en el comportamiento de la app:
+Aquí se comparan los cuatro dispositivos entre sí con la versión optimizada, para ver cómo influyen el hardware y la versión de Android en el comportamiento de la app:
 
-| Aspecto | Redmi Note 13 Pro (Android 15) | Galaxy S24 Ultra (Android 17) | Huawei P20 (Android 10) |
-|---|---|---|---|
-| Rango de memoria máxima (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Graphics en el pico (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Rango de picos de CPU App (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| ANRs o cierres fatales | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Aspecto | Redmi Note 13 Pro (Android 15) | Galaxy S24 Ultra (Android 17) | Huawei P20 (Android 10) | Emulador API 21 (Android 5.0) |
+|---|---|---|---|---|
+| Rango de memoria máxima (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Graphics en el pico (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Rango de picos de CPU App (después) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| ANRs o cierres fatales | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 
 - **Memoria.** [COMPLETAR]
 - **CPU.** [COMPLETAR]
@@ -318,7 +335,7 @@ Se aplicaron [COMPLETAR] prácticas:
 - [COMPLETAR]
 - [COMPLETAR]
 
-[COMPLETAR: en qué teléfonos se observó el efecto y si se ejecutó Heap Dump o grabación de asignaciones.]
+[COMPLETAR: en qué dispositivos se observó el efecto y si se ejecutó Heap Dump o grabación de asignaciones.]
 
 ### 6.2. Prevención de ANRs
 
@@ -328,13 +345,14 @@ Se aplicaron [COMPLETAR] prácticas:
 
 ### 6.3. Impacto de las optimizaciones
 
-Esta tabla resume, por teléfono, si las optimizaciones mejoraron la CPU y la memoria:
+Esta tabla resume, por dispositivo, si las optimizaciones mejoraron la CPU y la memoria:
 
 | Dispositivo | CPU | Memoria |
 |---|---|---|
 | Redmi Note 13 Pro | [COMPLETAR: p. ej. mejora en X/10 historias (rango %)] | [COMPLETAR] |
 | Galaxy S24 Ultra | [COMPLETAR] | [COMPLETAR] |
 | Huawei P20 | [COMPLETAR] | [COMPLETAR] |
+| Emulador API 21 | [COMPLETAR] | [COMPLETAR] |
 
 La tabla compara dos versiones de la aplicación. No aísla el efecto de cada commit ni tiene significancia estadística.
 
@@ -352,7 +370,7 @@ Estos son los problemas que aparecieron durante el perfilamiento. Se clasificaro
 
 ## 8. Conclusiones
 
-[COMPLETAR: párrafo de síntesis. Estabilidad general, si hubo mejora y en qué métrica fue más clara, y si el resultado fue igual en los tres teléfonos. Recordar las limitaciones de la § 4.4.]
+[COMPLETAR: párrafo de síntesis. Estabilidad general, si hubo mejora y en qué métrica fue más clara, y si el resultado fue igual en los cuatro dispositivos. Recordar las limitaciones de la § 4.4.]
 
 ### 8.1. Estabilidad
 
@@ -373,7 +391,7 @@ En resumen, [COMPLETAR].
 
 ### 8.3. Diferencias entre dispositivos
 
-[COMPLETAR: dónde se notó más la fragmentación.] En los tres dispositivos se repitió el mismo patrón:
+[COMPLETAR: dónde se notó más la fragmentación.] En los cuatro dispositivos se repitió el mismo patrón:
 
 - [COMPLETAR: categoría dominante de la memoria]
 - [COMPLETAR: historias con mayor pico]
@@ -383,7 +401,7 @@ En resumen, [COMPLETAR].
 
 ## 9. Evidencias del perfilamiento
 
-En esta sección están las capturas de Live Telemetry de cada historia, en cada teléfono, antes y después de optimizar. Cada captura va acompañada de una observación con los valores más importantes.
+En esta sección están las capturas de Live Telemetry de cada historia, en cada dispositivo, antes y después de optimizar. Cada captura va acompañada de una observación con los valores más importantes.
 
 ### 9.1. Antes de optimizar
 
@@ -432,6 +450,21 @@ En esta sección están las capturas de Live Telemetry de cada historia, en cada
 | HU14 | <img width="100%" alt="P20 antes HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 | HU15 | <img width="100%" alt="P20 antes HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 
+#### Dispositivo 4 – Emulador Android API 21 (Android 5.0) · `[COMPLETAR commit]` · [COMPLETAR fecha]
+
+| HU | Captura | Observación |
+|---|---|---|
+| HU02 | <img width="100%" alt="Emulador API 21 antes HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU04 | <img width="100%" alt="Emulador API 21 antes HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU05 | <img width="100%" alt="Emulador API 21 antes HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU07 | <img width="100%" alt="Emulador API 21 antes HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU09 | <img width="100%" alt="Emulador API 21 antes HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU10 | <img width="100%" alt="Emulador API 21 antes HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU12 | <img width="100%" alt="Emulador API 21 antes HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU13 | <img width="100%" alt="Emulador API 21 antes HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU14 | <img width="100%" alt="Emulador API 21 antes HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU15 | <img width="100%" alt="Emulador API 21 antes HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+
 ### 9.2. Después de optimizar
 
 #### Dispositivo 1 – Xiaomi Redmi Note 13 Pro (Android 15) · `[COMPLETAR commit]` · [COMPLETAR fecha]
@@ -478,3 +511,18 @@ En esta sección están las capturas de Live Telemetry de cada historia, en cada
 | HU13 | <img width="100%" alt="P20 después HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 | HU14 | <img width="100%" alt="P20 después HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 | HU15 | <img width="100%" alt="P20 después HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+
+#### Dispositivo 4 – Emulador Android API 21 (Android 5.0) · `[COMPLETAR commit]` · [COMPLETAR fecha]
+
+| HU | Captura | Observación |
+|---|---|---|
+| HU02 | <img width="100%" alt="Emulador API 21 después HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU04 | <img width="100%" alt="Emulador API 21 después HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU05 | <img width="100%" alt="Emulador API 21 después HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU07 | <img width="100%" alt="Emulador API 21 después HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU09 | <img width="100%" alt="Emulador API 21 después HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU10 | <img width="100%" alt="Emulador API 21 después HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU12 | <img width="100%" alt="Emulador API 21 después HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU13 | <img width="100%" alt="Emulador API 21 después HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU14 | <img width="100%" alt="Emulador API 21 después HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU15 | <img width="100%" alt="Emulador API 21 después HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
