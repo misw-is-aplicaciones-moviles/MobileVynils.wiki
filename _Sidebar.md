@@ -26,8 +26,8 @@
   * [Planificación y recursos](Planificacion-y-Recursos-Sprint-3)
 ### **Artefactos de Pruebas**
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-3)
-  * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-3)
-  * [Revisión de Accesibilidad](Revision-de-Accesibilidad)
+  * [Reportes y scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-3)
+  * [Revisión de accesibilidad](Revision-de-accesibilidad)
   * [Reporte de defectos](Defectos-del-backend-Sprint-3)
 ### **Perfilamiento y Optimizaciones (Análisis de desempeño)**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-3)
