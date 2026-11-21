@@ -79,3 +79,38 @@ Conserva las clases de los sprints anteriores e incorpora las del Sprint 3: come
 
 
 *Figura 3. Clases principales, atributos y relaciones de la aplicación. Las clases incorporadas en el Sprint 3 llevan la marca «nuevo» y la historia que las introduce.*
+
+## 4. Diagrama de paquetes
+
+El diagrama muestra la organización del código fuente en `co.edu.uniandes.vinilos` y las dependencias entre paquetes, medidas en los `import` de `develop`.
+
+Conserva los paquetes de los sprints anteriores. El Sprint 3 no crea paquetes: incorpora sus clases en los existentes.
+
+| Paquete | Responsabilidad | Incorporado en el Sprint 3 |
+|---|---|---|
+| *(raíz)* | `MainActivity` (actividad única) y `VinilosApplication`, que crea `AppContainer`. | — |
+| `ui.common` | Componentes de interfaz reutilizables y contratos compartidos entre pantallas. | `InitialsAvatarDrawable` (HU09) |
+| `ui.albums` | Fragments, hojas inferiores y adaptadores de álbumes y canciones. | `CommentCreateBottomSheet` y `AlbumSheets` (HU09) |
+| `ui.artists` | Pantallas de artistas y premios. | `PerformerAlbumPickerFragment` (HU15) y `BandMemberPickerFragment` (HU12) |
+| `ui.collectors` | Pantallas de coleccionistas. | `CollectorFavoritePickerFragment` (HU10) |
+| `ui.role` | Selección de rol. | — |
+| `viewmodels` | Estado de cada pantalla (`UiState`), eventos de una sola vez (`Event`), validadores y contratos. | ViewModel, `UiState` y `Event` de `CommentCreate` (HU09), `PerformerAlbumPicker` (HU15), `BandMemberPicker` (HU12) y `CollectorFavoritePicker` (HU10) |
+| `repositories` | Acceso a los datos con caché local y red, y sesión del rol. | `addComment` y `getCommentAuthors` (HU09); `addAlbum`, `invalidateCatalog` y `getAlbumsForAssociation` (HU15); `addMusicianToBand` (HU12); `addFavorite` (HU10) |
+| `network` y `network.dto` | Service Adapters, `VinilosApiService`, cliente HTTP y conversión entre DTO y modelos. | `CollectorDirectory` y `NewCommentRequest` (HU09); `PerformerAlbumApi` y `AlbumAssociationMappers` (HU15); `CollectorFavoriteApi` (HU10) |
+| `database`, `database.dao` y `database.entities` | Caché local con Room: base de datos, migraciones, DAO y entidades. | Versión 5 con `CommentAuthorDao` y `CommentAuthorEntity` (HU09) |
+| `models` | Modelos compartidos entre las capas, sin dependencias de Android. | `CommentAuthor` y `NewComment` (HU09) |
+| `di` | `AppContainer`, que construye la red, la base de datos y los repositorios. | — |
+
+### Dependencias y decisiones de diseño
+
+- **Organización por capas:** los paquetes mantienen la separación entre View (`ui`), ViewModel (`viewmodels`) y Model (`repositories`, `network`, `database` y `models`) de las figuras 1 a 3.
+- **Dependencias hacia capas inferiores:** las dependencias siguen el flujo `ui → viewmodels → repositories → network / database`. `models` lo usan todas las capas. Ningún paquete de Model importa `viewmodels` ni `ui`.
+- **Composición en un solo paquete:** `di` es el único que construye las implementaciones de red, base de datos y repositorios. La raíz lo crea al iniciar la aplicación, y las fábricas de los ViewModels lo leen desde `VinilosApplication`.
+- **Dependencias que se saltan una capa:** `PendingTabFragment` (`ui.common`) lee `SessionRepository` desde el Sprint 2, y `CollectorFavoritePickerUiState` (HU10) usa `nocaseKey` de `database` para ordenar los artistas igual que Room. Ninguna invierte el sentido de las dependencias.
+- **Librerías externas:** `ui` usa androidx, Material Components y Glide; `viewmodels` y `repositories`, `androidx.lifecycle` y corrutinas; `network`, Retrofit, OkHttp y Gson; `database` y `di`, Room.
+
+<p align="center">
+<img width="1300" alt="Diagrama de paquetes del Sprint 3" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/arquitectura-sprint-3/diagrama-paquetes-sprint-3.png" />
+</p>
+
+*Figura 4. Organización de paquetes y dependencias de la aplicación. Las clases incorporadas en el Sprint 3 se muestran en verde oscuro, con la historia que las introduce.*
