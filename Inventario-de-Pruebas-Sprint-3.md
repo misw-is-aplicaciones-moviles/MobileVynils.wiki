@@ -45,15 +45,23 @@ El envío es un único `POST /albums/{albumId}/comments` cuyo cuerpo contiene ex
 
 ## HU10
 
-**Funcionalidad:** Pendiente de incorporar el nombre oficial.
+## HU10: Agregar artistas favoritos a un coleccionista
 
-Se definen los escenarios necesarios para verificar los criterios de aceptación de la HU10.
+**Funcionalidad:** Agregar artistas favoritos a un coleccionista.
 
-**Total:** Pendiente | **Automatizados:** Pendiente | **Manuales:** Pendiente
+Se definen cinco escenarios para verificar que el coleccionista agrega un músico y una banda como favoritos, que un favorito ya asociado no se vuelve a elegir, la búsqueda y el cierre sin escritura, la pérdida de conexión con un solo reintento y la conservación de la selección al recrear la pantalla.
+
+El envío es un único `POST /collectors/{collectorId}/musicians/{musicianId}` o `POST /collectors/{collectorId}/bands/{bandId}`, sin cuerpo. El detalle se comprueba con `GET /collectors/:id`. Cada escenario crea su coleccionista, su músico y su banda, con nombres únicos y fechas explícitas, y no usa los coleccionistas 100 ni 101. La ausencia del botón para el visitante quedó en PE-73, de HU11.
+
+**Total:** 5 escenarios | **Automatizados:** 5 | **Manuales:** 0
 
 | ID | Fecha | Escenario y resultado esperado | Tipo | Ejecución |
 |---|---|---|---|---|
-| Por asignar | Por definir | Pendiente de definir según los criterios de aceptación. | Por definir | Por definir |
+| **PE-78** | 17/11/2026 | **Agregar un músico y una banda:** Como Coleccionista, se abre el detalle del coleccionista creado para la prueba y "Agregar favorito" está habilitado. El selector dice "Elegir artista" y "para" ese coleccionista. El músico muestra "Músico · 1947". Al elegirlo, el botón dice "Agregar «nombre» a favoritos". Tras guardarlo aparece "Artista favorito agregado" o "Artistas favoritos · 1", y la ficha dice "Músico". Se repite con la banda, que muestra "Banda · desde 1970". El detalle queda en "Artistas favoritos · 2", con la ficha "Banda". `GET /collectors/:id` trae los dos ids, cada uno una vez. | Positivo | Automatizada |
+| **PE-79** | 17/11/2026 | **Músico que ya es favorito:** El coleccionista ya tiene ese músico, asociado antes de abrir la aplicación. Al abrir "Agregar favorito" y buscarlo, la fila muestra "Ya es favorito" y el botón sigue en "Selecciona un artista". No hay otro POST y el GET sigue con un solo vínculo. | Negativo | Automatizada |
+| **PE-80** | 17/11/2026 | **Búsqueda sin coincidencias y cierre:** Con un coleccionista sin favoritos se busca un texto sin coincidencias y aparece "No se encontraron artistas.". Al buscar el nombre del músico en minúsculas queda solo esa fila. Al cerrar con la X no aparece "Artista favorito agregado" y el GET sigue en cero. | Positivo | Automatizada |
+| **PE-81** | 17/11/2026 | **Pérdida de conexión al agregar y un solo reintento:** Con el músico elegido se corta la conexión y se toca agregar. El selector sigue abierto, conserva la elección y muestra "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo." Con la conexión ya restablecida, el GET sigue en cero. El segundo toque crea un solo vínculo. | Mixto | Automatizada |
+| **PE-82** | 17/11/2026 | **Error al abrir el selector y conservar la elección:** Con el detalle abierto se corta la conexión antes de "Agregar favorito". Al abrirlo se muestra "No se pudo cargar", "Revisa tu conexión e inténtalo de nuevo." y "Reintentar". Al restablecer la conexión, Reintentar carga la lista. Se busca el músico y se elige. Al recrear la actividad siguen la búsqueda y "Agregar «nombre» a favoritos". Al cerrar no hay POST. | Mixto | Automatizada |
 
 ---
 ## HU12
