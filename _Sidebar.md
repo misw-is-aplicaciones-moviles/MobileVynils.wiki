@@ -17,6 +17,8 @@
 <br>
 
 # 🔹  Sprint 3
+
+###  **Sprint 3 - Contexto**
 * [Sprint 3 · Gestión musical adicional](Sprint-3)
   * [Milestone: Gestión musical adicional](MILESTONE_3)
 ### **Estrategia de pruebas**
