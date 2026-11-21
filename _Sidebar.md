@@ -24,10 +24,12 @@
   * [Arquitectura](Arquitectura-Sprint-3)
   * [Objetivos y enfoque de pruebas](Objetivos-y-Enfoque-de-Pruebas-Sprint-3)
   * [Planificación y recursos](Planificacion-y-Recursos-Sprint-3)
+### **Artefactos de Pruebas**
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-3)
   * [Reportes y Scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-3)
-  * [Defectos del backend](Defectos-del-backend-Sprint-3)
-### **Perfilamiento y Optimizaciones**
+  * [Revisión de Accesibilidad](Revision-de-Accesibilidad)
+  * [Reporte de defectos](Defectos-del-backend-Sprint-3)
+### **Perfilamiento y Optimizaciones (Análisis de desempeño)**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-3)
   * [Reporte de micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-3)
 ### **Retrospectiva y análisis Sprint 2**
