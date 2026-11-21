@@ -40,7 +40,6 @@
 
 <br>
 
-
 # 🔹 Sprint 2 (Finalizado)
 
 ###  **Sprint 2 - Contexto**
@@ -63,7 +62,6 @@
 
 <br>
 
-
 # 🔹 Sprint 1 (Finalizado)
 
 ### **Sprint 1 - Contexto**
@@ -82,7 +80,6 @@
 <br>
 
 # 🔹 Sprint 0: Inception  (Finalizado)
-
 
 ### **Inception**
   * [Inception Contexto](Inception)
