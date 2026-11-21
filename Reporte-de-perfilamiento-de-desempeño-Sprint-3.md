@@ -67,20 +67,20 @@ En esta sección se describen los teléfonos y las herramientas con los que se h
 
 ### 3.1. Dispositivos utilizados
 
-Se utilizaron tres dispositivos físicos, no emuladores. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes:
+Se utilizaron tres dispositivos físicos y un emulador. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes. El emulador se añadió para cubrir Android 5.0 (API 21), la versión mínima que soporta la app (`minSdk 21`), porque ningún teléfono disponible tiene esa versión:
 
-| Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
-|---|---|---|---|
-| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **Samsung Galaxy S24 Ultra** | **HUAWEI P20** |
-| Identificador del modelo | 23117RA68G | SM-S928B | EML-L09 |
-| Versión de Android | **Android 15 (API 35)** | **Android 17 (API 37)** | **Android 10 (API 29)** |
-| Memoria RAM | 8 GB | 12 GB | 4 GB |
-| Procesador | MediaTek Helio G99-Ultra (8 núcleos) | Qualcomm Snapdragon 8 Gen 3 (8 núcleos) | Kirin 970 (8 núcleos) |
-| Resolución de pantalla | 1080 × 2400 | 1440 × 3120 (600 dpi) | 1080 × 2244 (densidad 480, override 408) |
-| Gama | Media | Alta | Media-baja (2018) |
-| Equipo físico | Sí | Sí | Sí |
+| Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 | Dispositivo 4 |
+|---|---|---|---|---|
+| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **Samsung Galaxy S24 Ultra** | **HUAWEI P20** | **Emulador Android (AVD `Vinilos_API_21`), perfil Google Pixel 4** |
+| Identificador del modelo | 23117RA68G | SM-S928B | EML-L09 | Imagen de sistema `android-21` · `default` · `x86_64`, sin Play Store |
+| Versión de Android | **Android 15 (API 35)** | **Android 17 (API 37)** | **Android 10 (API 29)** | **Android 5.0 (API 21)** |
+| Memoria RAM | 8 GB | 12 GB | 4 GB | 2 GB (asignada al emulador) |
+| Procesador | MediaTek Helio G99-Ultra (8 núcleos) | Qualcomm Snapdragon 8 Gen 3 (8 núcleos) | Kirin 970 (8 núcleos) | x86_64 virtual (4 núcleos) |
+| Resolución de pantalla | 1080 × 2400 | 1440 × 3120 (600 dpi) | 1080 × 2244 (densidad 480, override 408) | 1080 × 2280 (densidad 440) |
+| Gama | Media | Alta | Media-baja (2018) | Virtual; versión mínima soportada |
+| Equipo físico | Sí | Sí | Sí | No |
 
-Los tres teléfonos cubren **tres generaciones de Android** (10, 15 y 17), **tres fabricantes de chip** (MediaTek, Qualcomm y HiSilicon) y **tres tamaños de RAM** (4, 8 y 12 GB). Esa variedad es la que permite observar el efecto de la fragmentación.
+Los tres teléfonos cubren **tres generaciones de Android** (10, 15 y 17), **tres fabricantes de chip** (MediaTek, Qualcomm y HiSilicon) y **tres tamaños de RAM** (4, 8 y 12 GB). Esa variedad es la que permite observar el efecto de la fragmentación. El emulador añade la **versión mínima, Android 5.0**. Sus valores dependen del equipo anfitrión y no se comparan directamente con los de los teléfonos físicos.
 
 ### 3.2. Herramientas utilizadas
 
