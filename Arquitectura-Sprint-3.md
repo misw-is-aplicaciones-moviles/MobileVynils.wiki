@@ -53,3 +53,29 @@ Conserva los componentes de los sprints anteriores e incorpora los flujos del Sp
 
 
 *Figura 2. Componentes y comunicación entre las capas MVVM. Los componentes incorporados en el Sprint 3 se distinguen con un borde verde oscuro.*
+
+
+## 3. Diagrama de clases
+
+El diagrama representa las clases principales de la aplicación, sus atributos y las relaciones entre ellas, con la separación de responsabilidades de MVVM.
+
+Conserva las clases de los sprints anteriores e incorpora las del Sprint 3: comentar un álbum (HU09), agregar un álbum a un artista (HU15), agregar músicos a una banda (HU12) y agregar artistas favoritos a un coleccionista (HU10).
+
+### Relaciones y decisiones de diseño
+
+- **Single Activity:** `MainActivity` aloja un `NavHostFragment` y la navegación entre Fragments y hojas inferiores la resuelve Navigation Component. `MainActivity` realiza `PrimaryActionHost`, el contrato con el que la pantalla visible muestra u oculta la acción principal.
+
+- **Un ViewModel por pantalla:** cada Fragment u hoja inferior observa el `LiveData` de su ViewModel (`uiState` y, cuando hay navegación o confirmación, `events`) y compone su `ListAdapter`. El Sprint 3 agrega `CommentCreateViewModel`, `PerformerAlbumPickerViewModel`, `BandMemberPickerViewModel` y `CollectorFavoritePickerViewModel`. `AlbumDetailFragment` abre `CommentCreateBottomSheet` (HU09) y, al publicar, `AlbumDetailViewModel` incorpora el comentario con `onCommentCreated`. `PerformerDetailFragment` abre `PerformerAlbumPickerFragment` (HU15) y `BandMemberPickerFragment` (HU12). `CollectorDetailFragment` abre `CollectorFavoritePickerFragment` (HU10). `PrizeDateBottomSheet` comparte `PrizePickerViewModel` con `PrizePickerFragment`.
+
+- **Repositorios:** los ViewModels dependen de la interfaz del repositorio. `AlbumRepository` publica el comentario (`addComment`), marca el catálogo para revalidarlo (`invalidateCatalog`) y entrega los álbumes con sus relaciones cuando se va a asociar uno (`getAlbumsForAssociation`, `getAlbumForAssociation`). `PerformerRepository` asocia el álbum al artista (`addAlbum`) y agrega el integrante a la banda (`addMusicianToBand`); la regla de una sola banda se aplica en la aplicación antes de esa llamada. `CollectorRepository` agrega el favorito (`addFavorite`) y resuelve quién escribió cada comentario (`getCommentAuthors`). `CommentCreateViewModel` usa `AlbumRepository` y `CollectorRepository`. Los selectores de álbum, de integrante y de favorito leen además `SessionRepository` para conocer el rol. `PrizeRepository` atiende premios solo a través de `PrizeServiceAdapter`.
+
+- **Caché y Service Adapter:** cada implementación de repositorio habla con la red por su Service Adapter y guarda en Room lo que la pantalla puede mostrar sin esperar al backend. `AlbumRepositoryImpl` usa `AlbumDao`, `TrackDao` y `CommentAuthorDao`. `CollectorRepositoryImpl` usa `CollectorDao` y el mismo `CommentAuthorDao`. El detalle del álbum no trae el autor del comentario: `CommentAuthorEntity` (tabla `comment_authors`) lo guarda a partir de `GET /collectors` o de la respuesta al publicar. `PerformerRepositoryImpl` cachea el listado de artistas y lee el detalle en el backend.
+
+- **API:** `VinilosApiService` declara los endpoints de premios, álbumes, artistas y coleccionistas, y extiende `PerformerAlbumApi` y `CollectorFavoriteApi`. `PerformerAlbumApi` asocia un álbum a un músico o a una banda. `CollectorFavoriteApi` agrega el favorito con el cuerpo vacío: un 2xx confirma la asociación. El comentario se publica con `POST albums/{id}/comments` y el integrante con `POST bands/{bandId}/musicians/{musicianId}`. `NetworkClient` construye Retrofit y OkHttp con la URL de `BuildConfig` y la caché HTTP. BackVynils queda fuera de la aplicación.
+
+- **Modelos de datos:** `Comment` incluye `author` (`CommentAuthor`, con `collectorId` y `name`). `NewComment` es el borrador de `addComment` (`description`, `rating` y `collectorId`). Se mantienen los modelos de álbumes, artistas, premios y coleccionistas de los sprints anteriores, incluidos `Album`, `Track`, `Performer`, `PerformerDetail`, `Prize`, `Collector` y `CollectorAlbum`. Los repositorios devuelven `DataResult` y describen el fallo con `DataError`.
+
+<img width="1300" alt="clases-sprint-3" src="https://github.com/user-attachments/assets/11d47f03-21b9-477b-89ec-afdd2ef2fc52" />
+
+
+*Figura 3. Clases principales, atributos y relaciones de la aplicación. Las clases incorporadas en el Sprint 3 llevan la marca «nuevo» y la historia que las introduce.*
