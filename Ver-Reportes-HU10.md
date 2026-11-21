@@ -32,7 +32,7 @@ Los reportes permiten consultar los resultados obtenidos, incluyendo las pruebas
 
 **Fecha:** 17/11/2026 (hora Colombia)
 
-**Resultado:** 5 pruebas de HU10 exitosas, sin fallos ni omisiones. PE-78 a PE-82.
+**Resultado:** 5 pruebas de HU10 exitosas, sin fallos ni omisiones. PE-87 a PE-91.
 
 **Comando ejecutado:**
 
