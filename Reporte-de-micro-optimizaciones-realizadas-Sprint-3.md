@@ -226,7 +226,7 @@ Como ningún cambio debía modificar la funcionalidad ni la interfaz, cada optim
 | HU15 | `PerformerAlbumOptionsTest`, `PerformerAlbumPickerScreenTest` | Aprobado | Aprobado |
 | HU02, HU09 (autores) | `CommentAuthorDaoTest` (subconjunto, conjunto vacío, ids inexistentes, 1 500 y 2 500 ids), `CollectorRepositoryImplTest` (lectura parcial y lotes de 900) | Aprobado | Aprobado |
 | HU10 | `CollectorFavoritePickerViewModelTest` (orden aplicado una vez, conservado al buscar y seleccionar, y reaplicado al reintentar), `CollectorFavoritePickerScreenTest` | Aprobado | Aprobado |
-| HU14 | `PrizePickerViewModelTest` (15, incluidas búsqueda y selección durante una recarga fallida y publicación solo de la última búsqueda), `PrizeRepositoryImplTest` (30), `PrizePickerScreenTest` | Ver nota de Premios | Ver nota de Premios |
+| HU14 | `PrizePickerViewModelTest` (15, incluidas búsqueda y selección durante una recarga fallida y publicación solo de la última búsqueda), `PrizeRepositoryImplTest` (30), `PrizePickerScreenTest` | Aprobado |  Aprobado |
 | HU13 | `PrizeCreateScreenTest` | Aprobado | Aprobado |
 | HU05 | `CollectorListScreenTest` (regresión tras el cambio en `CollectorRepositoryImpl`) | Aprobado | Aprobado |
 
