@@ -29,7 +29,7 @@
 ### **Artefactos de Pruebas**
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-3)
   * [Reportes y scripts de Pruebas](Reportes-y-Scripts-de-Pruebas-Sprint-3)
-  * [Revisión de accesibilidad](Revision-de-accesibilidad)
+  * [Reporte de revisión de accesibilidad](Revision-de-accesibilidad)
   * [Reporte de defectos](Defectos-del-backend-Sprint-3)
 ### **Perfilamiento y Optimizaciones (Análisis de desempeño)**
   * [Reporte de perfilamiento de desempeño](Reporte-de-perfilamiento-de-desempeño-Sprint-3)
