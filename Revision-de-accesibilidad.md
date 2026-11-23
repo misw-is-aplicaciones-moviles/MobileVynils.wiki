@@ -1,6 +1,27 @@
 # Reporte de análisis de accesibilidad (Sprint 3)
 
-## Resumen
+## Contenido
+
+- [1. Resumen](#1-resumen)
+- [2. Alcance](#2-alcance)
+- [3. Herramientas y método](#3-herramientas-y-método)
+  - [3.1 Valores mínimos de referencia](#31-valores-mínimos-de-referencia)
+- [4. Resultados del Accessibility Scanner](#4-resultados-del-accessibility-scanner)
+  - [4.1 Marcas por tipo](#41-marcas-por-tipo)
+  - [4.2 Marcas descartadas](#42-marcas-descartadas)
+- [5. Hallazgos](#5-hallazgos)
+- [6. Correcciones aplicadas](#6-correcciones-aplicadas)
+  - [6.1 Baja visión: contraste y tamaño de toque](#61-baja-visión-contraste-y-tamaño-de-toque)
+  - [6.2 Texto que crece con la fuente del sistema](#62-texto-que-crece-con-la-fuente-del-sistema)
+  - [6.3 Lector de pantalla: el estado elegido](#63-lector-de-pantalla-el-estado-elegido)
+  - [6.4 Lector de pantalla: lo que cambia se anuncia](#64-lector-de-pantalla-lo-que-cambia-se-anuncia)
+  - [6.5 Lector de pantalla: estructura y agrupación](#65-lector-de-pantalla-estructura-y-agrupación)
+  - [6.6 Operación sin gestos](#66-operación-sin-gestos)
+- [7. Buenas prácticas que la app ya cumplía](#7-buenas-prácticas-que-la-app-ya-cumplía)
+- [8. Pruebas de regresión](#8-pruebas-de-regresión)
+- [9. Conclusiones](#9-conclusiones)
+
+## 1. Resumen
 
 Vinilos tiene que poder usarla cualquier persona: alguien con baja visión que agranda la fuente del teléfono, alguien que navega con TalkBack o alguien a quien se le dificulta hacer gestos precisos sobre la pantalla. Con esa idea revisamos la accesibilidad de la app en el Sprint 3.
 
@@ -8,7 +29,7 @@ Para la revisión usamos Accessibility Scanner, recorriendo la app pantalla por 
 
 A partir de esos hallazgos ajustamos colores, tamaños, alturas y la forma en que la app se comunica con el lector de pantalla. Ninguno de los cambios modifica lo que hace la app: la lógica, la navegación y los datos siguen igual. En las siguientes secciones se presentan los resultados del Scanner, los hallazgos, las correcciones aplicadas y las pruebas que confirman que la app sigue funcionando como antes.
 
-## Alcance
+## 2. Alcance
 
 En la siguiente tabla se resumen las condiciones en las que se hizo la revisión: la versión del código, el backend, el rol con el que se recorrió la app, las pantallas incluidas y la evidencia que se obtuvo.
 
@@ -22,7 +43,7 @@ En la siguiente tabla se resumen las condiciones en las que se hizo la revisión
 | Pantallas | Las de HU01 a HU15. Las correcciones tocan HU01, HU02, HU05 a HU11, HU13, HU14 y HU15 |
 | Evidencia | 30 capturas del Scanner, cada una con su reporte (`screenN.png` y `reportN.txt`) |
 
-## Herramientas y método
+## 3. Herramientas y método
 
 Para revisar la app usamos Accessibility Scanner, la herramienta de Google para evaluar la accesibilidad de aplicaciones Android. El Scanner mide lo que se ve en la pantalla, pero no sabe cómo suena la app con un lector de pantalla, así que también lo combinamos con un análisis estático del código, con TalkBack y con Espresso. En la siguiente tabla se resume para qué sirvió cada una:
 
@@ -37,7 +58,7 @@ Los hallazgos de los formularios de HU07 (crear álbum) y HU13 (crear premio) pr
 
 No usamos `AccessibilityChecks`, el Accessibility Test Framework que se integra con Espresso. La revisión se hizo con Scanner y TalkBack, como pide el curso, y activarlo exigía agregar la dependencia `espresso-accessibility`. La decisión quedó registrada en `docs/05` y `docs/06`.
 
-### Valores mínimos de referencia
+### 3.1 Valores mínimos de referencia
 
 Para decidir si un elemento cumplía o no, lo comparamos con los valores mínimos que exige el nivel AA de WCAG 2.2. Por ejemplo, un texto normal necesita un contraste de al menos 4.5:1 con su fondo; si queda por debajo, se cuenta como hallazgo. En el tamaño de toque fuimos un poco más exigentes: WCAG 2.5.8 pide 24 × 24 px, pero adoptamos los 48 × 48 dp que recomienda Android.
 
@@ -52,7 +73,7 @@ Sobre el fondo crema de la app (`#F2EFE7`), los tres grises de la paleta tienen 
 
 ---
 
-## 1. Resultados del Accessibility Scanner
+## 4. Resultados del Accessibility Scanner
 
 A continuación se presentan los resultados del Accessibility Scanner. Con el Scanner recorrimos el catálogo de álbumes, los listados que muestran la barra inferior, el detalle de álbum, el detalle de banda, la hoja «Agregar canción», la hoja de precio y el selector «Elegir álbum» del coleccionista. En total tomamos 30 capturas, y en ellas el Scanner marcó 254 elementos. Seis de las capturas no tuvieron ninguna sugerencia.
 
@@ -114,7 +135,7 @@ Las siguientes capturas muestran los problemas que más se repitieron. Los recua
 </table>
 </details>
 
-### 1.1 Marcas por tipo
+### 4.1 Marcas por tipo
 
 Aunque 254 marcas parecen muchas, casi todas se repiten en los mismos componentes. Las doce teclas del teclado numérico, por ejemplo, aparecen en cada captura de las hojas de canción y de precio. Agrupadas por tipo, las marcas se reducen a unos pocos problemas concretos:
 
@@ -128,7 +149,7 @@ Aunque 254 marcas parecen muchas, casi todas se repiten en los mismos componente
 
 De las 254 marcas, 238 correspondían a problemas reales. Las 16 restantes las descartamos después de revisarlas, como se explica a continuación.
 
-### 1.2 Marcas descartadas
+### 4.2 Marcas descartadas
 
 No todo lo que marca el Scanner es un problema. La herramienta analiza una instantánea de la pantalla, así que a veces confunde lo que hay detrás de una hoja con el contenido de la hoja, o captura una vista justo mientras desaparece. Cada descarte lo justificamos con algo verificable en el código o en la captura:
 
@@ -142,9 +163,9 @@ No todo lo que marca el Scanner es un problema. La herramienta analiza una insta
 
 ---
 
-## 2. Hallazgos
+## 5. Hallazgos
 
-Entre el Scanner y el análisis del código encontramos 19 hallazgos. Cada uno se registró como un issue `[Accesibilidad]` en el repositorio, del [#158](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/158) al [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176), con la captura, el criterio de WCAG que incumple y los pasos para reproducirlo. En el resto del reporte nos referimos a cada hallazgo por el número de su issue, y en la sección 3 se muestra cómo se corrigió cada uno.
+Entre el Scanner y el análisis del código encontramos 19 hallazgos. Cada uno se registró como un issue `[Accesibilidad]` en el repositorio, del [#158](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/158) al [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176), con la captura, el criterio de WCAG que incumple y los pasos para reproducirlo. En el resto del reporte nos referimos a cada hallazgo por el número de su issue, y en la sección 6 se muestra cómo se corrigió cada uno.
 
 Sobre [#161](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/161): los siete `EditText` simples ya usaban grafito, con un contraste cercano a 5.4:1 sobre el relleno del campo, y cumplían el mínimo. Para que los campos nuevos también lo cumplan, el grafito quedó como pista por defecto del tema.
 
@@ -154,11 +175,11 @@ Si miramos los hallazgos por principio de WCAG, ocho afectan a Perceptible, tres
 
 ---
 
-## 3. Correcciones aplicadas
+## 6. Correcciones aplicadas
 
 Todas las correcciones se integraron en el [PR #178](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/178). En lugar de presentarlas por número de hallazgo, las agrupamos según el tipo de usuario al que más benefician, porque así se entiende mejor el efecto que tienen sobre la experiencia.
 
-### 3.1 Baja visión: contraste y tamaño de toque
+### 6.1 Baja visión: contraste y tamaño de toque
 
 El problema más visible era el uso de la ceniza en texto. Bastó con cambiarla por grafito en la barra inferior y en las pistas de los campos para que todos esos textos superaran el 4.5:1. Al mismo tiempo, llevamos a 48 dp los controles que estaban por debajo de ese tamaño.
 
@@ -170,7 +191,7 @@ El problema más visible era el uso de la ceniza en texto. Bastó con cambiarla 
 | [#162](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/162) | `dimens.xml` (`button_compact_height`) | «Agregar álbum» y «Agregar favorito» del coleccionista medían 44 dp, aunque los botones equivalentes del artista ya medían 48 | Ambos miden 48 dp, y el radio pasa a 24 dp para que el botón conserve su forma de píldora |
 | [#174](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/174) | `CollectorAlbumPickerFragment`, `CollectorFavoritePickerFragment`, `PerformerAlbumPickerFragment` | Las filas bloqueadas o ya agregadas se atenuaban completas al 50 %. El título quedaba en 3.05:1 y el subtítulo en 2.02:1, a pesar de que una etiqueta como «Ya agregado» tiene que poder leerse | Ahora solo se atenúa la imagen de la fila. El título, el subtítulo, los metadatos y el chip se mantienen al 100 % |
 
-### 3.2 Texto que crece con la fuente del sistema
+### 6.2 Texto que crece con la fuente del sistema
 
 Muchas personas aumentan el tamaño de la fuente del teléfono para leer con comodidad. Con alturas fijas, ese texto más grande simplemente se cortaba. La solución fue reemplazar las medidas fijas por medidas mínimas, de modo que con la fuente normal todo se ve igual que antes, pero los elementos pueden crecer cuando hace falta.
 
@@ -179,7 +200,7 @@ Muchas personas aumentan el tamaño de la fuente del teléfono para leer con com
 | [#167](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/167) | `item_album_catalog.xml`, `item_collector_album_option.xml` | Las filas del catálogo y de HU11 tenían un alto fijo de 136 dp, y el número de posición, un ancho fijo de 24 dp. Con la fuente al máximo, el texto se cortaba | La fila usa `wrap_content` con `minHeight`, y el número, `wrap_content` con un `minWidth` de 24 dp |
 | [#167](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/167) | `fragment_track_create_sheet.xml`, `fragment_collector_album_add_sheet.xml` | El nombre de la canción, el visor del precio y las teclas tenían un alto fijo | Usan `wrap_content` con un alto mínimo y crecen si la fuente lo necesita |
 
-### 3.3 Lector de pantalla: el estado elegido
+### 6.3 Lector de pantalla: el estado elegido
 
 Este grupo incluye el hallazgo más grave de la revisión. Al agregar un álbum a su colección, una persona con TalkBack escuchaba «botón» tanto en Disponible como en No disponible, y no tenía forma de saber cuál había quedado marcado. Algo parecido ocurría en los selectores de HU10 y HU11. En todos los casos la solución fue que cada opción exponga su estado, siguiendo el patrón que HU15 ya usaba.
 
@@ -190,7 +211,7 @@ Este grupo incluye el hallazgo más grave de la revisión. Al agregar un álbum 
 | [#169](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/169) | `CollectorAlbumPickerFragment` | La fila de un álbum que ya estaba en la colección seguía diciendo «Elegir álbum» | La fila tiene su propia descripción, «Ya está en la colección», tal como HU10 ya decía «Ya es favorito» |
 | [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176) | `PerformerDetailAdapter`, `bg_performer_prize_row.xml` | El álbum o premio recién agregado a un artista se resaltaba con `isSelected`, y TalkBack decía «seleccionado» en una fila que nadie había elegido | Ahora se resalta con `isActivated`. El fondo dibuja los dos estados, y `isSelected` queda reservado para los selectores |
 
-### 3.4 Lector de pantalla: lo que cambia se anuncia
+### 6.4 Lector de pantalla: lo que cambia se anuncia
 
 Cuando algo cambia en la pantalla como respuesta a una acción, quien no puede verlo necesita escucharlo. En las hojas con teclado numérico, cada tecla modificaba la duración o el precio en silencio, y en dos formularios el foco no llevaba al usuario hacia el error que debía corregir.
 
@@ -200,7 +221,7 @@ Cuando algo cambia en la pantalla como respuesta a una acción, quien no puede v
 | [#165](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/165) | `fragment_prize_date_sheet.xml` | Los errores de la hoja «Fecha de premiación» no tenían región en vivo, a diferencia de las demás hojas | Los dos errores son ahora regiones en vivo |
 | [#173](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/173) | `AlbumCreateFragment`, `PrizeCreateFragment`, `AlbumCreateViewModel`, `PrizeCreateViewModel` | Al enviar un formulario con errores, el foco se quedaba donde estaba, y con TalkBack había que salir a buscar el error | Cada envío inválido emite desde el ViewModel un evento de una sola vez, y la pantalla lleva el foco al primer campo de texto con error. TalkBack lo sigue. Esto funciona también en un segundo envío inválido; escribir no emite el evento, y el evento no se repite si la pantalla se recrea |
 
-### 3.5 Lector de pantalla: estructura y agrupación
+### 6.5 Lector de pantalla: estructura y agrupación
 
 Una pantalla puede tener toda la información correcta y aun así ser difícil de recorrer si cada dato se lee por separado o si el lector no sabe dónde empiezan las secciones. Estos ajustes agrupan lo que va junto y le dan a TalkBack la estructura que la pantalla ya mostraba visualmente.
 
@@ -214,7 +235,7 @@ Una pantalla puede tener toda la información correcta y aun así ser difícil d
 | [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176) | `AlbumCreateFragment`, `CommentCreateBottomSheet` | Los chips de género, sello y «¿Quién comenta?» se leían sin su grupo, porque la etiqueta que está encima no se lee junto con el chip | Cada chip menciona su grupo después del valor, por ejemplo «Rock, Género» o «Ana Lucía Pardo, autor del comentario». La valoración ya decía «Valoración 3 de 5» |
 | [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176) | `SearchFieldAccessibility` (clase nueva) y los cinco selectores | Los buscadores no tienen una etiqueta visible, solo la pista. En API 21 a 25, la pista desaparecía del nodo de accesibilidad apenas se escribía algo, y TalkBack leía únicamente el texto escrito | Un delegado compartido conserva la pista en todas las versiones, de modo que TalkBack lee el texto y también qué busca el campo |
 
-### 3.6 Operación sin gestos
+### 6.6 Operación sin gestos
 
 Por último, había una acción que solo se podía hacer con un gesto. Deslizar hacia abajo para recargar es natural para muchas personas, pero resulta difícil con TalkBack, con switch access o con movilidad reducida.
 
@@ -224,7 +245,7 @@ Por último, había una acción que solo se podía hacer con un gesto. Deslizar 
 
 ---
 
-## 4. Buenas prácticas que la app ya cumplía
+## 7. Buenas prácticas que la app ya cumplía
 
 La revisión no solo sirvió para encontrar problemas. También confirmó que buena parte de lo que construimos en los sprints anteriores ya seguía buenas prácticas de accesibilidad, y que esas prácticas se conservaron:
 
@@ -241,7 +262,7 @@ La revisión no solo sirvió para encontrar problemas. También confirmó que bu
 
 ---
 
-## 5. Pruebas de regresión
+## 8. Pruebas de regresión
 
 Como ninguna corrección debía alterar el comportamiento de la app, cada una se verificó de dos maneras: con las pruebas que ya existían y con pruebas nuevas que comprueban los atributos de accesibilidad. Estas últimas son importantes porque protegen el trabajo hecho; si en un cambio futuro alguien quita un `isSelected` o una descripción, la prueba lo detectará.
 
@@ -267,7 +288,7 @@ Los resultados fueron estos:
 
 ---
 
-## 6. Conclusiones
+## 9. Conclusiones
 
 Esta revisión nos dejó claro que una app puede verse bien y aun así ser difícil de usar para muchas personas. El Scanner nos mostró lo que se ve: una barra inferior con poco contraste, teclas pequeñas y filas que cortaban el texto cuando la fuente era grande. El análisis del código nos mostró lo que solo se oye. El caso más claro fue el del estado del álbum: una persona con TalkBack podía agregar un álbum a su colección sin saber si lo había marcado como disponible o no. Ninguna de las dos herramientas habría bastado por sí sola.
 
