@@ -2,9 +2,11 @@
 
 ## Resumen
 
-Para el Sprint 3 revisamos la accesibilidad de Vinilos con Accessibility Scanner y con un análisis del código, en el que calculamos los contrastes con la fórmula de WCAG. Encontramos 19 hallazgos, y cada uno quedó registrado como un issue `[Accesibilidad]` en el repositorio, del [#158](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/158) al [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176). Las correcciones se integraron en el [PR #178](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/178), con un commit por tema. Ese PR cierra 18 de los 19 issues. El restante, [#170](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/170), lo excluimos por decisión del equipo, como se explica en la sección 2.
+Vinilos tiene que poder usarla cualquier persona: alguien con baja visión que agranda la fuente del teléfono, alguien que navega con TalkBack o alguien a quien se le dificulta hacer gestos precisos sobre la pantalla. Con esa idea revisamos la accesibilidad de la app en el Sprint 3.
 
-Ninguno de los cambios toca la lógica de negocio, los contratos con el backend, la navegación, la caché ni las dependencias. Todo el trabajo quedó en la capa `ui` y en los recursos de la app.
+Para la revisión usamos Accessibility Scanner, recorriendo la app pantalla por pantalla, y la complementamos con un análisis del código en el que calculamos los contrastes con la fórmula de WCAG. Encontramos 19 hallazgos: textos con poco contraste, botones y teclas más pequeños de lo recomendado, filas que cortaban el texto cuando la fuente era grande y elementos que TalkBack no anunciaba bien, como la opción elegida en un selector o el valor que cambia al pulsar una tecla.
+
+A partir de esos hallazgos ajustamos colores, tamaños, alturas y la forma en que la app se comunica con el lector de pantalla. Ninguno de los cambios modifica lo que hace la app: la lógica, la navegación y los datos siguen igual. En las siguientes secciones se presentan los resultados del Scanner, los hallazgos, las correcciones aplicadas y las pruebas que confirman que la app sigue funcionando como antes.
 
 ## Alcance
 
