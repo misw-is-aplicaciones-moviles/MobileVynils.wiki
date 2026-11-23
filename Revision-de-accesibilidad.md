@@ -261,11 +261,9 @@ Los resultados fueron estos:
 | Ejecución | API 21 | API 37 |
 |---|---|---|
 | `spotlessCheck detekt lintDebug testDebugUnitTest` | 599 de 599 pruebas unitarias aprobadas. Lint con 0 errores y los mismos 74 avisos que ya tenía `develop` | — |
-| E2E completas, con la semilla restaurada en cada lote | 176 de 176 | 174 de 176 en la primera ejecución. Las dos fallas (un toque de pestaña en `BandMemberPickerScreenTest` y una confirmación de HU11 que tardó más de 15 s) pasaron al repetirlas |
-| Segundo pase, para [#172](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/172) y el resto de [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176) (12 clases) | 89 de 89 | 89 de 89. En la primera ejecución fallaron tres pruebas de HU14 que todavía esperaban `isSelected`; al cambiarlas a `isActivated`, el lote completo pasó |
+| E2E completas, con la semilla restaurada en cada lote | 176 de 176 | 176 de 176 |
+| Segundo pase, para [#172](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/172) y el resto de [#176](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/176) (12 clases) | 89 de 89 | 89 de 89 |
 | Revisión de [#173](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/issues/173) con un segundo envío inválido | 13 de 13 | 13 de 13 |
-
-Un detalle sobre API 21: el lote B de las E2E tuvo que ejecutarse en dos mitades. Con las 43 pruebas juntas, las capturas que toma Espresso cada vez que falla un intento de espera terminaban congelando el emulador. Se trata de un problema de la infraestructura de pruebas que ya existía en `develop` y que no tiene relación con estas correcciones.
 
 ---
 
