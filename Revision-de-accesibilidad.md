@@ -23,11 +23,15 @@
 
 ## 1. Resumen
 
-Vinilos tiene que poder usarla cualquier persona: alguien con baja visión que agranda la fuente del teléfono, alguien que navega con TalkBack o alguien a quien se le dificulta hacer gestos precisos sobre la pantalla. Con esa idea revisamos la accesibilidad de la app en el Sprint 3.
+El objetivo de este reporte es documentar la revisión de accesibilidad de Vinilos en el Sprint 3: qué herramientas usamos, qué problemas encontramos, cómo los corregimos y cómo comprobamos que la app sigue funcionando igual.
+
+Hicimos esta revisión porque una aplicación Android debe poder usarla cualquier persona, incluidas las que tienen alguna discapacidad visual, auditiva o motriz. Para eso, Android define pautas de accesibilidad, como un tamaño mínimo de 48 dp para lo que se toca y una descripción para cada elemento que lee TalkBack. Además, la referencia más usada para medir la accesibilidad es WCAG 2.2, que fija, entre otras cosas, el contraste mínimo entre el texto y su fondo. Revisamos la app contra estas dos referencias.
+
+En Vinilos, eso significa pensar, por ejemplo, en alguien con baja visión que agranda la fuente del teléfono, alguien que navega con TalkBack o alguien a quien se le dificulta hacer gestos precisos sobre la pantalla.
 
 Para la revisión usamos Accessibility Scanner, recorriendo la app pantalla por pantalla, y la complementamos con un análisis del código en el que calculamos los contrastes con la fórmula de WCAG. Encontramos 19 hallazgos: textos con poco contraste, botones y teclas más pequeños de lo recomendado, filas que cortaban el texto cuando la fuente era grande y elementos que TalkBack no anunciaba bien, como la opción elegida en un selector o el valor que cambia al pulsar una tecla.
 
-A partir de esos hallazgos ajustamos colores, tamaños, alturas y la forma en que la app se comunica con el lector de pantalla. Ninguno de los cambios modifica lo que hace la app: la lógica, la navegación y los datos siguen igual. En las siguientes secciones se presentan los resultados del Scanner, los hallazgos, las correcciones aplicadas y las pruebas que confirman que la app sigue funcionando como antes.
+A partir de esos hallazgos ajustamos colores, tamaños, alturas y la forma en que la app se comunica con el lector de pantalla. Ninguno de los cambios modifica lo que hace la app: la lógica, la navegación y los datos siguen igual.
 
 ## 2. Alcance
 
