@@ -1,5 +1,25 @@
 #  Reporte de Micro-optimizaciones y manejo de recursos (Sprint 3)
 
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Alcance](#alcance)
+- [Herramientas](#herramientas)
+- [Resumen por técnica](#resumen-por-técnica)
+- [1. Micro-optimizaciones](#1-micro-optimizaciones)
+  - [1.1 Micro-optimización con Lint](#11-micro-optimización-con-lint)
+  - [1.2 Micro-optimización (CPU)](#12-micro-optimización-cpu)
+  - [1.3 Micro-optimización (render)](#13-micro-optimización-render)
+- [2. Hilos y corrutinas para evitar ANRs](#2-hilos-y-corrutinas-para-evitar-anrs)
+  - [2.1 ANR (hilos/corrutinas)](#21-anr-hiloscorrutinas)
+- [3. Reducción del consumo de memoria](#3-reducción-del-consumo-de-memoria)
+  - [3.1 Memoria (asignaciones)](#31-memoria-asignaciones)
+  - [3.2 Memoria (imágenes / Glide)](#32-memoria-imágenes--glide)
+  - [3.3 Memoria (retención de vistas)](#33-memoria-retención-de-vistas)
+- [4. Integridad de la base local](#4-integridad-de-la-base-local)
+- [5. Pruebas de regresión](#5-pruebas-de-regresión)
+- [6. Conclusiones](#6-conclusiones)
+
 ## Objetivo
 
 En el Sprint 2 se aplicaron técnicas de manejo de recursos a las cinco historias de usuario de las iteraciones 1 y 2. En este sprint el mismo trabajo se extiende a las diez historias restantes (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), con las técnicas solicitadas para la entrega: micro-optimizaciones apoyadas en Android Lint y en la revisión del código, uso de hilos y corrutinas para evitar ANRs y reducción del consumo de memoria. Ningún cambio modifica la funcionalidad ni la interfaz de la aplicación.
