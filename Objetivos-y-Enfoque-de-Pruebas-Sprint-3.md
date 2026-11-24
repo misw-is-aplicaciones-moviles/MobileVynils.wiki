@@ -90,11 +90,13 @@ Detectar cierres inesperados y ANR mediante pruebas aleatorias y de exploración
 
 | Criterio SMART | Descripción |
 |---|---|
-| **Específico** | Ejecutar Monkey con 2 000 eventos y tres semillas en API 21 y API 37, y la exploración sistemática con RIP sobre el APK de release. |
+| **Específico** | Ejecutar Monkey con 2 000 eventos y tres semillas en API 21 y API 37, y la exploración sistemática con Firebase Robo sobre el APK candidato de entrega, identificando versión, hash y commit. |
 | **Medible** | Cero cierres inesperados y cero ANR en todas las ejecuciones. Cada hallazgo se registra como issue con la semilla o los pasos para reproducirlo, y la exploración se documenta con su grafo de estados y la cobertura de pantallas. |
-| **Alcanzable** | Se cuenta con Monkey en ADB, la herramienta RIP y los emuladores del proyecto. |
+| **Alcanzable** | Se cuenta con Monkey en ADB, Firebase Test Lab para Robo y los emuladores del proyecto. |
 | **Relevante** | Encuentra fallos en secuencias de uso que los escenarios definidos no recorren. |
 | **Temporal** | Finalizar las pruebas de reconocimiento a más tardar el 28 de noviembre de 2026. |
+
+**Seguimiento de ejecución:** el [reporte de Firebase Robo](Reporte-de-exploracion-sistematica-Sprint-3) documenta una ejecución con APK 2.0.0 en API 30; no acredita todavía el cumplimiento sobre la candidata final 3.0.0. Las pruebas aleatorias conservan su seguimiento independiente.
 
 ### 2.7. OBJ-07: Evaluar la accesibilidad
 

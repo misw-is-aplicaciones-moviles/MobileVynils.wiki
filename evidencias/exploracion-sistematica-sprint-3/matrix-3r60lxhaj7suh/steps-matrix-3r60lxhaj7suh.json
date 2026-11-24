@@ -1,0 +1,244 @@
+{
+  "steps": [
+    {
+      "stepId": "bs.676a884620bf789a",
+      "name": "Robo test",
+      "state": "complete",
+      "testExecutionStep": {
+        "toolExecution": {
+          "toolLogs": [
+            {
+              "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/logcat"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/video.mp4"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/crawlscript.json"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/actions.json"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/0.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/1.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/10.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/11.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/12.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/13.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/14.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/15.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/16.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/17.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/18.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/19.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/2.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/20.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/21.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/22.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/23.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/24.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/25.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/26.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/27.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/28.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/29.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/3.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/30.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/31.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/32.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/4.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/5.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/6.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/7.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/8.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/9.png"
+              }
+            },
+            {
+              "output": {
+                "fileUri": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/redfin-30-en_US-portrait/artifacts/output/sitemap.png"
+              }
+            }
+          ]
+        },
+        "testTiming": {
+          "testProcessDuration": {
+            "seconds": "310"
+          }
+        }
+      },
+      "dimensionValue": [
+        {
+          "key": "Model",
+          "value": "redfin"
+        },
+        {
+          "key": "Version",
+          "value": "30"
+        },
+        {
+          "key": "Locale",
+          "value": "en_US"
+        },
+        {
+          "key": "Orientation",
+          "value": "portrait"
+        }
+      ],
+      "outcome": {
+        "summary": "success"
+      },
+      "hasImages": true,
+      "creationTime": {
+        "seconds": "1795147928",
+        "nanos": 69000000
+      },
+      "completionTime": {
+        "seconds": "1795148370",
+        "nanos": 60000000
+      },
+      "runDuration": {
+        "seconds": "441",
+        "nanos": 991000000
+      }
+    }
+  ]
+}

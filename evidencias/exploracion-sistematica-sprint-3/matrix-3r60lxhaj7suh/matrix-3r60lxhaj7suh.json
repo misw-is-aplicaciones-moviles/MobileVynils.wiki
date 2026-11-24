@@ -1,0 +1,104 @@
+{
+  "testMatrixId": "matrix-3r60lxhaj7suh",
+  "testSpecification": {
+    "testTimeout": "300s",
+    "androidRoboTest": {
+      "appApk": {
+        "gcsPath": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/vinilos-sprint3-robo-tunel.apk"
+      },
+      "appPackageId": "co.edu.uniandes.vinilos",
+      "appInitialActivity": "co.edu.uniandes.vinilos.MainActivity",
+      "roboMode": "ROBO_VERSION_1"
+    },
+    "testSetup": {
+      "account": {
+        "googleAuto": {}
+      }
+    }
+  },
+  "environmentMatrix": {
+    "androidDeviceList": {
+      "androidDevices": [
+        {
+          "androidModelId": "redfin",
+          "androidVersionId": "30",
+          "locale": "en_US",
+          "orientation": "portrait"
+        }
+      ]
+    }
+  },
+  "testExecutions": [
+    {
+      "id": "matrix-3r60lxhaj7suh_execution-xlmjx1ie3sh2a",
+      "testSpecification": {
+        "testTimeout": "300s",
+        "androidRoboTest": {
+          "appApk": {
+            "gcsPath": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/vinilos-sprint3-robo-tunel.apk"
+          },
+          "appPackageId": "co.edu.uniandes.vinilos",
+          "appInitialActivity": "co.edu.uniandes.vinilos.MainActivity",
+          "roboMode": "ROBO_VERSION_1"
+        },
+        "testSetup": {
+          "account": {
+            "googleAuto": {}
+          }
+        }
+      },
+      "environment": {
+        "androidDevice": {
+          "androidModelId": "redfin",
+          "androidVersionId": "30",
+          "locale": "en_US",
+          "orientation": "portrait"
+        }
+      },
+      "state": "FINISHED",
+      "timestamp": "2026-11-20T04:11:59.920425Z",
+      "testDetails": {
+        "progressMessages": [
+          "Firebase Test Lab is deprecated and will be fully shut down on September 30, 2027. To maintain your testing workflows, you can migrate to the Developer Device Platform on Google Cloud. See the Developer Device Platform Migration Guide (https://docs.cloud.google.com/developer-device-platform/device-run/migrate) and FAQ (https://docs.cloud.google.com/developer-device-platform/troubleshooting) for more details.",
+          "Starting attempt 1.",
+          "Done. Test time = 310 (secs)",
+          "Starting results processing. Attempt: 1",
+          "Completed results processing. Time taken = 28 (secs)"
+        ]
+      },
+      "matrixId": "matrix-3r60lxhaj7suh",
+      "projectId": "vinilos-3a62a",
+      "toolResultsStep": {
+        "projectId": "vinilos-3a62a",
+        "historyId": "bh.728282f135743eb8",
+        "executionId": "6567221202352734409",
+        "stepId": "bs.676a884620bf789a"
+      },
+      "shard": {
+        "numShards": 1
+      }
+    }
+  ],
+  "resultStorage": {
+    "googleCloudStorage": {
+      "gcsPath": "gs://test-lab-fhn4zcnw495tm-ncwdvfafvvw5q/web-build_20261119_c7zw/"
+    },
+    "toolResultsHistory": {
+      "projectId": "vinilos-3a62a",
+      "historyId": "bh.728282f135743eb8"
+    },
+    "toolResultsExecution": {
+      "projectId": "vinilos-3a62a",
+      "historyId": "bh.728282f135743eb8",
+      "executionId": "6567221202352734409"
+    },
+    "resultsUrl": "https://console.firebase.google.com/project/vinilos-3a62a/testlab/histories/bh.728282f135743eb8/matrices/6567221202352734409"
+  },
+  "projectId": "vinilos-3a62a",
+  "state": "FINISHED",
+  "timestamp": "2026-11-20T04:11:59.920425Z",
+  "clientInfo": {
+    "name": "Firebase Console"
+  },
+  "outcomeSummary": "SUCCESS"
+}

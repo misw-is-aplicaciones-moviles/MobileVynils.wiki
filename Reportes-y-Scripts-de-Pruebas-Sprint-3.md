@@ -49,6 +49,14 @@ Dependiendo del tipo de prueba, los reportes pueden incluir información sobre e
 
 ---
 
+## 3. Exploración sistemática con Firebase Robo
+
+- [Reporte de resultados](Reporte-de-exploracion-sistematica-Sprint-3): configuración, versión y resultado de la ejecución.
+- [Recorrido y evidencias](Evidencias-de-exploracion-sistematica-Sprint-3): mapa original y 33 capturas visibles en la Wiki.
+- [Análisis y limitaciones](Analisis-de-exploracion-sistematica-Sprint-3): alcance observado, advertencias y validaciones pendientes.
+
+La ejecución exportada corresponde al APK **2.0.0**; queda pendiente documentar la exploración de la candidata final 3.0.0. Estas evidencias complementan los escenarios Espresso y no se contabilizan como casos de aceptación aprobados.
+
 ## Consideraciones
 
 - Los scripts deben corresponder a las pruebas implementadas para cada historia de usuario.

@@ -1,0 +1,2125 @@
+"roboscript": {
+  "executionMode": {
+    "strict": true,
+    "shouldWaitForElement": true,
+    "notify": true,
+    "minScoreThreshold": 0,
+    "wait_between_actions": 0
+  },
+  "postscript": {
+    "terminate": true
+  }
+}
+[
+  {
+    "id": 800,
+    "description": "ReproScript",
+    "crawlStage": "crawl",
+    "maxNumberOfRuns": 1,
+    "contextDescriptor": {
+      "condition": "always",
+      "activationProbability": 1.0
+    },
+    "actions": [
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 1
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerListFragment",
+            "contentDescription": "Artistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 2
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterMusicians",
+            "text": "Músicos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 3
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 4
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerListFragment",
+            "contentDescription": "Artistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 5
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterAll",
+            "text": "Todos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 6
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterBands",
+            "text": "Bandas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 7
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterMusicians",
+            "text": "Músicos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 8
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterMusicians",
+            "text": "Músicos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 9
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 10
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 11
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "A Day at the Races, Queen, Rock · 1976"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 12
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 13
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumListFragment",
+            "contentDescription": "Álbumes"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 14
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "A Night at the Opera, Queen, Rock · 1975"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 15
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBack",
+            "contentDescription": "Volver"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerNav"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 16
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Coleccionista",
+            "text": "COLECCIONISTA"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 17
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 18
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 19
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 20
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "Buscando América, Rubén Blades Bellido de Luna, Salsa · 1984"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 21
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 22
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumListFragment",
+            "contentDescription": "Álbumes"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 23
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para banda, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 24
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/artistLink",
+            "contentDescription": "Consultar el detalle de Queen"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 25
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumListFragment",
+            "contentDescription": "Álbumes"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 26
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerListFragment",
+            "contentDescription": "Artistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 27
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerRow",
+            "contentDescription": "Queen, Banda · desde 1970, 4 álbumes · 0 integrantes"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 28
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 29
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 30
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 31
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 32
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorRow",
+            "contentDescription": "Jaime Monsalve, jmonsalve@rtvc.com.co, 1 álbum · 1 favorito"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 33
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumListFragment",
+            "contentDescription": "Álbumes"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 34
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "A Day at the Races, Queen, Rock · 1976"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 35
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 36
+      },
+      {
+        "eventType": "PRESSED_BACK",
+        "reproActionSeq": 37
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000,
+        "reproActionSeq": 38
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000,
+        "reproActionSeq": 39
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000,
+        "reproActionSeq": 40
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000,
+        "reproActionSeq": 41
+      },
+      {
+        "eventType": "WAIT",
+        "delayTime": 2000,
+        "reproActionSeq": 42
+      },
+      {
+        "eventType": "GO_HOME",
+        "reproActionSeq": 43
+      },
+      {
+        "eventType": "LAUNCH_APP",
+        "appPackageName": "co.edu.uniandes.vinilos",
+        "reproActionSeq": 44
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 45
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/primaryAction",
+            "contentDescription": "Crear álbum"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/main"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "android:id/content"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 46
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/cancelButton",
+            "text": "Cancelar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/actions"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 47
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerListFragment",
+            "contentDescription": "Artistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 48
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterMusicians",
+            "text": "Músicos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 49
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerRow",
+            "contentDescription": "HU15 Integrante de prueba, Músico · 1980, Integrante de HU15 Banda de prueba"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 50
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBack",
+            "contentDescription": "Volver"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerNav"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 51
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterMusicians",
+            "text": "Músicos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 52
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerRow",
+            "contentDescription": "HU15 Músico de prueba, Músico · 1980, 1 álbum"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 53
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/addArtistAlbumButton",
+            "text": "Agregar álbum"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 1
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 54
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Coleccionista",
+            "text": "COLECCIONISTA"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 55
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 56
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para banda, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 57
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 58
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBack",
+            "contentDescription": "Volver"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerNav"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 59
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 60
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Coleccionista",
+            "text": "COLECCIONISTA"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 61
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 62
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "A Night at the Opera, Queen, Rock · 1975"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 63
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 64
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 65
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 66
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "Buscando América, Rubén Blades Bellido de Luna, Salsa · 1984"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 67
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/primaryAction",
+            "contentDescription": "Nueva canción"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/main"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "android:id/content"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 68
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/cancelTrack",
+            "text": "Cancelar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 11
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetBody"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 69
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Coleccionista",
+            "text": "COLECCIONISTA"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 70
+      },
+      {
+        "eventType": "PRESSED_BACK",
+        "reproActionSeq": 71
+      },
+      {
+        "eventType": "GO_HOME",
+        "reproActionSeq": 72
+      },
+      {
+        "eventType": "LAUNCH_APP",
+        "appPackageName": "co.edu.uniandes.vinilos",
+        "reproActionSeq": 73
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 74
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 75
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Ya agregado, HU15 Músico de prueba, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 76
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 77
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 78
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/visitorCard",
+            "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 79
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 4,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para músico, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 80
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerListFragment",
+            "contentDescription": "Artistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 81
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.RadioButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterAll",
+            "text": "Todos"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/filterChips"
+          },
+          {
+            "className": "android.widget.HorizontalScrollView",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 82
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 4,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerRow",
+            "contentDescription": "Rubén Blades Bellido de Luna, Músico · 1948, 2 álbumes"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/performerList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 83
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumListFragment",
+            "contentDescription": "Álbumes"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 84
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 4,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para músico, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 85
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBack",
+            "contentDescription": "Volver"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerNav"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 86
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorListFragment",
+            "contentDescription": "Coleccionistas"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/bottomNav"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 87
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Visitante",
+            "text": "VISITANTE"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 88
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 89
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 4,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para músico, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 90
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ScrollView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/formScroll"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 91
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/cancelButton",
+            "text": "Cancelar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/actions"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 92
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Up",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 93
+      },
+      {
+        "eventType": "VIEW_SWIPED",
+        "swipeDirection": "Down",
+        "elementDescriptors": [
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheet"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 94
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/primaryAction",
+            "contentDescription": "Crear álbum"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/main"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "android:id/content"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 95
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.ImageButton",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerClose",
+            "contentDescription": "Cerrar"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerNav"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 96
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "HU15 Libre para banda, Queen, Rock · 2020"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 97
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.Button",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/roleChip",
+            "contentDescription": "Cambiar de rol. Rol actual: Coleccionista",
+            "text": "COLECCIONISTA"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/headerBar"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 98
+      },
+      {
+        "eventType": "PRESSED_BACK",
+        "reproActionSeq": 99
+      },
+      {
+        "eventType": "GO_HOME",
+        "reproActionSeq": 100
+      },
+      {
+        "eventType": "LAUNCH_APP",
+        "appPackageName": "co.edu.uniandes.vinilos",
+        "reproActionSeq": 101
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "androidx.cardview.widget.CardView",
+            "groupViewChildPosition": 2,
+            "resourceId": "co.edu.uniandes.vinilos:id/collectorCard",
+            "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetContent"
+          },
+          {
+            "className": "android.widget.FrameLayout",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/sheetSurface"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 102
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 1,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumRow",
+            "contentDescription": "A Night at the Opera, Queen, Rock · 1975"
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/albumList"
+          },
+          {
+            "className": "android.view.ViewGroup",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/swipeRefresh"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 103
+      },
+      {
+        "eventType": "VIEW_CLICKED",
+        "elementDescriptors": [
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 3,
+            "resourceId": "co.edu.uniandes.vinilos:id/artistLink",
+            "contentDescription": "Consultar el detalle de Queen"
+          },
+          {
+            "className": "android.widget.LinearLayout",
+            "groupViewChildPosition": 0
+          },
+          {
+            "className": "androidx.recyclerview.widget.RecyclerView",
+            "groupViewChildPosition": 0,
+            "resourceId": "co.edu.uniandes.vinilos:id/detailList"
+          }
+        ],
+        "extractionMode": "UIAUTOMATOR",
+        "reproActionSeq": 104
+      }
+    ]
+  }
+]
