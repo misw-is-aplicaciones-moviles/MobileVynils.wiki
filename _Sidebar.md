@@ -32,6 +32,7 @@
   * [Planificación y recursos](Planificacion-y-Recursos-Sprint-3)
 ### **Artefactos de Pruebas**
   * [Inventario de pruebas](Inventario-de-Pruebas-Sprint-3)
+  * [Pruebas de reconocimiento aleatorias](Reporte-de-exploracion-reconocimiento-aleatorio-Sprint-3)
   * [Exploración sistemática: resultados](Reporte-de-exploracion-sistematica-Sprint-3)
     * [Recorrido y evidencias](Evidencias-de-exploracion-sistematica-Sprint-3)
     * [Análisis y limitaciones](Analisis-de-exploracion-sistematica-Sprint-3)
