@@ -40,21 +40,20 @@ Evaluar el desempeño de Vinilos durante diez historias de usuario de los sprint
 1. Comparar el comportamiento en tres dispositivos (dos teléfonos y un emulador con Android 5.0, API 21), con hardware y versiones de Android distintas (fragmentación).
 2. Comparar cada dispositivo consigo mismo antes y después de aplicar las optimizaciones de memoria, de ANRs y las micro-optimizaciones.
 
-**Estado de consolidación (22/11/2026):** están completos dos aportes, cada uno con diez historias y tres repeticiones antes y tres después:
-- Huawei P20: 60 escenarios de perfilamiento verificados.
-- Emulador API 21: 60 escenarios de perfilamiento verificados.
+**Alcance:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos y dos versiones de la aplicación: `develop-bo2` (commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`), antes de las optimizaciones, y `develop` (commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`), con las optimizaciones.
 
-**Aporte del Redmi Note 13 Pro (25/11/2026):** diez historias con una repetición antes y una después, 20 escenarios con captura de Live Telemetry y Logcat por historia. La captura «antes» de HU04 no está disponible (§ 9.1). Sus valores son estimaciones sobre las capturas (§ 4.3).
+**Escenarios perfilados:** 140 en total.
+- **Redmi Note 13 Pro (25/11/2026):** 20 escenarios, una repetición antes y una después. Sus valores son estimaciones sobre las capturas (§ 4.3), y la captura «antes» de HU04 no está disponible (§ 9.1).
+- **Huawei P20 (22/11/2026):** 60 escenarios verificados, tres repeticiones antes y tres después.
+- **Emulador API 21 (22/11/2026):** 60 escenarios verificados, tres repeticiones antes y tres después.
 
 Los tres aportes están integrados en el análisis conjunto (§ 5.2, § 5.4 y § 8).
-
-**Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos (dos teléfonos Android físicos y un emulador con Android 5.0, API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 y el Redmi Note 13 Pro compararon las mismas dos versiones.
 
 ## 2. Historias de usuario evaluadas
 
 Estas son las diez historias incluidas en el perfilamiento. Los tres dispositivos completaron los diez recorridos en las dos versiones. HU05 se considera regresión, sin atribuirle una optimización propia de esta comparación.
 
-La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. En el P20 y en el emulador se repitieron los mismos recorridos y datos entre versiones. Los dos usan el mismo inicio, acción y fin, con datos de prueba equivalentes. En el Redmi los recorridos se hicieron a mano, con una repetición y algunos registros distintos entre versiones (§ 4.2), así que no son equivalentes a los del P20 y el emulador.
+La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. Los tres dispositivos siguieron el mismo inicio, acción y fin. En el P20 y en el emulador, además, se repitieron exactamente los mismos datos entre versiones. En el Redmi los recorridos se hicieron a mano y algunos registros cambiaron entre versiones (§ 4.2).
 
 | ID | Historia de usuario | Inicio del escenario | Acción realizada | Fin del escenario |
 |---|---|---|---|---|
@@ -77,7 +76,7 @@ En esta sección se describen los dispositivos y las herramientas con los que se
 
 ### 3.1. Dispositivos utilizados
 
-El alcance previsto incluye tres dispositivos, dos físicos y un emulador; este documento incorpora por ahora las mediciones verificadas del Huawei P20 y del emulador API 21. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes. El emulador se añadió para cubrir Android 5.0 (API 21), la versión mínima que soporta la app (`minSdk 21`), porque ningún teléfono disponible tiene esa versión:
+Se usaron tres dispositivos: dos teléfonos físicos y un emulador. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes. El emulador se añadió para cubrir Android 5.0 (API 21), la versión mínima que soporta la app (`minSdk 21`), porque ningún teléfono disponible tiene esa versión:
 
 | Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
@@ -98,34 +97,50 @@ Las herramientas utilizadas fueron las siguientes. Para cada una se indica para 
 
 | Herramienta | Uso en estas pruebas |
 |---|---|
-| Android Studio → **View Live Telemetry** | CPU (serie `App`) y memoria Total del proceso, con su desglose por categoría (Java, Native, Graphics, Stack, Code, Others). Exportación `.asdb` y capturas. **Emulador API 21: no disponible.** En Android 5.0 el enlazador rechaza el demonio `transport` de Studio 2026.2 (`empty/missing DT_HASH`). |
+| Android Studio → **View Live Telemetry** | CPU (serie `App`) y memoria Total del proceso, con su desglose por categoría (Java, Native, Graphics, Stack, Code, Others). Redmi: capturas por historia. P20: exportación `.asdb` y capturas. **Emulador API 21: no disponible.** En Android 5.0 el enlazador rechaza el demonio `transport` de Studio 2026.2 (`empty/missing DT_HASH`). |
 | **ADB** con `/proc` (emulador API 21) | En lugar de Live Telemetry se aplican las mismas fórmulas de Studio:<br>• Memoria privada por categoría: se lee de `/proc/PID/smaps` con `run-as`, cada 0.5 s, fuera del proceso de la app.<br>• CPU App: se lee de `/proc/PID/stat` y `/proc/stat` cada 0.2 s.<br>Ver § 4.3. Las gráficas por historia se generan con esos datos. |
-| **Logcat** / `adb logcat` | P20: Logcat filtrado por PID de cada pasada; captura separada de eventos `am_anr`/`am_crash`. Ventanas START–END en `ventanas.json` con el reloj del SDK de Profiler. La tercera pasada posterior tiene Logcat incompleto por EOF; se documenta en § 5.5. Emulador: Logcat completo de cada pasada, filtrado por PID, más el registro de eventos `am_anr`/`am_crash`. Ventanas con el reloj `uptime` del dispositivo en `ventanas.json`. Redmi: `adb logcat -b all -c` antes de cada historia y `adb logcat -b all -v threadtime` durante el recorrido, un archivo por historia y versión (20 archivos completos). |
+| **Logcat** / `adb logcat` | Redmi: `adb logcat -b all -c` antes de cada historia y `adb logcat -b all -v threadtime` durante el recorrido, un archivo por historia y versión (20 archivos completos). P20: Logcat filtrado por PID de cada pasada; captura separada de eventos `am_anr`/`am_crash`. Ventanas START–END en `ventanas.json` con el reloj del SDK de Profiler. La tercera pasada posterior tiene Logcat incompleto por EOF; se documenta en § 5.5. Emulador: Logcat completo de cada pasada, filtrado por PID, más el registro de eventos `am_anr`/`am_crash`. Ventanas con el reloj `uptime` del dispositivo en `ventanas.json`. |
 | Lectura de las exportaciones `.asdb` | P20: extracción de las seis exportaciones originales con los tipos protobuf de Studio. Total = KB/1024; CPU App por diferencias de contadores con la normalización y límites usados por Studio. Se conservan CSV, resultados y SHA-256. |
-| Lecturas del backend | P20: comprobaciones de los registros y asociaciones después de cada ventana; misma base aislada reiniciada por pasada, con datos sintéticos. Las seis pasadas terminaron con los mismos datos de prueba. Emulador: comprobaciones después de cada ventana, con la base reiniciada por pasada. Las 60 dieron OK. |
-| System Trace / Heap Dump | P20: no ejecutados. Las curvas de Live Telemetry no demuestran ausencia de fugas ni atribuyen el trabajo a métodos concretos. Emulador: no ejecutados. Redmi: no ejecutados. |
+| Lecturas del backend | Redmi: sin comprobación aparte; las respuestas `200` de OkHttp en Logcat confirman que cada acción llegó al backend. P20: comprobaciones de los registros y asociaciones después de cada ventana; misma base aislada reiniciada por pasada, con datos sintéticos. Las seis pasadas terminaron con los mismos datos de prueba. Emulador: comprobaciones después de cada ventana, con la base reiniciada por pasada. Las 60 dieron OK. |
+| System Trace / Heap Dump | No se ejecutaron en ningún dispositivo. Las curvas de CPU y memoria no demuestran ausencia de fugas ni atribuyen el trabajo a métodos concretos. |
 
 ## 4. Metodología de perfilamiento
 
-En el Huawei P20 se instalaron ambas versiones y se recorrieron las diez historias con Live Telemetry grabando. Se registraron CPU App y memoria Total por ventana, con comprobaciones funcionales y revisión de los registros conservados. Se hicieron tres pasadas previas y, a continuación, tres posteriores, reiniciando la base y los datos de la app por pasada. Después se compararon los valores de antes y de después en el mismo dispositivo. En el emulador API 21 se siguió el mismo esquema: tres pasadas previas y tres posteriores, con la base y los datos de la app reiniciados por pasada. La diferencia es que CPU y memoria se muestrearon por ADB, porque Live Telemetry no funciona en Android 5.0. En esta sección se detallan las versiones comparadas, las condiciones de ejecución, cómo se tomó cada medida y qué limita la comparación.
+En esta sección se describe cómo se hizo el perfilamiento. El procedimiento general fue el mismo en los tres dispositivos:
+
+1. **Preparar dos versiones de la app:** la anterior a las optimizaciones (`develop-bo2`) y la que las incluye (`develop`) (§ 4.1).
+2. **Recorrer las diez historias con cada versión**, siguiendo los escenarios de la sección 2: primero con la versión anterior y después con la optimizada.
+3. **Registrar CPU y memoria durante cada recorrido**, con Live Telemetry de Android Studio o, en el emulador, con ADB, y **guardar el Logcat** para revisar ANR, cierres y advertencias.
+4. **Tomar el máximo de memoria Total y de CPU App** de cada historia y versión, con el mismo criterio en todos los casos (§ 4.3).
+5. **Comparar antes y después en el mismo dispositivo**, y luego comparar los dispositivos entre sí de forma cualitativa (§ 4.4 y § 5.4).
+
+Lo que cambia entre dispositivos es cómo se ejecutó y se midió cada recorrido:
+
+| Dispositivo | Ejecución | Medición de CPU y memoria | Backend | Repeticiones por HU |
+|---|---|---|---|---|
+| 1 – Redmi Note 13 Pro | Manual | Live Telemetry; valores estimados sobre las capturas | Desplegado en Heroku | 1 antes · 1 después |
+| 2 – Huawei P20 | Automatizada por ADB | Live Telemetry con exportación `.asdb` | Local, exclusivo para la prueba | 3 antes · 3 después |
+| 3 – Emulador API 21 | Automatizada por ADB | ADB sobre `/proc`, porque Live Telemetry no funciona en Android 5.0 | Local, en Docker | 3 antes · 3 después |
+
+En las subsecciones siguientes se detallan las versiones comparadas, las condiciones de ejecución, el criterio de medición y lo que limita la comparación.
 
 ### 4.1. Versiones comparadas
 
-Esta tabla indica qué versión de la app se midió antes y después de optimizar en cada dispositivo, y cuántas veces se repitió cada historia:
+Los tres dispositivos compararon las mismas dos versiones de la app. Esta tabla indica la rama y el commit de cada una, la fecha en que se midió en cada dispositivo y cuántas veces se repitió cada historia:
 
 | Dispositivo | Versión antes de optimizar | Versión después de optimizar | Repeticiones por HU |
 |---|---|---|---|
-| 1 – Redmi Note 13 Pro | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · medido el 25/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · medido el 25/11/2026 | **1 antes · 1 después** |
+| 1 – Redmi Note 13 Pro | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 25/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 25/11/2026 | **1 antes · 1 después** |
 | 2 – Huawei P20 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
 | 3 – Emulador API 21 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
+
+En el Redmi no se registró el SHA-256 de los APK. El paquete medido es `co.edu.uniandes.vinilos` en ambas versiones.
 
 En el P20 se usaron dos APK **debuggable**, ambos con versión visible `3.0.0b` y código 3 para permitir reinstalación; el código funcional corresponde a los commits anteriores. Los metadatos de versión no identifican por sí solos el código medido. SHA-256 antes: `edeb9b4196b37c6ee8c3258fc9e5e430de13f16ed4afea7b78e9fe47ed031541`; después: `d2c9c3639163992e1610f5ba181b31d727bd109ce5db8eafb9584a2d03fa74e4`. También se guardó el hash en el entorno de cada pasada.
 
 En el emulador también se usaron dos APK **debuggable** con versión `3.0.0b` y código 3. En «antes» solo se cambiaron `versionCode` y `versionName`, sin commit. SHA-256:
 - antes: `beedf01d5da8de393da0570d912c791655aab5b2bb48ba4c35b85b5b6027efe0`;
 - después: `f4234614dfded91c698ad08ef1418a78340e87710eff1567d9c4338ec842545d`.
-
-En el Redmi no se registró el SHA-256 de los APK. El paquete medido es `co.edu.uniandes.vinilos` en ambas versiones.
 
 ### 4.2. Condiciones de ejecución
 
@@ -134,8 +149,10 @@ Estas son las condiciones en las que se ejecutó la app en cada dispositivo: có
 | Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
 | Conexión | Internet hacia el backend desplegado en Heroku (HTTPS), según las URL que registra OkHttp en Logcat; latencia de red no controlada; imágenes remotas no controladas | USB: `adb reverse tcp:3000 tcp:3013`; backend exclusivo en `127.0.0.1:3013`, URL del APK `http://127.0.0.1:3000/`; imágenes remotas no controladas | `10.0.2.2:3000` desde el emulador hacia BackVynils local en Docker; imágenes remotas no controladas |
-| Estado del proceso | En caliente, proceso conservado entre historias: «antes», un solo proceso en las diez HU (PID 16463). «Después», un proceso de HU02 a HU10 (PID 17121), creado durante el Logcat de HU02 (16:19:33), unos 50 s antes de abrir el álbum; antes de HU12 la app se cerró desde recientes (`am_kill … SwipeUpClean`) y HU12–HU15 corrieron en un proceso nuevo (PID 20941), por lo que la captura de HU12 incluye un arranque en frío. GC manual: no registrado | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
+| Estado del proceso | Proceso conservado entre historias, sin GC manual registrado. «Antes»: un solo proceso en las diez HU (PID 16463). «Después»: un proceso de HU02 a HU10 (PID 17121), que arrancó durante HU02, unos 50 s antes de abrir el álbum; antes de HU12 la app se cerró desde recientes (`am_kill … SwipeUpClean`) y HU12–HU15 corrieron en un proceso nuevo (PID 20941). Por eso la captura de HU12 después incluye un arranque en frío | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
 | Datos de prueba | Datos del backend compartido en Heroku, sin reinicio de base. Los registros usados no son idénticos entre versiones: HU09 comenta el álbum 103 antes y el 105 después; HU10 agrega el músico 100 al coleccionista 101 antes y la banda 101 al coleccionista 100 después; HU14 asigna el premio 101 antes y el 103 después; HU15 agrega el álbum 104 antes y el 105 después. HU04 abre la banda 101 antes y el músico 100 después | Semilla + coleccionista y banda `P20 Perfilamiento`, músico libre, álbum `P20 Album` y premio `P20 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas | Semilla + coleccionista y banda `API21 Perfilamiento`, músico libre `API21 Musico`, álbum `API21 Album` y premio `API21 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas |
+
+**Procedimiento del Redmi:** recorridos manuales, con el teléfono conectado a Android Studio y Live Telemetry grabando. Antes de cada historia se vació el Logcat (`adb logcat -b all -c`) y durante el recorrido se guardó en un archivo propio (`adb logcat -b all -v threadtime`). Al terminar cada historia se tomó una captura de Live Telemetry de unos 30 s; en HU07 antes se necesitaron dos capturas. Horario del 25/11/2026: versión anterior entre las 14:08 y las 14:34 y versión optimizada entre las 16:19 y las 16:41.
 
 **Automatización del P20:** preparación de cada historia por jerarquía Android fuera de la ventana; espera de 8 s y reproducción del cuerpo mediante ADB. Las ventanas incluyen pausas iguales entre acciones y 10 s de reposo final. Las capturas y comprobaciones del backend se hicieron después de cerrar cada ventana. Las capturas de Studio son originales, no gráficas reconstruidas. Fuente del sistema 0.85, dispositivo conectado por USB; temperatura de batería al inicio de las pasadas registrada entre 31.0 y 33.0 °C.
 
@@ -150,8 +167,8 @@ Estas son las condiciones en las que se ejecutó la app en cada dispositivo: có
 
 Para que los valores significaran lo mismo en todos los casos, cada métrica se tomó así:
 
-- **Memoria máxima (MB):** valor **Total** del gráfico `MEMORY` de Live Telemetry (Java + Native + Graphics + Stack + Code + Others).
-- **CPU máxima (%):** máximo de la serie verde **App** de `LIVE_CPU`, sin sumar Others. Es la fracción del tiempo de CPU disponible en los 8 núcleos, no la carga de un solo núcleo.
+- **Memoria máxima (MB):** valor **Total** del gráfico `MEMORY` de Live Telemetry (Java + Native + Graphics + Stack + Code + Others). En el emulador se calcula el mismo valor por ADB.
+- **CPU máxima (%):** máximo de la serie verde **App** de `LIVE_CPU`, sin sumar Others. Es la fracción del tiempo de CPU disponible en todos los núcleos del dispositivo (8 en los teléfonos y 4 en el emulador), no la carga de un solo núcleo.
 - **Cómo se obtuvo cada valor:**
   - Redmi: **estimación (≈) sobre la captura de Live Telemetry** de cada historia, con una sola repetición por versión; no hay exportación `.asdb`. En cada captura se ubicó el punto más alto de la línea Total de `MEMORY` y del área verde App de `LIVE_CPU`, y se convirtió a MB y % con las etiquetas de los ejes. El valor es el máximo dentro de la ventana visible de la captura.
     - **Validación:** en las 18 capturas que terminan en el instante en vivo, el valor leído en el borde derecho coincide con la leyenda de Studio con una diferencia de ±1.5 MB.
@@ -165,6 +182,7 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
     - **Por qué no `dumpsys meminfo`:** no se usó para muestrear, porque en API 21 fuerza unas siete GC completas dentro de la app en cada llamada.
     - **CPU App:** Δ(utime + stime del proceso) / Δ(tiempo de CPU de los 4 núcleos) × 100, cada 0.2 s. Es la fórmula del extractor del `.asdb`.
     - **Ventanas:** se delimitan con el reloj `uptime` del dispositivo.
+- **Ventana de medición del Redmi:** no se delimitó con marcas de tiempo. Corresponde a lo visible en la captura de cada historia, de unos 30 s, o 46 s en HU07 antes con sus dos capturas.
 - **Ventanas de medición del P20:** duración real del cuerpo del escenario, incluida escritura, selección y 10 s finales de reposo; las pausas son iguales, pero el transporte ADB introduce pequeñas diferencias. Se conservan los límites y duraciones de cada repetición. Medianas de duración (s):
 
 | HU | Antes | Después |
@@ -195,7 +213,7 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 | HU14 | 34.5 | 34.5 | 13 |
 | HU15 | 26.4 | 26.4 | 11 |
 
-- **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla carga o confirma. P20 y emulador: **no medido**; las duraciones de las ventanas completas no son latencias E2E. Redmi: **no medido**; solo hay tiempos HTTP de OkHttp (§ 5.3).
+- **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla carga o confirma. **No se midió en ningún dispositivo.** Las duraciones de las ventanas del P20 y del emulador no son latencias E2E. En el Redmi solo hay tiempos HTTP de OkHttp (§ 5.3).
 - **Tiempo HTTP (ms):** solo cuando aparece en los registros de OkHttp en Logcat. **No equivale** al tiempo E2E.
 - **ANR y estabilidad:** eventos observados en pantalla o en Logcat dentro del intervalo examinado. "No identificado" no asegura su ausencia en otras ejecuciones.
 
@@ -203,20 +221,20 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 
 Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al leer los resultados:
 
-1. **Procedimientos por dispositivo.** P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Redmi: recorridos manuales con Live Telemetry y valores estimados sobre capturas, sin ventanas delimitadas ni exportación. Como los procedimientos no son equivalentes, la comparación entre dispositivos es cualitativa (§ 5.4).
-2. **Estado previo del proceso.** P20 y emulador: un proceso por pasada, conservado entre las diez historias; la memoria puede incluir recursos de pantallas anteriores. Redmi: igual, salvo que en «después» el proceso se reinició antes de HU12 (§ 4.2).
-3. **Arranque en frío vs. caliente.** P20 y emulador: datos vacíos al inicio de cada pasada, pero el registro empieza después del calentamiento del catálogo. No es una medición de arranque en frío.
+1. **Procedimientos por dispositivo.** Redmi: recorridos manuales con Live Telemetry y valores estimados sobre capturas, sin ventanas delimitadas ni exportación. P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos que el P20, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Como los procedimientos no son equivalentes, la comparación entre dispositivos es cualitativa (§ 5.4).
+2. **Estado previo del proceso.** En los tres dispositivos el proceso se conservó entre historias, así que la memoria puede incluir recursos de pantallas anteriores. P20 y emulador: un proceso por pasada. Redmi: un proceso por versión, salvo que en «después» se reinició antes de HU12 (§ 4.2).
+3. **Arranque en frío vs. caliente.** P20 y emulador: datos vacíos al inicio de cada pasada, pero el registro empieza después del calentamiento del catálogo. Redmi: sin calentamiento controlado; las capturas de HU02 y HU12 después pueden incluir parte del arranque del proceso. Ninguno es una medición de arranque en frío.
 4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba. Redmi: backend compartido sin reinicio y registros distintos entre versiones en HU04, HU09, HU10, HU14 y HU15 (§ 4.2).
 5. **Varios cambios acumulados.** La comparación mide dos versiones de la app, no el efecto aislado de cada optimización.
 6. **Build debuggable bajo Profiler.** El Profiler y la compilación debuggable añaden sobrecarga; los valores no se extrapolan directamente a una build de release.
-7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 15 y un emulador API 21. Los aportes incorporados acreditan Android 15 / API 35 (Redmi), Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador). Las versiones de Android 5.1 a 9 no se perfilaron.
+7. **Cobertura de versiones.** Se perfilaron Android 15 / API 35 (Redmi), Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador). No se perfilaron Android 5.1 a 9 ni 11 a 14.
 8. **Emulador.** Los valores del Dispositivo 3 dependen del equipo anfitrión y de la CPU virtual x86_64.
    - Se comparan antes y después en el mismo emulador, no directamente con los teléfonos físicos.
-   - El emulador no tiene memtrack, así que **Graphics vale 0** y su Total no incluye la memoria gráfica que sí mide el P20.
+   - El emulador no tiene memtrack, así que **Graphics vale 0** y su Total no incluye la memoria gráfica que sí miden los teléfonos.
    - En lugar de capturas de Studio hay gráficas generadas con los datos crudos.
 
-9. **Muestra y orden.** P20 y emulador: tres repeticiones por versión, primero todas las previas y después las posteriores; los rangos no son intervalos de confianza. Redmi: una repetición por versión (antes entre las 14:08 y las 14:34, después entre las 16:19 y las 16:41 del 25/11/2026), sin rango ni mediana. No se aísla causalidad ni significancia estadística.
-10. **Registro de estabilidad.** P20: Logcat de la tercera pasada posterior terminó con `unexpected EOF`; sus conteos son N/D. Las diez ventanas de CPU/memoria de esa pasada están completas en el `.asdb`. Se conserva además la captura de eventos ANR/crash y una recuperación parcial de Logcat. Emulador: Logcat completo en las seis pasadas. Redmi: Logcat completo de todo el dispositivo en los 20 recorridos; los conteos se filtran por el PID de la app.
+9. **Muestra y orden.** En los tres dispositivos se midió primero la versión anterior y después la optimizada. Redmi: una repetición por versión, sin rango ni mediana. P20 y emulador: tres repeticiones por versión; los rangos no son intervalos de confianza. No se aísla causalidad ni significancia estadística.
+10. **Registro de estabilidad.** Redmi: Logcat completo de todo el dispositivo en los 20 recorridos; los conteos se filtran por el PID de la app. P20: Logcat de la tercera pasada posterior terminó con `unexpected EOF`; sus conteos son N/D. Las diez ventanas de CPU/memoria de esa pasada están completas en el `.asdb`. Se conserva además la captura de eventos ANR/crash y una recuperación parcial de Logcat. Emulador: Logcat completo en las seis pasadas.
 
 ## 5. Resultados del perfilamiento
 
