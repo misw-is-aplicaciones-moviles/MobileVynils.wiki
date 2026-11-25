@@ -11,8 +11,8 @@ Ampliar el MVP con comentarios de álbumes, asociación de álbumes a artistas, 
 | Dato | Valor |
 |---|---|
 | Duración | Dos semanas |
-| Fecha de inicio | Por definir |
-| Fecha de cierre | Por definir |
+| Fecha de inicio | 16 de Noviembre de 2025 |
+| Fecha de cierre | 28 de Noviembre de 2025  |
 | Alcance | 4 historias · 14 puntos |
 | Acumulado esperado al cierre | 15 historias; MVP y siete historias adicionales |
 | Tablero de seguimiento | Pendiente de enlazar |
@@ -36,13 +36,4 @@ Las historias [HU13](HU13), [HU14](HU14) y [HU11](HU11), antes en el [backlog al
 ## Milestone
 
 [Consultar el milestone: Gestión musical adicional](MILESTONE_3) para revisar el resultado esperado, las condiciones de cierre y las evidencias pendientes de registrar.
-
-## Seguimiento y evidencias
-
-| Registro | Evidencia |
-|---|---|
-| Reuniones y acuerdos | Pendiente de registrar |
-| Avance de tareas en el tablero | Pendiente de enlazar |
-| Resultados de pruebas unitarias, E2E y de API | Pendiente de registrar |
-| Demostración de las historias | Pendiente de registrar |
-| Retroalimentación y ajustes | Pendiente de registrar |
+ 
