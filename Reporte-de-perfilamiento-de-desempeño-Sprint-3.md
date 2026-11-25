@@ -44,15 +44,17 @@ Evaluar el desempeño de Vinilos durante diez historias de usuario de los sprint
 - Huawei P20: 60 escenarios de perfilamiento verificados.
 - Emulador API 21: 60 escenarios de perfilamiento verificados.
 
-**Aporte del Redmi Note 13 Pro (25/11/2026):** diez historias con una repetición antes y una después, 20 escenarios con captura de Live Telemetry y Logcat por historia. La captura «antes» de HU04 no está disponible (§ 9.1). Sus valores son estimaciones sobre las capturas (§ 4.3) y no se han integrado todavía al análisis conjunto entre dispositivos.
+**Aporte del Redmi Note 13 Pro (25/11/2026):** diez historias con una repetición antes y una después, 20 escenarios con captura de Live Telemetry y Logcat por historia. La captura «antes» de HU04 no está disponible (§ 9.1). Sus valores son estimaciones sobre las capturas (§ 4.3).
+
+Los tres aportes están integrados en el análisis conjunto (§ 5.2, § 5.4 y § 8).
 
 **Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos (dos teléfonos Android físicos y un emulador con Android 5.0, API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 y el Redmi Note 13 Pro compararon las mismas dos versiones.
 
 ## 2. Historias de usuario evaluadas
 
-Estas son las diez historias incluidas en el perfilamiento. El Huawei P20 y el emulador API 21 completaron los diez recorridos. HU05 se considera regresión, sin atribuirle una optimización propia de esta comparación.
+Estas son las diez historias incluidas en el perfilamiento. Los tres dispositivos completaron los diez recorridos en las dos versiones. HU05 se considera regresión, sin atribuirle una optimización propia de esta comparación.
 
-La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. En el P20 y en el emulador se repitieron los mismos recorridos y datos entre versiones. Los dos usan el mismo inicio, acción y fin, con datos de prueba equivalentes. La equivalencia con los procedimientos de los otros dispositivos queda pendiente de comprobar.
+La tabla describe el recorrido de cada historia: desde qué pantalla se parte, qué acción se realiza y en qué pantalla termina. En el P20 y en el emulador se repitieron los mismos recorridos y datos entre versiones. Los dos usan el mismo inicio, acción y fin, con datos de prueba equivalentes. En el Redmi los recorridos se hicieron a mano, con una repetición y algunos registros distintos entre versiones (§ 4.2), así que no son equivalentes a los del P20 y el emulador.
 
 | ID | Historia de usuario | Inicio del escenario | Acción realizada | Fin del escenario |
 |---|---|---|---|---|
@@ -201,10 +203,10 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 
 Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al leer los resultados:
 
-1. **Procedimientos por dispositivo.** P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Redmi: recorridos manuales con Live Telemetry y valores estimados sobre capturas, sin ventanas delimitadas ni exportación. Falta contrastarlos con los otros aportes; no se asume equivalencia ni se comparan sus valores hasta incorporarlos.
+1. **Procedimientos por dispositivo.** P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Redmi: recorridos manuales con Live Telemetry y valores estimados sobre capturas, sin ventanas delimitadas ni exportación. Como los procedimientos no son equivalentes, la comparación entre dispositivos es cualitativa (§ 5.4).
 2. **Estado previo del proceso.** P20 y emulador: un proceso por pasada, conservado entre las diez historias; la memoria puede incluir recursos de pantallas anteriores. Redmi: igual, salvo que en «después» el proceso se reinició antes de HU12 (§ 4.2).
 3. **Arranque en frío vs. caliente.** P20 y emulador: datos vacíos al inicio de cada pasada, pero el registro empieza después del calentamiento del catálogo. No es una medición de arranque en frío.
-4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos; no se ha comprobado la equivalencia con los otros dispositivos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba. Redmi: backend compartido sin reinicio y registros distintos entre versiones en HU04, HU09, HU10, HU14 y HU15 (§ 4.2).
+4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba. Redmi: backend compartido sin reinicio y registros distintos entre versiones en HU04, HU09, HU10, HU14 y HU15 (§ 4.2).
 5. **Varios cambios acumulados.** La comparación mide dos versiones de la app, no el efecto aislado de cada optimización.
 6. **Build debuggable bajo Profiler.** El Profiler y la compilación debuggable añaden sobrecarga; los valores no se extrapolan directamente a una build de release.
 7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 15 y un emulador API 21. Los aportes incorporados acreditan Android 15 / API 35 (Redmi), Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador). Las versiones de Android 5.1 a 9 no se perfilaron.
@@ -218,7 +220,7 @@ Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al 
 
 ## 5. Resultados del perfilamiento
 
-En esta sección se presentan los resultados obtenidos. Primero se muestra una tabla con todas las mediciones y gráficas que resumen el aporte del P20; las comparaciones entre equipos quedan pendientes. Después se analizan por separado la memoria, la CPU, la comparación entre dispositivos y la estabilidad.
+En esta sección se presentan los resultados obtenidos. Primero se muestra una tabla con todas las mediciones de los tres dispositivos, y gráficas del P20 y del emulador. Después se analizan por separado la memoria, la CPU, la comparación entre dispositivos y la estabilidad.
 
 ### 5.1. Resultados consolidados antes y después
 
@@ -265,7 +267,7 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 
 <a href="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/memoria.png"><img width="600" alt="Huawei P20: memoria máxima antes y después" src="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/memoria.png" /></a>
 
-*Gráfica 1. Huawei P20: mediana de tres máximos de memoria Total por historia; barras de rango mínimo–máximo. Los otros dispositivos están pendientes.*
+*Gráfica 1. Huawei P20: mediana de tres máximos de memoria Total por historia; barras de rango mínimo–máximo. El emulador está en las gráficas 1b a 3b y el Redmi, con una sola medición por versión, en la tabla 5.1.*
 
 <a href="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/cpu.png"><img width="600" alt="Huawei P20: CPU App máxima antes y después" src="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/cpu.png" /></a>
 
@@ -316,7 +318,13 @@ En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la 
   - En HU04, Java en el pico baja de 34.8 a 26.8 MB, aunque el rango de Total se solapa.
 - **Categorías:** Graphics vale 0 en todos los máximos, porque el emulador no tiene memtrack. Java (26.6–36.4 MB) y Native (17.6–30.2 MB) son las categorías dominantes en el pico, seguidas de Code (dex y oat). El desglose de cada máximo está en `resultados.json`. No se ejecutó Heap Dump.
 
-**Síntesis.** [COMPLETAR: qué explica el consumo en los tres dispositivos (imágenes, buffers gráficos, heap Java) y si concuerda con las optimizaciones de memoria aplicadas.]
+**Síntesis.**
+
+- **Qué explica el consumo.** En los dos teléfonos la categoría más grande es **Graphics**: buffers de dibujo y texturas, incluidas las imágenes que carga Glide. En el Redmi va de 64 a 117 MB al final de cada ventana; en el P20, de 30 a 80 MB en los máximos. Le siguen Native y Java. En el emulador Graphics no se mide (no hay memtrack), así que dominan **Java** y **Native**. Por eso su Total (70–94 MB) no se compara con el de los teléfonos.
+- **Cambio que coincide entre dispositivos.** La memoria de HU02 y HU04 baja en el P20 (−11.4 % y −8.2 %) y en el emulador (−4.3 % y −6.8 %). En HU02 del emulador los rangos se separan y Java baja en el pico. Esto concuerda con la cabecera del detalle que guarda solo lo que dibuja y con los formateadores reutilizados (§ 6). En el Redmi HU02 queda dentro del error de lectura (+1.9 %) y HU04 no tiene valor previo.
+- **Cambio en sentido contrario.** HU09 sube en los tres (+0.7 % en el emulador, +3.7 % en el P20 y +25.6 % en el Redmi). La optimización de HU09 reduce el trabajo al escribir, pero no el pico, que aparece al publicar el comentario y recargar el detalle.
+- **Cambios grandes del Redmi.** HU09 y HU10 suben más de 25 %. Fueron las últimas historias de un proceso que llevaba abierto desde HU02, y la memoria bajó al reiniciarlo. Sin Heap Dump no se puede saber si es memoria retenida o caché, y con una sola sesión tampoco se puede atribuir a la versión.
+- **Concordancia con las optimizaciones.** Los cambios de memoria del § 6.1 atacan asignaciones de vida corta y solicitudes de imagen repetidas. Su efecto esperado sobre el pico de Total es pequeño, y eso es lo que muestran el P20 y el emulador: cambios de pocos MB, casi siempre con rangos solapados.
 
 ### 5.3. Análisis de CPU y tiempos de respuesta
 
@@ -383,10 +391,10 @@ Aquí se comparan los tres dispositivos entre sí con la versión optimizada, pa
 | Rango de picos de CPU App (después) | Un máximo por HU (≈): 14.8–25.9 %; HU12 ≈37.0 % con el arranque en frío incluido | Medianas por HU: 19.5–27.4 %; máximos individuales: 18.1–29.7 % | Medianas por HU: 21.3–64.0 %; máximos individuales: 16.9–72.2 % (4 núcleos virtuales) |
 | ANRs o cierres fatales | No identificados; Logcat completo en los 20 recorridos; un cierre manual desde recientes antes de HU12 | No identificados en registros conservados; Logcat de última pasada parcial | No identificados; Logcat completo en las seis pasadas |
 
-- **Memoria.** [COMPLETAR]
-- **CPU.** [COMPLETAR]
-- **Estabilidad.** [COMPLETAR]
-- [COMPLETAR: recordar si la comparación entre dispositivos es cualitativa (§ 4.4).]
+- **Memoria.** En la versión después, el Redmi usa más memoria que el P20 en las diez historias (≈192–322 MB frente a 166–211 MB de mediana). La diferencia está sobre todo en Graphics: en el Redmi llega a 117 MB al final de las ventanas, y en el P20 no pasa de 60 MB en los máximos posteriores. Puede deberse a Android 15 y la capa de MIUI, a la pantalla más alta (2400 px frente a 2244 px) o a la sesión acumulada del Redmi; con estos datos no se puede separar. El emulador (70–94 MB) no se compara porque no mide Graphics.
+- **CPU.** Los dos teléfonos tienen picos de App parecidos: el Redmi entre ≈15 y ≈26 % y el P20 entre 19.5 y 27.4 % de mediana, ambos sobre 8 núcleos. El emulador llega a 64 % de mediana y 72 % de máximo, con solo 4 núcleos virtuales y Android 5.0. Ningún dispositivo muestra una reducción consistente del pico: la única historia en la que el pico baja en los tres es HU15 (−5.1 % Redmi, −9.3 % P20, −25.1 % emulador). En HU07 sube en el P20 y en el emulador; en el emulador, donde se registró el momento, el pico aparece al guardar y recargar el catálogo.
+- **Estabilidad.** Ningún dispositivo registró ANR ni cierres fatales. Los tres tienen fallos de carga de imágenes remotas de la semilla, y los dos teléfonos tienen `UntaggedSocketViolation`, que no existe en API 21. Los saltos de cuadros del Redmi (`Skipped … frames`) aparecen solo en los formularios y selectores más largos (HU07, HU12 y HU14), sin llegar a ANR.
+- **La comparación es cualitativa.** Los tres aportes usan procedimientos distintos: P20 automatizado con exportación `.asdb`, emulador por ADB y Redmi manual con estimación sobre capturas. También difieren en repeticiones (3 frente a 1) y en backend (local o Heroku). Los valores sirven para ver órdenes de magnitud y patrones, no para calcular diferencias exactas entre equipos (§ 4.4).
 
 ### 5.5. Análisis de ANRs y estabilidad
 
@@ -523,6 +531,11 @@ Estos son los problemas que aparecieron durante el perfilamiento. Se clasificaro
 | Pico de CPU App mayor después, con rangos sin solapamiento | Emulador API 21 / HU07 (guardar el álbum) y HU10 (confirmar el favorito) | Investigación | Por determinar | System Trace de esos dos momentos |
 | Graphics no medible | Emulador API 21 / todas | Observación de infraestructura | Limitación del método | El emulador no tiene memtrack; la memoria gráfica se evalúa en los teléfonos |
 | Live Telemetry no funciona en Android 5.0 | Emulador API 21 | Observación de infraestructura | Limitación de la herramienta | Medición por ADB con las fórmulas de Studio (§ 4.3) |
+| Memoria máxima +25 % o más al final de una sesión larga | Redmi / HU09 y HU10 después, mismo proceso desde HU02 | Investigación | Por determinar | Repetir con el proceso reiniciado por pasada y tomar un Heap Dump al final de HU10 |
+| `IncorrectContextUseViolation` al arrancar: `GestureDetector`/`ViewConfiguration` creados con un contexto que no es de UI | Redmi / arranque del proceso (HU02 y HU12 después) | Investigación | Baja: StrictMode solo lo registra | Identificar qué componente se inicializa con el contexto de la aplicación |
+| `Skipped … frames` (31–61 cuadros) | Redmi / HU07 y HU14 en ambas versiones; HU12 después | Observación | Baja: no llega a ANR | System Trace de esos formularios si se busca mejorar la fluidez |
+| Captura «antes» de HU04 duplicada | Redmi / HU04 | Observación de procedimiento | Limitación del registro | Repetir HU04 en la versión previa si se necesita el dato |
+| Cierre manual desde recientes antes de HU12 | Redmi / HU12 después | Observación de procedimiento | Afecta la comparación de HU12 | Repetir HU12 sin cierre; mientras tanto, usar el valor sin el tramo de arranque (§ 5.1, nota ⁴) |
 
 **Intentos excluidos del P20:** pilotos de automatización y repeticiones de validación con posiciones de controles o autocorrección diferentes. Se descartaron antes de la captura formal. Las seis pasadas formales completaron las diez HU y se conservaron todas sus métricas, incluidas las desfavorables. La tercera pasada posterior permanece en el cálculo de recursos porque su `.asdb` tiene ambas series completas; solo su Logcat es parcial.
 
@@ -535,13 +548,27 @@ Las seis pasadas formales completaron las diez HU, y se conservaron todas sus m�
 
 ## 8. Conclusiones
 
-**Conclusión del aporte P20:** se completaron 60 escenarios de perfilamiento verificados. La mediana de memoria máxima bajó en siete historias y aumentó en tres; la de CPU App bajó en nueve y aumentó en HU07. El resultado es mixto y exploratorio. Solo en memoria de HU07 se separan los rangos antes/después; no se demuestra significancia estadística, causalidad por commit ni mejora general de latencia. Las conclusiones de fragmentación quedan pendientes de los otros aportes.
+**Conclusión general.** Se perfilaron las diez historias en tres dispositivos (Android 15, 10 y 5.0), antes y después de las optimizaciones: 140 escenarios en total (60 en el P20, 60 en el emulador y 20 en el Redmi).
+
+- **Estabilidad:** ningún dispositivo registró ANR ni cierres fatales en ninguna de las dos versiones. La app es estable en las tres versiones de Android probadas.
+- **Mejoras:** el P20 muestra la mejora más amplia: la mediana de memoria máxima baja en 7 de 10 historias (hasta −11.4 % en HU02) y la de CPU App en 9 de 10 (hasta −11.9 %). Las mejoras que se repiten en más de un equipo son la memoria de HU02 y HU04 (P20 y emulador), en línea con la cabecera del detalle que ya no se vuelve a enlazar, y la CPU de HU15 (los tres dispositivos), en línea con el armado de opciones en un solo recorrido. En el emulador destaca HU09, cuyo pico de CPU baja −29.6 % con la hoja que redibuja solo lo que cambia.
+- **Trade-offs:** algunas optimizaciones cambian un costo por otro: guardan resultados en memoria para ahorrar CPU, sacan trabajo del hilo principal a cambio de coordinar hilos, o esperan 400 ms antes de cargar una imagen (§ 8.2). Además, la memoria de HU09 sube en los tres dispositivos, la CPU de HU07 sube en el P20 y en el emulador, y la de HU10 en el emulador. Esos picos ocurren al publicar, guardar o recargar, pasos que las optimizaciones no tocaron.
+- **Magnitud:** los cambios son de pocos MB y pocos puntos de CPU, y en la mayoría de las historias los rangos antes y después se solapan. Los cambios apuntan sobre todo al trabajo que se repite al escribir, buscar y volver a un detalle, más que al pico de carga de cada pantalla.
+- **Fragmentación:** el Redmi (Android 15) usa más memoria gráfica que el P20 (Android 10) con picos de CPU parecidos. El emulador (Android 5.0, 4 núcleos virtuales) tiene los picos de CPU más altos. La app funciona en la versión mínima soportada.
+- **Alcance:** el resultado es exploratorio. Las mediciones no demuestran significancia estadística ni atribuyen cambios a un commit concreto, y la comparación entre equipos es cualitativa.
+
+**Conclusión del aporte P20:** se completaron 60 escenarios de perfilamiento verificados. La mediana de memoria máxima bajó en siete historias y aumentó en tres; la de CPU App bajó en nueve y aumentó en HU07. El resultado es mixto y exploratorio. Solo en memoria de HU07 se separan los rangos antes/después; no se demuestra significancia estadística, causalidad por commit ni mejora general de latencia.
 
 **Conclusión del aporte del emulador API 21:** se completaron 60 escenarios de perfilamiento verificados en Android 5.0, la versión mínima de la app.
 - **Memoria:** la mediana de memoria máxima cambió poco (−6.8 % a +2.1 %). Solo HU02 y HU10 separan sus rangos, y en las dos baja.
 - **CPU App:** resultado mixto. Bajó con fuerza en HU09 y HU15, aunque con rangos solapados. Subió en siete historias, y en HU07 y HU10 los rangos no se solapan.
 - **Defecto de HU09:** la versión posterior tiene un defecto visible en la hoja de comentarios en la primera apertura.
 - **Alcance:** el resultado es exploratorio y no demuestra significancia ni causalidad por commit.
+
+**Conclusión del aporte del Redmi Note 13 Pro:** se completaron 20 escenarios en Android 15, con una repetición por versión y valores estimados sobre las capturas.
+- **Memoria:** resultado mixto. Bajó en tres historias, quedó igual en una y subió en cinco. Las subidas grandes (HU09 y HU10, más de 25 %) coinciden con el final de una sesión larga del mismo proceso.
+- **CPU App:** picos bajos, entre ≈15 y ≈26 %. Bajó en HU07 y HU15, quedó igual en HU09 y HU10, y subió entre 3.7 y 5.6 puntos en cuatro historias.
+- **Aporte principal:** confirma la estabilidad en Android 15 y agrega a la comparación un teléfono de gama media actual. Sus cambios antes y después son indicativos, porque hay una sola muestra por versión, falta la captura previa de HU04 y HU12 quedó afectada por un reinicio manual.
 
 ### 8.1. Estabilidad
 
@@ -554,6 +581,13 @@ Las seis pasadas formales completaron las diez HU, y se conservaron todas sus m�
 **Emulador API 21:** no se identificaron ANR ni cierres en los seis Logcat completos, y no hubo `FATAL EXCEPTION` ni eventos `am_anr`/`am_crash` del paquete. Quedan registrados:
 - fallos de carga de imágenes externas;
 - el defecto de la hoja de HU09 (§ 7).
+
+**Redmi Note 13 Pro:** no se identificaron ANR ni cierres en los 20 Logcat completos; el único fin de proceso fue un cierre manual desde recientes. Quedan registrados:
+- fallos de carga de imágenes remotas (30 antes y 29 después);
+- advertencias de StrictMode (`UntaggedSocketViolation`, `DiskReadViolation` y, al arrancar, `IncorrectContextUseViolation`);
+- saltos de cuadros en los formularios y selectores más largos, sin llegar a ANR.
+
+**En conjunto:** la app no tuvo ANR ni cierres en ninguno de los tres dispositivos. Los avisos que se repiten (imágenes remotas que fallan y StrictMode) no dependen de la versión de la app.
 
 ### 8.2. Efecto de las optimizaciones
 
@@ -571,11 +605,32 @@ Hay indicios favorables en varias historias, junto con resultados desfavorables 
 - **Coincidencias con el P20:** la memoria de HU02 y HU04 baja en los dos dispositivos, y el pico de CPU de HU07 sube en los dos.
 - **Diferencias con el P20:** en CPU, HU02, HU04, HU10, HU12, HU13 y HU14 bajan en el P20 y suben en el emulador.
 
-Falta incorporar las mediciones de los otros dispositivos.
+**Redmi Note 13 Pro**, con las mismas versiones y una medición por versión:
+- **CPU:** cambios entre −7.9 % y +50.5 % (de −1.9 a +5.6 puntos), sin contar HU12, sobre picos bajos.
+- **Memoria:** cambios entre −4.5 % y +26.4 %. Las subidas mayores se concentran al final de la sesión «después».
+- **Coincidencias con los otros dos:** HU15 baja en CPU en los tres dispositivos y HU09 sube en memoria en los tres.
+
+**Mejoras observadas en conjunto:**
+- **Memoria de HU02 y HU04** (P20 y emulador): la cabecera del detalle guarda solo lo que dibuja y los formateadores se reutilizan. En HU02 del emulador los rangos se separan y Java baja en el pico.
+- **Memoria de HU07** (P20, rangos separados): la vista previa de la portada hace una sola solicitud a Glide en lugar de una por carácter.
+- **CPU de HU15** (los tres dispositivos): las opciones del selector se arman en un solo recorrido.
+- **CPU de HU09** (emulador −29.6 %, P20 −6.2 %): la hoja de comentarios redibuja solo la parte que cambió.
+
+**Trade-offs:**
+- **Memoria por CPU.** Varias optimizaciones guardan resultados ya calculados para no repetirlos: el catálogo de favoritos ordenado (HU10), las filas preparadas del selector de premios (HU14) y el último estado dibujado de la hoja de comentarios (HU09). Eso ahorra CPU en cada tecla o selección, a cambio de mantener esos datos en memoria mientras la pantalla está abierta. El costo es pequeño frente al Total medido.
+- **Hilo principal libre, con costo de coordinación.** Mover el filtrado y los cruces de datos a `Dispatchers.Default` (HU04, HU13 y HU14) protege la interfaz de los ANR cuando los catálogos crecen, pero agrega cambios de hilo y no reduce el trabajo total, solo lo saca del hilo principal. Por eso no se espera que baje el pico de CPU App, que suma todos los hilos.
+- **Picos que siguen en guardar y recargar.** La CPU de HU07 sube en el P20 (+8.8 %) y en el emulador, y la de HU10 en el emulador. En el emulador, donde se registró el momento, esos picos aparecen al guardar y recargar la pantalla, un paso que estas optimizaciones no modificaron. Quedan como punto a investigar con System Trace (§ 7).
+- **Espera de 400 ms en la vista previa de la portada (HU07).** Evita unas 70 cargas fallidas de imagen al escribir una URL, a cambio de que la portada aparezca un instante después de dejar de escribir.
+- **Lecturas por lotes (HU02 y HU09).** Leer solo los autores del álbum abierto en lotes de 900 dentro de una transacción reduce memoria y respeta el límite de SQLite en Android 11 o anterior, con una consulta algo más compleja.
+- **Más código que mantener.** Las clases nuevas (`CoverPreviewLoader`, `CommentSheetRedraw`) y el estado precalculado agregan complejidad. Se compensa con las pruebas de regresión en API 21 y API 37 descritas en la página de micro-optimizaciones.
 
 ### 8.3. Diferencias entre dispositivos
 
-**Pendiente:** todavía no están incorporados los resultados de los otros equipos. No se afirma un patrón común de memoria, CPU o estabilidad entre los tres dispositivos a partir del único aporte completado.
+- **Memoria:** el Redmi (Android 15) tiene los niveles más altos, sobre todo por Graphics. El P20 (Android 10) usa menos memoria gráfica. El emulador no mide Graphics, por lo que su Total es mucho menor y no se compara.
+- **CPU:** los dos teléfonos, con 8 núcleos, tienen picos parecidos (≈15–27 %). El emulador, con 4 núcleos virtuales y Android 5.0, va de 21 a 64 % de mediana: en las historias más pesadas, más del doble que los teléfonos. Esos valores dependen del equipo anfitrión.
+- **Estabilidad:** igual en los tres: sin ANR ni cierres. `UntaggedSocketViolation` solo aparece en los teléfonos, porque no existe en API 21.
+- **Defecto propio de una versión de Android:** la hoja de comentarios de HU09 se abrió incompleta en el emulador API 21 con la versión después (§ 7). No se observó en los registros de los teléfonos, pero no se verificó visualmente en ellos.
+- **Alcance:** la comparación es cualitativa, por las diferencias de procedimiento, repeticiones y backend entre los tres aportes (§ 4.4 y § 5.4).
 
 ---
 
