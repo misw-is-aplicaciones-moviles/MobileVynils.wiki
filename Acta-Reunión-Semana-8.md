@@ -64,10 +64,10 @@ Se priorizará terminar primero las actividades técnicas (pruebas aleatorias y 
 
 ### Cierre del avance semanal
 
-- [ ] Revisar el avance publicado de la semana 7.
-- [ ] Verificar burndown, análisis, retrospectiva, estrategia, arquitectura y evidencia de reunión.
-- [ ] Registrar el avance de las cuatro HU y los resultados de las pruebas ya ejecutadas.
-- [ ] Registrar pendientes y bloqueos de la semana 8 con responsable y fecha.
+- [x] Revisar el avance publicado de la semana 7.
+- [x] Verificar burndown, análisis, retrospectiva, estrategia, arquitectura y evidencia de reunión.
+- [x] Registrar el avance de las cuatro HU y los resultados de las pruebas ya ejecutadas.
+- [x] Registrar pendientes y bloqueos de la semana 8 con responsable y fecha.
 - [ ] Comprobar los enlaces y publicar antes de las 11:59 p. m., hora Colombia, del viernes 27 de noviembre (fecha máxima oficial).
 
 ## 5. Temas por revisar durante la semana
@@ -92,3 +92,22 @@ A más tardar el viernes 27 de noviembre, se espera contar con las pruebas aleat
 Asimismo, dejar cerrado el Sprint 3, con las cuatro historias de usuario integradas, las ramas sincronizadas y el reporte de horas actualizado.
 
 Finalmente, publicar el avance semanal con los enlaces verificados antes de las 11:59 p. m., hora Colombia, del viernes 27 de noviembre, consolidando la documentación de la **tercera entrega del proyecto App Vinilos**.
+
+## 8. Cierre de la semana
+
+**Actualizado el miércoles 25 de noviembre de 2026.**
+
+| Actividad | Estado | Evidencia |
+|---|---|---|
+| Pruebas aleatorias | ✅ Terminadas | Monkey con tres semillas sobre el APK `3.0.0b`. La primera ejecución encontró un cierre al navegar del catálogo al detalle; se corrigió en el PR #180 y la segunda ejecución pasó sin cierres. [Informe de pruebas aleatorias](Reporte-de-reconocimiento-aleatorio-Sprint-3) |
+| Reporte de accesibilidad | ✅ Revisado y publicado | Mejoras integradas en el PR #178 y hallazgos registrados en los issues #158 a #176. [Reporte de accesibilidad](Revision-de-accesibilidad) |
+| Perfilamiento | ✅ Completo en los tres dispositivos | Redmi Note 13 Pro (Android 15), Huawei P20 (Android 10) y emulador API 21 (Android 5.0): 140 escenarios, con análisis consolidado, optimizaciones, mejoras y trade-offs. [Reporte de perfilamiento](Reporte-de-perfilamiento-de-desempeño-Sprint-3) |
+| Seguimiento del Sprint 3 | ✅ Actualizado | [Sprint 3](Sprint-3) y [Milestone 3](MILESTONE_3) |
+
+### Pendientes para el cierre de la entrega (viernes 27 de noviembre)
+
+- Sincronizar `develop` con `main`, publicar el release 3.0.0 con su tag y dejar el APK final en `main`.
+- Registrar como issues el cierre encontrado en las pruebas aleatorias (ya corregido en el PR #180) y el defecto de la hoja «Comentar álbum» en API 21 identificado en el perfilamiento.
+- Repetir la exploración sistemática con Firebase Robo sobre el APK final 3.0.0; la ejecución publicada corresponde al APK 2.0.0.
+- Actualizar la página del APK de avance y la Home con el enlace al release final.
+- Comprobar los enlaces de la Wiki y publicar antes de las 11:59 p. m., hora Colombia.
