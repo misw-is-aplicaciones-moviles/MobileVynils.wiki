@@ -44,9 +44,9 @@ Evaluar el desempeño de Vinilos durante diez historias de usuario de los sprint
 - Huawei P20: 60 escenarios de perfilamiento verificados.
 - Emulador API 21: 60 escenarios de perfilamiento verificados.
 
-Los resultados del Redmi siguen pendientes de incorporación. Las referencias a ese equipo describen el alcance previsto, no ejecuciones acreditadas.
+**Aporte del Redmi Note 13 Pro (25/11/2026):** diez historias con una repetición antes y una después, 20 escenarios con captura de Live Telemetry y Logcat por historia. La captura «antes» de HU04 no está disponible (§ 9.1). Sus valores son estimaciones sobre las capturas (§ 4.3) y no se han integrado todavía al análisis conjunto entre dispositivos.
 
-**Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos (dos teléfonos Android físicos y un emulador con Android 5.0, API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 comparó las mismas dos versiones. Las versiones de los demás dispositivos se completarán con sus respectivos aportes.
+**Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos (dos teléfonos Android físicos y un emulador con Android 5.0, API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 y el Redmi Note 13 Pro compararon las mismas dos versiones.
 
 ## 2. Historias de usuario evaluadas
 
@@ -86,7 +86,7 @@ El alcance previsto incluye tres dispositivos, dos físicos y un emulador; este 
 | Procesador | MediaTek Helio G99-Ultra (8 núcleos) | Kirin 970 (8 núcleos) | x86_64 virtual (4 núcleos) |
 | Resolución de pantalla | 1080 × 2400 | 1080 × 2244 (densidad 480, override 408) | 1080 × 2280 (densidad 440) |
 | Gama | Media | Media-baja (2018) | Virtual; versión mínima soportada |
-| Equipo físico | Sí | Sí | Sí | No |
+| Equipo físico | Sí | Sí | No |
 
 Los tres dispositivos cubren **tres versiones de Android** (5.0, 10 y 15) y **tres tamaños de RAM** (2, 4 y 8 GB); los dos teléfonos aportan además **dos fabricantes de chip** (MediaTek y HiSilicon). Esa variedad es la que permite observar el efecto de la fragmentación. El emulador añade la **versión mínima, Android 5.0**. Sus valores dependen del equipo anfitrión y no se comparan directamente con los de los teléfonos físicos.
 
@@ -98,10 +98,10 @@ Las herramientas utilizadas fueron las siguientes. Para cada una se indica para 
 |---|---|
 | Android Studio → **View Live Telemetry** | CPU (serie `App`) y memoria Total del proceso, con su desglose por categoría (Java, Native, Graphics, Stack, Code, Others). Exportación `.asdb` y capturas. **Emulador API 21: no disponible.** En Android 5.0 el enlazador rechaza el demonio `transport` de Studio 2026.2 (`empty/missing DT_HASH`). |
 | **ADB** con `/proc` (emulador API 21) | En lugar de Live Telemetry se aplican las mismas fórmulas de Studio:<br>• Memoria privada por categoría: se lee de `/proc/PID/smaps` con `run-as`, cada 0.5 s, fuera del proceso de la app.<br>• CPU App: se lee de `/proc/PID/stat` y `/proc/stat` cada 0.2 s.<br>Ver § 4.3. Las gráficas por historia se generan con esos datos. |
-| **Logcat** / `adb logcat` | P20: Logcat filtrado por PID de cada pasada; captura separada de eventos `am_anr`/`am_crash`. Ventanas START–END en `ventanas.json` con el reloj del SDK de Profiler. La tercera pasada posterior tiene Logcat incompleto por EOF; se documenta en § 5.5. Emulador: Logcat completo de cada pasada, filtrado por PID, más el registro de eventos `am_anr`/`am_crash`. Ventanas con el reloj `uptime` del dispositivo en `ventanas.json`. |
+| **Logcat** / `adb logcat` | P20: Logcat filtrado por PID de cada pasada; captura separada de eventos `am_anr`/`am_crash`. Ventanas START–END en `ventanas.json` con el reloj del SDK de Profiler. La tercera pasada posterior tiene Logcat incompleto por EOF; se documenta en § 5.5. Emulador: Logcat completo de cada pasada, filtrado por PID, más el registro de eventos `am_anr`/`am_crash`. Ventanas con el reloj `uptime` del dispositivo en `ventanas.json`. Redmi: `adb logcat -b all -c` antes de cada historia y `adb logcat -b all -v threadtime` durante el recorrido, un archivo por historia y versión (20 archivos completos). |
 | Lectura de las exportaciones `.asdb` | P20: extracción de las seis exportaciones originales con los tipos protobuf de Studio. Total = KB/1024; CPU App por diferencias de contadores con la normalización y límites usados por Studio. Se conservan CSV, resultados y SHA-256. |
 | Lecturas del backend | P20: comprobaciones de los registros y asociaciones después de cada ventana; misma base aislada reiniciada por pasada, con datos sintéticos. Las seis pasadas terminaron con los mismos datos de prueba. Emulador: comprobaciones después de cada ventana, con la base reiniciada por pasada. Las 60 dieron OK. |
-| System Trace / Heap Dump | P20: no ejecutados. Las curvas de Live Telemetry no demuestran ausencia de fugas ni atribuyen el trabajo a métodos concretos. Emulador: no ejecutados. Otros dispositivos: pendiente de completar. |
+| System Trace / Heap Dump | P20: no ejecutados. Las curvas de Live Telemetry no demuestran ausencia de fugas ni atribuyen el trabajo a métodos concretos. Emulador: no ejecutados. Redmi: no ejecutados. |
 
 ## 4. Metodología de perfilamiento
 
@@ -113,7 +113,7 @@ Esta tabla indica qué versión de la app se midió antes y después de optimiza
 
 | Dispositivo | Versión antes de optimizar | Versión después de optimizar | Repeticiones por HU |
 |---|---|---|---|
-| 1 – Redmi Note 13 Pro | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | [COMPLETAR] antes · [COMPLETAR] después |
+| 1 – Redmi Note 13 Pro | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · medido el 25/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · medido el 25/11/2026 | **1 antes · 1 después** |
 | 2 – Huawei P20 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
 | 3 – Emulador API 21 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
 
@@ -123,7 +123,7 @@ En el emulador también se usaron dos APK **debuggable** con versión `3.0.0b` y
 - antes: `beedf01d5da8de393da0570d912c791655aab5b2bb48ba4c35b85b5b6027efe0`;
 - después: `f4234614dfded91c698ad08ef1418a78340e87710eff1567d9c4338ec842545d`.
 
-Otros dispositivos: pendiente de completar.
+En el Redmi no se registró el SHA-256 de los APK. El paquete medido es `co.edu.uniandes.vinilos` en ambas versiones.
 
 ### 4.2. Condiciones de ejecución
 
@@ -131,9 +131,9 @@ Estas son las condiciones en las que se ejecutó la app en cada dispositivo: có
 
 | Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
 |---|---|---|---|
-| Conexión | [COMPLETAR: Wi-Fi / `adb reverse tcp:3000 tcp:3000`] | USB: `adb reverse tcp:3000 tcp:3013`; backend exclusivo en `127.0.0.1:3013`, URL del APK `http://127.0.0.1:3000/`; imágenes remotas no controladas | `10.0.2.2:3000` desde el emulador hacia BackVynils local en Docker; imágenes remotas no controladas |
-| Estado del proceso | [COMPLETAR: frío / caliente; si se conservó entre historias; GC manual sí/no] | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
-| Datos de prueba | [COMPLETAR] | Semilla + coleccionista y banda `P20 Perfilamiento`, músico libre, álbum `P20 Album` y premio `P20 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas | Semilla + coleccionista y banda `API21 Perfilamiento`, músico libre `API21 Musico`, álbum `API21 Album` y premio `API21 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas |
+| Conexión | Internet hacia el backend desplegado en Heroku (HTTPS), según las URL que registra OkHttp en Logcat; latencia de red no controlada; imágenes remotas no controladas | USB: `adb reverse tcp:3000 tcp:3013`; backend exclusivo en `127.0.0.1:3013`, URL del APK `http://127.0.0.1:3000/`; imágenes remotas no controladas | `10.0.2.2:3000` desde el emulador hacia BackVynils local en Docker; imágenes remotas no controladas |
+| Estado del proceso | En caliente, proceso conservado entre historias: «antes», un solo proceso en las diez HU (PID 16463). «Después», un proceso de HU02 a HU10 (PID 17121), creado durante el Logcat de HU02 (16:19:33), unos 50 s antes de abrir el álbum; antes de HU12 la app se cerró desde recientes (`am_kill … SwipeUpClean`) y HU12–HU15 corrieron en un proceso nuevo (PID 20941), por lo que la captura de HU12 incluye un arranque en frío. GC manual: no registrado | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
+| Datos de prueba | Datos del backend compartido en Heroku, sin reinicio de base. Los registros usados no son idénticos entre versiones: HU09 comenta el álbum 103 antes y el 105 después; HU10 agrega el músico 100 al coleccionista 101 antes y la banda 101 al coleccionista 100 después; HU14 asigna el premio 101 antes y el 103 después; HU15 agrega el álbum 104 antes y el 105 después. HU04 abre la banda 101 antes y el músico 100 después | Semilla + coleccionista y banda `P20 Perfilamiento`, músico libre, álbum `P20 Album` y premio `P20 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas | Semilla + coleccionista y banda `API21 Perfilamiento`, músico libre `API21 Musico`, álbum `API21 Album` y premio `API21 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas |
 
 **Automatización del P20:** preparación de cada historia por jerarquía Android fuera de la ventana; espera de 8 s y reproducción del cuerpo mediante ADB. Las ventanas incluyen pausas iguales entre acciones y 10 s de reposo final. Las capturas y comprobaciones del backend se hicieron después de cerrar cada ventana. Las capturas de Studio son originales, no gráficas reconstruidas. Fuente del sistema 0.85, dispositivo conectado por USB; temperatura de batería al inicio de las pasadas registrada entre 31.0 y 33.0 °C.
 
@@ -151,7 +151,11 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 - **Memoria máxima (MB):** valor **Total** del gráfico `MEMORY` de Live Telemetry (Java + Native + Graphics + Stack + Code + Others).
 - **CPU máxima (%):** máximo de la serie verde **App** de `LIVE_CPU`, sin sumar Others. Es la fracción del tiempo de CPU disponible en los 8 núcleos, no la carga de un solo núcleo.
 - **Cómo se obtuvo cada valor:**
-  - Redmi: [COMPLETAR: estimación visual (≈) o exportación].
+  - Redmi: **estimación (≈) sobre la captura de Live Telemetry** de cada historia, con una sola repetición por versión; no hay exportación `.asdb`. En cada captura se ubicó el punto más alto de la línea Total de `MEMORY` y del área verde App de `LIVE_CPU`, y se convirtió a MB y % con las etiquetas de los ejes. El valor es el máximo dentro de la ventana visible de la captura.
+    - **Validación:** en las 18 capturas que terminan en el instante en vivo, el valor leído en el borde derecho coincide con la leyenda de Studio con una diferencia de ±1.5 MB.
+    - **Resolución:** un píxel equivale a 1.8–3.6 MB según la escala del eje (192 a 384 MB) y a unos 0.9 puntos de CPU. Diferencias menores a unos 4 MB o 2 puntos de CPU están dentro del error de lectura.
+    - **HU07 antes:** se usaron dos capturas que se solapan (00–28 s y 17–46 s); se toma el máximo de las dos.
+    - **Desglose por categoría:** la leyenda de las capturas muestra el último instante, no el pico; se usa solo como referencia de composición.
   - P20: mediana de los máximos de tres repeticiones por versión, con rango mínimo–máximo. Ventanas delimitadas mediante el reloj del SDK de Profiler y guardadas en `ventanas.json`. CPU fraccionaria derivada de contadores; también se conserva el porcentaje entero representado por Studio.
   - Emulador API 21: mediana de los máximos de tres repeticiones por versión, con rango mínimo–máximo, con las mismas fórmulas de Studio leídas por ADB.
     - **Memoria Total:** memoria privada (Private_Dirty + Private_Clean) de `/proc/PID/smaps`, leída cada 0.5 s con `run-as` desde un proceso aparte. Se clasifica como en Android 5.0 y se agrupa en Java, Native, Code, Stack, Graphics y Others, como la «App Summary» que grafica Studio. No es PSS.
@@ -189,7 +193,7 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 | HU14 | 34.5 | 34.5 | 13 |
 | HU15 | 26.4 | 26.4 | 11 |
 
-- **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla carga o confirma. P20 y emulador: **no medido**; las duraciones de las ventanas completas no son latencias E2E. Otros dispositivos: pendiente.
+- **Tiempo de respuesta E2E (ms):** desde la acción del usuario hasta que la pantalla carga o confirma. P20 y emulador: **no medido**; las duraciones de las ventanas completas no son latencias E2E. Redmi: **no medido**; solo hay tiempos HTTP de OkHttp (§ 5.3).
 - **Tiempo HTTP (ms):** solo cuando aparece en los registros de OkHttp en Logcat. **No equivale** al tiempo E2E.
 - **ANR y estabilidad:** eventos observados en pantalla o en Logcat dentro del intervalo examinado. "No identificado" no asegura su ausencia en otras ejecuciones.
 
@@ -197,20 +201,20 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 
 Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al leer los resultados:
 
-1. **Procedimientos por dispositivo.** P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Falta contrastarlos con los otros aportes; no se asume equivalencia ni se comparan sus valores hasta incorporarlos.
-2. **Estado previo del proceso.** P20 y emulador: un proceso por pasada, conservado entre las diez historias; la memoria puede incluir recursos de pantallas anteriores.
+1. **Procedimientos por dispositivo.** P20: protocolo automatizado documentado. Emulador: mismo esquema de pasadas, recorridos y datos, pero CPU y memoria se toman por ADB en lugar de Live Telemetry (§ 4.3). Redmi: recorridos manuales con Live Telemetry y valores estimados sobre capturas, sin ventanas delimitadas ni exportación. Falta contrastarlos con los otros aportes; no se asume equivalencia ni se comparan sus valores hasta incorporarlos.
+2. **Estado previo del proceso.** P20 y emulador: un proceso por pasada, conservado entre las diez historias; la memoria puede incluir recursos de pantallas anteriores. Redmi: igual, salvo que en «después» el proceso se reinició antes de HU12 (§ 4.2).
 3. **Arranque en frío vs. caliente.** P20 y emulador: datos vacíos al inicio de cada pasada, pero el registro empieza después del calentamiento del catálogo. No es una medición de arranque en frío.
-4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos; no se ha comprobado la equivalencia con los otros dispositivos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba.
+4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos; no se ha comprobado la equivalencia con los otros dispositivos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba. Redmi: backend compartido sin reinicio y registros distintos entre versiones en HU04, HU09, HU10, HU14 y HU15 (§ 4.2).
 5. **Varios cambios acumulados.** La comparación mide dos versiones de la app, no el efecto aislado de cada optimización.
 6. **Build debuggable bajo Profiler.** El Profiler y la compilación debuggable añaden sobrecarga; los valores no se extrapolan directamente a una build de release.
-7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 15 y un emulador API 21. Los aportes incorporados acreditan Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador); faltan los resultados de los demás equipos. Las versiones de Android 5.1 a 9 no se perfilaron.
+7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 15 y un emulador API 21. Los aportes incorporados acreditan Android 15 / API 35 (Redmi), Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador). Las versiones de Android 5.1 a 9 no se perfilaron.
 8. **Emulador.** Los valores del Dispositivo 3 dependen del equipo anfitrión y de la CPU virtual x86_64.
    - Se comparan antes y después en el mismo emulador, no directamente con los teléfonos físicos.
    - El emulador no tiene memtrack, así que **Graphics vale 0** y su Total no incluye la memoria gráfica que sí mide el P20.
    - En lugar de capturas de Studio hay gráficas generadas con los datos crudos.
 
-9. **Muestra y orden.** P20 y emulador: tres repeticiones por versión, primero todas las previas y después las posteriores; los rangos no son intervalos de confianza. No se aísla causalidad ni significancia estadística.
-10. **Registro de estabilidad.** P20: Logcat de la tercera pasada posterior terminó con `unexpected EOF`; sus conteos son N/D. Las diez ventanas de CPU/memoria de esa pasada están completas en el `.asdb`. Se conserva además la captura de eventos ANR/crash y una recuperación parcial de Logcat. Emulador: Logcat completo en las seis pasadas.
+9. **Muestra y orden.** P20 y emulador: tres repeticiones por versión, primero todas las previas y después las posteriores; los rangos no son intervalos de confianza. Redmi: una repetición por versión (antes entre las 14:08 y las 14:34, después entre las 16:19 y las 16:41 del 25/11/2026), sin rango ni mediana. No se aísla causalidad ni significancia estadística.
+10. **Registro de estabilidad.** P20: Logcat de la tercera pasada posterior terminó con `unexpected EOF`; sus conteos son N/D. Las diez ventanas de CPU/memoria de esa pasada están completas en el `.asdb`. Se conserva además la captura de eventos ANR/crash y una recuperación parcial de Logcat. Emulador: Logcat completo en las seis pasadas. Redmi: Logcat completo de todo el dispositivo en los 20 recorridos; los conteos se filtran por el PID de la app.
 
 ## 5. Resultados del perfilamiento
 
@@ -222,16 +226,16 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 
 | Dispositivo | HU | Memoria antes (MB) | Memoria después (MB) | Δ memoria | CPU App antes (%) | CPU App después (%) | Δ CPU | ANR |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **1 – Redmi Note 13 Pro** | HU02 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU04 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU05 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU07 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU09 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU10 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU12 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| **1 – Redmi Note 13 Pro** | HU02 | ≈188.4 | ≈192.0 | +1.9% | ≈15.7 | ≈19.4 | +23.6% | No identificado³ |
+| | HU04 | N/D⁵ | ≈212.5 | N/D | N/D⁵ | ≈15.7 | N/D | No identificado³ |
+| | HU05 | ≈205.3 | ≈205.3 | 0.0% | ≈13.0 | ≈18.5 | +42.3% | No identificado³ |
+| | HU07 | ≈243.9 | ≈251.2 | +3.0% | ≈24.1 | ≈22.2 | -7.9% | No identificado³ |
+| | HU09 | ≈256.6 | ≈322.4 | +25.6% | ≈14.8 | ≈14.8 | 0.0% | No identificado³ |
+| | HU10 | ≈222.2 | ≈280.8 | +26.4% | ≈15.7 | ≈15.7 | 0.0% | No identificado³ |
+| | HU12 | ≈224.6 | ≈241.5⁴ | +7.5%⁴ | ≈18.5 | ≈37.0⁴ | +100.0%⁴ | No identificado³; reinicio manual, no cierre |
+| | HU13 | ≈217.4 | ≈207.7 | -4.5% | ≈11.1 | ≈16.7 | +50.5% | No identificado³ |
+| | HU14 | ≈280.8 | ≈277.7 | -1.1% | ≈20.4 | ≈25.9 | +27.0% | No identificado³ |
+| | HU15 | ≈251.2 | ≈246.3 | -2.0% | ≈17.6 | ≈16.7 | -5.1% | No identificado³ |
 | **2 – Huawei P20** | HU02 | 212.1 (187.5–217.1) | 187.8 (186.7–191.4) | -11.4% | 26.6 (23.2–27.3) | 24.4 (23.9–26.9) | -8.5% | No identificado en registros conservados¹ |
 |  | HU04 | 180.6 (169.4–183.4) | 165.8 (155.4–175.7) | -8.2% | 23.9 (22.5–24.0) | 23.8 (22.9–27.5) | -0.5% | No identificado en registros conservados¹ |
 |  | HU05 | 178.0 (169.5–185.2) | 171.9 (167.6–188.0) | -3.4% | 25.5 (22.2–27.0) | 22.4 (21.6–25.5) | -11.9% | No identificado en registros conservados¹ |
@@ -256,6 +260,8 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 **P20:** mediana (mínimo–máximo) de tres máximos por versión, con las diez ventanas verificadas en cada pasada. Δ = `(después − antes) / antes × 100`. E2E no medido. **¹** Logcat de la tercera pasada posterior es incompleto; no interpretar ausencia de eventos registrados como garantía de ausencia de ANR.
 
 **Emulador API 21:** mismo formato, con los valores tomados por ADB según § 4.3. Las diez ventanas se verificaron en cada pasada. E2E no medido. **²** Logcat completo en las seis pasadas: ningún `FATAL EXCEPTION` ni evento `am_anr`/`am_crash` del paquete. Aun así, eso no garantiza la ausencia de ANR en otras condiciones.
+
+**Redmi Note 13 Pro:** un solo máximo por versión, estimado sobre la captura de Live Telemetry (≈, § 4.3); sin rango. Δ con la misma fórmula. Con una repetición, cambios de unos ±4 MB o ±2 puntos de CPU quedan dentro del error de lectura; en CPU, un punto de diferencia sobre valores de 11 a 25 % ya produce cambios relativos grandes. E2E no medido. **³** Logcat completo de cada recorrido: ningún `FATAL EXCEPTION` ni evento `am_anr`/`am_crash`/`ANR in` del paquete. **⁴** La captura de HU12 después incluye el arranque en frío posterior al cierre manual desde recientes (`SwipeUpClean`); los dos máximos ocurren en los primeros 8 s. Sin ese tramo, la memoria máxima es ≈202.9 MB (−9.7 %) y la CPU App ≈15.7 % (−15.1 %). **⁵** La captura «antes» de HU04 es el mismo archivo que la de HU02 (contenido idéntico), por lo que no hay medición válida.
 
 <a href="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/memoria.png"><img width="600" alt="Huawei P20: memoria máxima antes y después" src="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/memoria.png" /></a>
 
@@ -285,12 +291,13 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 
 En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la explica. La memoria se analiza con el valor Total del Profiler y su desglose por categoría (Java, Native, Graphics, etc.), porque permite ver qué parte de la app ocupa más.
 
-**Dispositivo 1: Redmi Note 13 Pro.** [COMPLETAR: la memoria máxima subió / bajó / fue mixta en X de 10 historias.]
+**Dispositivo 1: Redmi Note 13 Pro.** Resultado mixto sobre nueve historias comparables (HU04 no tiene captura «antes»): la memoria máxima estimada sube en cinco, baja en tres y queda igual en una. Varias diferencias están dentro del error de lectura (unos ±4 MB).
 
-- **Historias de consulta (HU02, HU04, HU05):** [COMPLETAR]
-- **Historias con formulario (HU07, HU09, HU13):** [COMPLETAR]
-- **Historias con selector (HU10, HU12, HU14, HU15):** [COMPLETAR]
-- [COMPLETAR: memoria inicial de cada grabación, categoría dominante en el pico (Graphics / Native / Java).]
+- **Historias de consulta (HU02, HU04, HU05):** HU02 ≈188 → ≈192 MB (+1.9 %) y HU05 ≈205 → ≈205 MB (0.0 %), ambos dentro del error de lectura. HU04 después ≈212.5 MB, sin valor previo.
+- **Historias con formulario (HU07, HU09, HU13):** HU07 ≈244 → ≈251 MB (+3.0 %); HU09 ≈257 → ≈322 MB (+25.6 %); HU13 ≈217 → ≈208 MB (−4.5 %).
+- **Historias con selector (HU10, HU12, HU14, HU15):** HU10 ≈222 → ≈281 MB (+26.4 %); HU14 ≈281 → ≈278 MB (−1.1 %); HU15 ≈251 → ≈246 MB (−2.0 %). HU12 sube a ≈241.5 MB (+7.5 %) por el arranque en frío incluido en la captura; sin ese tramo baja a ≈202.9 MB (−9.7 %).
+- **Nivel de la sesión «después»:** las dos subidas grandes (HU09 y HU10) son las últimas historias antes del reinicio del proceso, que se conservó desde HU02. En esas capturas toda la curva está más alta (≈278 MB al final de la ventana, frente a ≈220 MB antes). Después del reinicio, HU13–HU15 terminan entre ≈194 y ≈215 MB. Con una sola sesión por versión no se puede separar ese arrastre del efecto de las optimizaciones.
+- **Categorías:** según la leyenda de las capturas válidas (último instante de la ventana, no el pico), **Graphics** es la categoría mayor en todas: 64.2–116.7 MB. Le siguen Native (26.7–63.3 MB) y Java (18.9–34.0 MB). Los valores más altos de Graphics y Native son de HU09 y HU10 después. Hay recolecciones de basura automáticas (iconos de papelera) en la mayoría de las capturas; no se ejecutó Heap Dump.
 
 **Dispositivo 2: Huawei P20.** Resultado mixto: baja la mediana de memoria máxima en siete historias y sube en tres.
 
@@ -315,7 +322,14 @@ En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la 
 
 En esta parte se compara el pico de CPU de la app antes y después de optimizar, y se reportan los tiempos de red que quedaron registrados.
 
-**Dispositivo 1: Redmi Note 13 Pro.** [COMPLETAR]
+**Dispositivo 1: Redmi Note 13 Pro.** Los picos estimados de CPU App están entre ≈11 % y ≈26 % del tiempo de CPU de los 8 núcleos, salvo HU12 después (≈37 %, durante el arranque en frío). Sobre nueve historias comparables:
+
+- **Baja:** HU07 ≈24.1 → ≈22.2 % (−1.9 puntos) y HU15 ≈17.6 → ≈16.7 % (−0.9 puntos, dentro del error de lectura).
+- **Igual:** HU09 (≈14.8 %) y HU10 (≈15.7 %).
+- **Sube:** HU02 +3.7 puntos (≈15.7 → ≈19.4 %), HU05 +5.5 (≈13.0 → ≈18.5 %), HU13 +5.6 (≈11.1 → ≈16.7 %) y HU14 +5.5 (≈20.4 → ≈25.9 %).
+- **HU12:** sube a ≈37.0 % con el arranque incluido; sin ese tramo, ≈15.7 % (−2.8 puntos).
+
+Con una repetición por versión y picos de un solo instante, estos cambios no demuestran una tendencia. Los Δ relativos de la tabla 5.1 se ven grandes porque los valores base son bajos.
 
 **Dispositivo 2: Huawei P20.** La mediana del pico App baja en nueve historias; HU04 y HU13 cambian solo −0.5 %. La mayor reducción relativa de mediana es HU05 (25.5 → 22.4 %, −11.9 %); es un escenario de regresión. HU07 aumenta de 23.4 a 25.5 % (+8.8 % relativo; +2.1 puntos porcentuales). Los rangos de CPU se superponen en las diez HU: no se demuestra una reducción uniforme del peor caso ni que el usuario perciba menor latencia.
 
@@ -339,13 +353,22 @@ En esta parte se compara el pico de CPU de la app antes y después de optimizar,
 
 *Gráfica 6b. Emulador API 21, HU07 después (pasada 2): el pico de CPU y el salto de memoria coinciden con el toque de «Crear álbum», cerca del segundo 71.*
 
-**Tiempos de respuesta.** Emulador: no se midió tiempo E2E; las duraciones de las ventanas incluyen pausas fijas y no son tiempos de respuesta. P20: no se midió tiempo E2E ni se consolidó una serie comparable de tiempos HTTP; quedan como no medidos. Las duraciones de las ventanas incluyen escritura y reposo y no son tiempos de respuesta. Otros dispositivos: pendientes; la tabla siguiente queda para sus datos si existen.
+**Tiempos de respuesta.** Emulador: no se midió tiempo E2E; las duraciones de las ventanas incluyen pausas fijas y no son tiempos de respuesta. P20: no se midió tiempo E2E ni se consolidó una serie comparable de tiempos HTTP; quedan como no medidos. Las duraciones de las ventanas incluyen escritura y reposo y no son tiempos de respuesta. Redmi: no se midió E2E. La tabla recoge el tiempo HTTP de la petición principal de cada historia en el Redmi, tal como lo registra OkHttp en Logcat: una muestra por versión, contra el backend en Heroku por internet.
 
-| HU | Petición | Antes | Después |
+| HU | Petición (Redmi) | Antes | Después |
 |---|---|---:|---:|
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| HU02 | `GET /albums/103` | 706 ms | 589 ms |
+| HU04 | Detalle del artista: `GET /bands/101` antes; `GET /musicians/100` después | 624 ms | 532 ms |
+| HU05 | `GET /collectors` | 698 ms | 607 ms |
+| HU07 | `POST /albums` | 793 ms | 514 ms |
+| HU09 | `POST /albums/{id}/comments` (103 antes, 105 después) | 575 ms | 500 ms |
+| HU10 | Favorito: `POST /collectors/101/musicians/100` antes; `POST /collectors/100/bands/101` después | 544 ms | 241 ms |
+| HU12 | `POST /bands/101/musicians/100` | 128 ms | 122 ms |
+| HU13 | `POST /prizes` | 720 ms | 773 ms |
+| HU14 | `POST /prizes/{id}/musicians/100` (101 antes, 103 después) | 1022 ms | 765 ms |
+| HU15 | `POST /musicians/100/albums/{id}` (104 antes, 105 después) | 258 ms | 140 ms |
+
+En HU04 y HU10 las peticiones de antes y después son distintas, así que no se comparan.
 
 Estos tiempos dependen de la red y del servidor, por lo que un cambio entre antes y después **no se atribuye a las optimizaciones** sin más evidencia. Una reducción del pico de CPU tampoco equivale a que la app sea más rápida para el usuario.
 
@@ -355,10 +378,10 @@ Aquí se comparan los tres dispositivos entre sí con la versión optimizada, pa
 
 | Aspecto | Redmi Note 13 Pro (Android 15) | Huawei P20 (Android 10) | Emulador API 21 (Android 5.0) |
 |---|---|---|---|
-| Rango de memoria máxima (después) | [COMPLETAR] | Medianas por HU: 165.8–211.1 MB; máximos individuales: 155.4–227.6 MB | Medianas por HU: 70.4–94.0 MB; máximos individuales: 70.1–94.2 MB (sin Graphics) |
-| Graphics en el pico (después) | [COMPLETAR] | 31.9–59.4 MB en los 30 máximos | 0 MB: el emulador no tiene memtrack |
-| Rango de picos de CPU App (después) | [COMPLETAR] | Medianas por HU: 19.5–27.4 %; máximos individuales: 18.1–29.7 % | Medianas por HU: 21.3–64.0 %; máximos individuales: 16.9–72.2 % (4 núcleos virtuales) |
-| ANRs o cierres fatales | [COMPLETAR] | No identificados en registros conservados; Logcat de última pasada parcial | No identificados; Logcat completo en las seis pasadas |
+| Rango de memoria máxima (después) | Un máximo por HU (≈): 192.0–322.4 MB; HU09 y HU10 por encima de 280 MB | Medianas por HU: 165.8–211.1 MB; máximos individuales: 155.4–227.6 MB | Medianas por HU: 70.4–94.0 MB; máximos individuales: 70.1–94.2 MB (sin Graphics) |
+| Graphics en el pico (después) | No disponible en el pico; al final de cada ventana, 68.7–116.7 MB (leyenda de la captura) | 31.9–59.4 MB en los 30 máximos | 0 MB: el emulador no tiene memtrack |
+| Rango de picos de CPU App (después) | Un máximo por HU (≈): 14.8–25.9 %; HU12 ≈37.0 % con el arranque en frío incluido | Medianas por HU: 19.5–27.4 %; máximos individuales: 18.1–29.7 % | Medianas por HU: 21.3–64.0 %; máximos individuales: 16.9–72.2 % (4 núcleos virtuales) |
+| ANRs o cierres fatales | No identificados; Logcat completo en los 20 recorridos; un cierre manual desde recientes antes de HU12 | No identificados en registros conservados; Logcat de última pasada parcial | No identificados; Logcat completo en las seis pasadas |
 
 - **Memoria.** [COMPLETAR]
 - **CPU.** [COMPLETAR]
@@ -388,16 +411,35 @@ Notas:
 
 [Resumen de estabilidad del emulador](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/estabilidad-resumen.json) · [Eventos ANR/crash del emulador](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/estabilidad-eventos.log).
 
-La cobertura de los otros dispositivos está pendiente.
+**Redmi Note 13 Pro:** los 20 recorridos tienen Logcat completo de todo el dispositivo (`-b all`), con un archivo por historia y versión. Filtrando por los PID de la app (16463 antes; 17121 y 20941 después), no aparece `FATAL EXCEPTION`, ni `ANR in`, ni eventos `am_anr`/`am_crash` del paquete. El único fin de proceso es `am_kill … SwipeUpClean` antes de HU12 después: un cierre manual desde recientes, no un fallo. Totales de las diez historias (mensajes, no defectos únicos):
 
-| Hallazgo | Antes de optimizar | Después de optimizar | Interpretación |
-|---|---|---|---|
-| `Slow handle traversal` | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| `Slow issue draw commands` / `Slow handle animation` | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Glide no pudo cargar una imagen remota | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| `UntaggedSocketViolation` (StrictMode) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| `DiskReadViolation` (StrictMode) | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| [COMPLETAR: otros] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| Hallazgo (Redmi) | Antes de optimizar | Después de optimizar | Interpretación |
+|---|---:|---:|---|
+| `Slow handle traversal` / `Slow issue draw commands` / `Slow handle animation` | 0 | 0 | No aparecen en el Logcat del Redmi |
+| `Skipped … frames` (Choreographer) | 4 (HU07 ×2, HU14 ×2; 31–59 cuadros) | 6 (HU07 ×3, HU12, HU14 ×2; 32–61 cuadros) | Saltos de cuadros en los formularios y selectores más largos; no llegan a ANR |
+| `Davey!` (cuadro lento de HWUI) | 3 | 3 | Sin cambio |
+| Glide no pudo cargar una imagen remota | 30 | 29 | URL externas de la semilla y de los datos; no depende de la versión |
+| `UntaggedSocketViolation` (StrictMode) | 17 | 23 | Sockets sin etiqueta de tráfico; sube con el número de peticiones de cada recorrido |
+| `DiskReadViolation` (StrictMode) | 36 | 52 | 13 de los 52 están en HU12 después, que incluye el arranque en frío |
+| `IncorrectContextUseViolation` (StrictMode) | 0 | 4 | Al arrancar el proceso (en HU02 y HU12 después): `GestureDetector`/`ViewConfiguration` inicializados con un contexto que no es de UI |
+| `Slow Operation` (MessageMonitor de MIUI) | 0 | 1 | `MainActivity.onStart` tardó 158 ms en el arranque de HU12 después |
+
+**Conteos del Redmi por historia** (antes → después):
+
+| HU | Glide | UntaggedSocket | DiskRead | Skipped frames | Peticiones HTTP |
+|---|---:|---:|---:|---:|---:|
+| HU02 | 1 → 1 | 0 → 3 | 3 → 6 | 0 → 0 | 1 → 3 |
+| HU04 | 3 → 3 | 1 → 2 | 2 → 2 | 0 → 0 | 2 → 4 |
+| HU05 | 0 → 0 | 0 → 0 | 2 → 1 | 0 → 0 | 1 → 1 |
+| HU07 | 2 → 1 | 3 → 3 | 7 → 7 | 2 → 3 | 1 → 2 |
+| HU09 | 0 → 0 | 0 → 0 | 3 → 3 | 0 → 0 | 2 → 2 |
+| HU10 | 5 → 8 | 3 → 5 | 2 → 6 | 0 → 0 | 5 → 9 |
+| HU12 | 5 → 9 | 3 → 4 | 2 → 13 | 0 → 1 | 3 → 9 |
+| HU13 | 2 → 0 | 1 → 0 | 5 → 2 | 0 → 0 | 3 → 1 |
+| HU14 | 2 → 1 | 1 → 1 | 4 → 4 | 2 → 2 | 2 → 2 |
+| HU15 | 10 → 6 | 5 → 5 | 6 → 8 | 0 → 0 | 13 → 13 |
+
+Los conteos dependen de cuántas pantallas y peticiones tuvo cada recorrido manual, que no fueron idénticos entre versiones (por ejemplo, HU10 y HU12 después hicieron 9 peticiones frente a 5 y 3 antes). Por eso no se interpretan como mejora o empeoramiento de la versión. Los Logcat originales del Redmi no se publican en este repositorio por su tamaño (unos 180 MB).
 
 **Conteos del P20 (mensajes, no defectos únicos):**
 
@@ -459,7 +501,7 @@ Esta tabla resume, por dispositivo, si las optimizaciones mejoraron la CPU y la 
 
 | Dispositivo | CPU | Memoria |
 |---|---|---|
-| Redmi Note 13 Pro | [COMPLETAR: p. ej. mejora en X/10 historias (rango %)] | [COMPLETAR] |
+| Redmi Note 13 Pro | Una sola medición por versión (≈). Pico menor en 2/9 HU comparables (HU07 −7.9 %, HU15 −5.1 %), igual en 2 (HU09, HU10) y mayor en 4 (+23.6 % a +50.5 %; +3.7 a +5.6 puntos). HU12 no es comparable por el arranque en frío (sin ese tramo, −15.1 %). HU04 sin captura previa | Menor en 3/9 HU (HU13 −4.5 %, HU15 −2.0 %, HU14 −1.1 %), igual en HU05 y mayor en 5 (HU02 +1.9 %, HU07 +3.0 %, HU12 +7.5 % con arranque, HU09 +25.6 %, HU10 +26.4 %). Varias diferencias están dentro del error de lectura (±4 MB) |
 | Huawei P20 | Mediana de picos menor en 9/10 HU (−0.5 % a −11.9 %); HU07 +8.8 %. Rangos solapados en todas las HU | Mediana menor en 7/10 HU (−1.9 % a −11.4 %); HU09 +3.7 %, HU12 +0.4 %, HU13 +2.0 % |
 | Emulador API 21 | Mediana de picos menor en 3/10 HU (HU09 −29.6 %, HU15 −25.1 %, HU05 −7.5 %); mayor en 7/10 (+1.4 % a +27.5 %). Solo HU07 y HU10 separan sus rangos, y en las dos sube | Mediana menor en 6/10 HU (0.0 % a −6.8 %); mayor en 4/10 (+0.5 % a +2.1 %). HU02 y HU10 separan sus rangos, y en las dos baja |
 
@@ -541,20 +583,20 @@ En esta sección están las capturas de Live Telemetry de cada historia, en cada
 
 ### 9.1. Antes de optimizar
 
-#### Dispositivo 1 – Xiaomi Redmi Note 13 Pro (Android 15) · `[COMPLETAR commit]` · [COMPLETAR fecha]
+#### Dispositivo 1 – Xiaomi Redmi Note 13 Pro (Android 15) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 25/11/2026
 
 | HU | Captura | Observación |
 |---|---|---|
-| HU02 | <img width="100%" alt="Redmi antes HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU04 | <img width="100%" alt="Redmi antes HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU05 | <img width="100%" alt="Redmi antes HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU07 | <img width="100%" alt="Redmi antes HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU09 | <img width="100%" alt="Redmi antes HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU10 | <img width="100%" alt="Redmi antes HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU12 | <img width="100%" alt="Redmi antes HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU13 | <img width="100%" alt="Redmi antes HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU14 | <img width="100%" alt="Redmi antes HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU15 | <img width="100%" alt="Redmi antes HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU02 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU02.png"><img width="100%" alt="Redmi antes HU02" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU02.png" /></a> | Memoria máx. ≈188.4 MB · CPU App máx. ≈15.7 %. Leyenda final: Total 183.2 MB, Graphics 64.2 MB. `GET /albums/103` 706 ms |
+| HU04 | N/D: el archivo entregado como captura «antes» de HU04 es idéntico al de HU02 | Sin medición válida de memoria ni CPU. Logcat disponible: `GET /bands/101` 624 ms; sin errores fatales |
+| HU05 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU05.png"><img width="100%" alt="Redmi antes HU05" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU05.png" /></a> | Memoria máx. ≈205.3 MB · CPU App máx. ≈13.0 %. La captura muestra el detalle en 00:15.096: Total 205.5 MB, Graphics 73 MB. `GET /collectors` 698 ms |
+| HU07 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU07-parte1.png"><img width="100%" alt="Redmi antes HU07, parte 1" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU07-parte1.png" /></a><br><a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU07-parte2.png"><img width="100%" alt="Redmi antes HU07, parte 2" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU07-parte2.png" /></a> | Dos capturas solapadas (00–28 s y 17–46 s). Memoria máx. ≈243.9 MB · CPU App máx. ≈24.1 %. Leyenda final: Total 229.8 MB, Graphics 84.9 MB. `POST /albums` 793 ms; 2 avisos `Skipped … frames` |
+| HU09 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU09.png"><img width="100%" alt="Redmi antes HU09" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU09.png" /></a> | Memoria máx. ≈256.6 MB · CPU App máx. ≈14.8 %. Leyenda final: Total 221.6 MB, Graphics 78.1 MB. `POST /albums/103/comments` 575 ms |
+| HU10 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU10.png"><img width="100%" alt="Redmi antes HU10" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU10.png" /></a> | Memoria máx. ≈222.2 MB · CPU App máx. ≈15.7 %. Leyenda final: Total 219.7 MB, Graphics 79.6 MB. `POST /collectors/101/musicians/100` 544 ms |
+| HU12 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU12.png"><img width="100%" alt="Redmi antes HU12" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU12.png" /></a> | Memoria máx. ≈224.6 MB · CPU App máx. ≈18.5 %. Leyenda final: Total 212.3 MB, Graphics 72.5 MB. `POST /bands/101/musicians/100` 128 ms |
+| HU13 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU13.png"><img width="100%" alt="Redmi antes HU13" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU13.png" /></a> | Memoria máx. ≈217.4 MB · CPU App máx. ≈11.1 %. Leyenda final: Total 214.8 MB, Graphics 76.1 MB. `POST /prizes` 720 ms |
+| HU14 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU14.png"><img width="100%" alt="Redmi antes HU14" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU14.png" /></a> | Memoria máx. ≈280.8 MB · CPU App máx. ≈20.4 %. Leyenda final: Total 212.2 MB, Graphics 73.3 MB. `POST /prizes/101/musicians/100` 1022 ms; 2 avisos `Skipped … frames` |
+| HU15 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU15.png"><img width="100%" alt="Redmi antes HU15" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/antes-HU15.png" /></a> | Memoria máx. ≈251.2 MB · CPU App máx. ≈17.6 %. Leyenda final: Total 241.2 MB, Graphics 96.7 MB. `POST /musicians/100/albums/104` 258 ms |
 
 #### Dispositivo 2 – HUAWEI P20 (Android 10) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026
 
@@ -600,20 +642,20 @@ Cada fila muestra las tres pasadas en columnas: CPU App arriba y memoria Total a
 
 ### 9.2. Después de optimizar
 
-#### Dispositivo 1 – Xiaomi Redmi Note 13 Pro (Android 15) · `[COMPLETAR commit]` · [COMPLETAR fecha]
+#### Dispositivo 1 – Xiaomi Redmi Note 13 Pro (Android 15) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 25/11/2026
 
 | HU | Captura | Observación |
 |---|---|---|
-| HU02 | <img width="100%" alt="Redmi después HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU04 | <img width="100%" alt="Redmi después HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU05 | <img width="100%" alt="Redmi después HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU07 | <img width="100%" alt="Redmi después HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU09 | <img width="100%" alt="Redmi después HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU10 | <img width="100%" alt="Redmi después HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU12 | <img width="100%" alt="Redmi después HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU13 | <img width="100%" alt="Redmi después HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU14 | <img width="100%" alt="Redmi después HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU15 | <img width="100%" alt="Redmi después HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
+| HU02 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU02.png"><img width="100%" alt="Redmi después HU02" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU02.png" /></a> | Memoria máx. ≈192.0 MB · CPU App máx. ≈19.4 %. Leyenda final: Total 186.7 MB, Graphics 69.3 MB. Proceso nuevo creado durante este Logcat. `GET /albums/103` 589 ms |
+| HU04 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU04.png"><img width="100%" alt="Redmi después HU04" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU04.png" /></a> | Memoria máx. ≈212.5 MB · CPU App máx. ≈15.7 %. Leyenda final: Total 209.6 MB, Graphics 74.8 MB. `GET /musicians/100` 532 ms |
+| HU05 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU05.png"><img width="100%" alt="Redmi después HU05" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU05.png" /></a> | Memoria máx. ≈205.3 MB · CPU App máx. ≈18.5 %. Leyenda final: Total 203.9 MB, Graphics 77.5 MB. `GET /collectors` 607 ms |
+| HU07 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU07.png"><img width="100%" alt="Redmi después HU07" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU07.png" /></a> | Memoria máx. ≈251.2 MB · CPU App máx. ≈22.2 %. Leyenda final: Total 238.8 MB, Graphics 100.2 MB. `POST /albums` 514 ms; 3 avisos `Skipped … frames` |
+| HU09 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU09.png"><img width="100%" alt="Redmi después HU09" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU09.png" /></a> | Memoria máx. ≈322.4 MB · CPU App máx. ≈14.8 %. Leyenda final: Total 278.6 MB, Graphics 112.5 MB. `POST /albums/105/comments` 500 ms |
+| HU10 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU10.png"><img width="100%" alt="Redmi después HU10" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU10.png" /></a> | Memoria máx. ≈280.8 MB · CPU App máx. ≈15.7 %. Leyenda final: Total 277.5 MB, Graphics 116.7 MB. `POST /collectors/100/bands/101` 241 ms |
+| HU12 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU12.png"><img width="100%" alt="Redmi después HU12" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU12.png" /></a> | Incluye el arranque en frío tras el cierre manual (`SwipeUpClean`). Memoria máx. ≈241.5 MB y CPU App máx. ≈37.0 % en los primeros 8 s; sin ese tramo, ≈202.9 MB y ≈15.7 %. Leyenda final: Total 200 MB, Graphics 74.1 MB. `POST /bands/101/musicians/100` 122 ms |
+| HU13 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU13.png"><img width="100%" alt="Redmi después HU13" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU13.png" /></a> | Memoria máx. ≈207.7 MB · CPU App máx. ≈16.7 %. Leyenda final: Total 194.4 MB, Graphics 78.7 MB. `POST /prizes` 773 ms |
+| HU14 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU14.png"><img width="100%" alt="Redmi después HU14" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU14.png" /></a> | Memoria máx. ≈277.7 MB · CPU App máx. ≈25.9 %. Leyenda final: Total 202.9 MB, Graphics 68.7 MB. `POST /prizes/103/musicians/100` 765 ms; 2 avisos `Skipped … frames` |
+| HU15 | <a href="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU15.png"><img width="100%" alt="Redmi después HU15" src="https://raw.githubusercontent.com/wiki/misw-is-aplicaciones-moviles/MobileVynils/images/perfilamiento-sprint-3-redmi/despues-HU15.png" /></a> | Memoria máx. ≈246.3 MB · CPU App máx. ≈16.7 %. Leyenda final: Total 214.5 MB, Graphics 73.6 MB. `POST /musicians/100/albums/105` 140 ms |
 
 #### Dispositivo 2 – HUAWEI P20 (Android 10) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026
 
@@ -661,10 +703,14 @@ Cada fila muestra las tres pasadas en columnas: CPU App arriba y memoria Total a
 
 [Consolidado numérico](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/consolidado.json) · [Tabla CSV](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/resumen.csv) · [SHA-256 de las seis grabaciones](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/sha256-grabaciones.json) · [Validación de los 60 escenarios y capturas](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/validacion-artefactos.json).
 
-Las imágenes y evidencias de Huawei P20 usan enlaces absolutos al commit `3fddfeb01329501b298e97fd4a1bdf73513af189` del repositorio MobileVynils. Esta copia se puede pegar en la Wiki sin depender de rutas locales ni de la rama activa. Los espacios de otros dispositivos continúan pendientes.
+Las imágenes y evidencias de Huawei P20 usan enlaces absolutos al commit `3fddfeb01329501b298e97fd4a1bdf73513af189` del repositorio MobileVynils. Esta copia se puede pegar en la Wiki sin depender de rutas locales ni de la rama activa.
 
 ### Archivos del aporte del emulador API 21
 
 [Reporte del emulador](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/Reporte-Emulador-API21-Sprint-3.md) · [Consolidado numérico](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/consolidado.json) · [Tabla CSV](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/resumen.csv) · [Estabilidad](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/estabilidad-resumen.json) · [SHA-256 de los datos](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/sha256-datos.json) · [Herramientas de medición](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/tree/0c94dc10aaa58203f833d86efa68aa77b17bff1f/reports/perfilamiento-sprint3-api21/herramientas)
 
 Las imágenes y evidencias del emulador usan enlaces absolutos al commit `0c94dc10aaa58203f833d86efa68aa77b17bff1f` del repositorio MobileVynils, en la rama `docs/perfilamiento-api21-sprint3`. Así no dependen de la rama activa.
+
+### Archivos del aporte del Redmi Note 13 Pro
+
+Las 20 capturas de Live Telemetry del Redmi están en la Wiki, en `images/perfilamiento-sprint-3-redmi/`: `antes-HUxx.png` y `despues-HUxx.png`, y para HU07 antes, `antes-HU07-parte1.png` y `antes-HU07-parte2.png`. No hay captura «antes» válida de HU04. Los 20 Logcat (`HUxx-Redmi13-Antes-logcat.txt` y `HUxx-Redmi13-Optimizado-logcat.txt`, UTF-16) quedan en el equipo de quien hizo la medición y no se publicaron por su tamaño.
