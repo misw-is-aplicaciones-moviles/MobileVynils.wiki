@@ -1,0 +1,39 @@
+{
+  "executions": [
+    {
+      "executionId": "5649744902706047542",
+      "state": "complete",
+      "outcome": {
+        "summary": "success"
+      },
+      "dimensionDefinitions": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "specification": {
+        "androidTest": {
+          "androidAppInfo": {
+            "name": "Vinilos",
+            "packageName": "co.edu.uniandes.vinilos",
+            "versionName": "3.0.0",
+            "versionCode": "4"
+          },
+          "androidRoboTest": {
+            "appInitialActivity": "co.edu.uniandes.vinilos.MainActivity"
+          }
+        }
+      },
+      "testExecutionMatrixId": "matrix-p6bwsecf70boa",
+      "creationTime": {
+        "seconds": "1795482901",
+        "nanos": 588000000
+      },
+      "completionTime": {
+        "seconds": "1795483342",
+        "nanos": 959000000
+      }
+    }
+  ]
+}

@@ -96,7 +96,7 @@ Detectar cierres inesperados y ANR mediante pruebas aleatorias y de exploración
 | **Relevante** | Encuentra fallos en secuencias de uso que los escenarios definidos no recorren. |
 | **Temporal** | Finalizar las pruebas de reconocimiento a más tardar el 28 de noviembre de 2026. |
 
-**Seguimiento de ejecución:** el [reporte de Firebase Robo](Reporte-de-exploracion-sistematica-Sprint-3) documenta una ejecución con APK 2.0.0 en API 30; no acredita todavía el cumplimiento sobre la candidata final 3.0.0. Las pruebas aleatorias conservan su seguimiento independiente.
+**Seguimiento de ejecución:** el [reporte de Firebase Robo](Reporte-de-exploracion-sistematica-Sprint-3) documenta la exploración de **3.0.0**, completada con **SUCCESS** el 23/11/2026 en Pixel 5 / API 30, con mapa, capturas y registros publicados. Se conserva la ejecución 2.0.0 como antecedente. Las pruebas aleatorias conservan su seguimiento independiente.
 
 ### 2.7. OBJ-07: Evaluar la accesibilidad
 

@@ -1,0 +1,12 @@
+{
+  "source_commit": "1641c8764e0d87f1a5b842d8a6cd3168cd3c0a07",
+  "branch": "test/firebase-robo-3.0.0",
+  "versionName": "3.0.0",
+  "versionCode": 4,
+  "base_url": "https://quantitative-powder-trading-trace.trycloudflare.com/",
+  "build_type": "debug",
+  "backend": "Datos sintéticos de semilla en contenedores exclusivos",
+  "public_albums_verified": 4,
+  "apk": "vinilos-v3.0.0-firebase.apk",
+  "sha256": "bcffbe9536f297345dbf793f4e6ab59619afe7ede0336e64ae74000cfe98534f"
+}

@@ -1,0 +1,1746 @@
+{
+  "events": [{
+    "sourceScreenId": "0",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 5.713,
+    "endTimeSeconds": 7.691,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 1,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 8.783,
+    "endTimeSeconds": 10.497,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 2,
+    "sourceScreenId": "2",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 12.445,
+    "endTimeSeconds": 14.225,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 3,
+    "sourceScreenId": "3",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 15.563,
+    "endTimeSeconds": 17.353,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 4,
+    "sourceScreenId": "1",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 17.989,
+    "endTimeSeconds": 20.223,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+      }
+    }
+  }, {
+    "sequence": 5,
+    "sourceScreenId": "4",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 21.078,
+    "endTimeSeconds": 22.707,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "03. Buscando América, Rubén Blades Bellido de Luna, Salsa · 1984"
+      }
+    }
+  }, {
+    "sequence": 6,
+    "sourceScreenId": "5",
+    "destinationScreenId": "6",
+    "startTimeSeconds": 23.53,
+    "endTimeSeconds": 25.16,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/primaryAction",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Nueva canción"
+      }
+    }
+  }, {
+    "sequence": 7,
+    "sourceScreenId": "6",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 25.783,
+    "endTimeSeconds": 27.673000000000002,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.0.11.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/cancelTrack",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "Cancelar"
+      }
+    }
+  }, {
+    "sequence": 8,
+    "sourceScreenId": "5",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 28.427,
+    "endTimeSeconds": 29.77,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/headerBack",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Volver"
+      }
+    }
+  }, {
+    "sequence": 9,
+    "sourceScreenId": "4",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 30.501,
+    "endTimeSeconds": 31.718,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "COLECCIONISTA",
+        "contentDescription": "Cambiar de rol. Rol actual: Coleccionista"
+      }
+    }
+  }, {
+    "sequence": 10,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 32.446,
+    "endTimeSeconds": 35.444,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 11,
+    "sourceScreenId": "2",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 36.213,
+    "endTimeSeconds": 37.47,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 12,
+    "sourceScreenId": "1",
+    "destinationScreenId": "0",
+    "startTimeSeconds": 38.053,
+    "endTimeSeconds": 39.559,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 13,
+    "sourceScreenId": "0",
+    "destinationScreenId": "0",
+    "startTimeSeconds": 40.753,
+    "endTimeSeconds": 55.741,
+    "executionResult": "SUCCESS",
+    "wait": {
+      "durationSeconds": 10.0
+    }
+  }, {
+    "sequence": 18,
+    "sourceScreenId": "0",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 56.687,
+    "endTimeSeconds": 57.788,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "HOME"
+    }
+  }, {
+    "sequence": 19,
+    "sourceScreenId": "7",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 58.552,
+    "endTimeSeconds": 62.476,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 20,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 63.109,
+    "endTimeSeconds": 64.886,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 21,
+    "sourceScreenId": "2",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 65.756,
+    "endTimeSeconds": 67.735,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.3",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "04. Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa · 1984"
+      }
+    }
+  }, {
+    "sequence": 22,
+    "sourceScreenId": "8",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 68.545,
+    "endTimeSeconds": 70.329,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 23,
+    "sourceScreenId": "3",
+    "destinationScreenId": "9",
+    "startTimeSeconds": 70.922,
+    "endTimeSeconds": 72.578,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Manolo Bellon, manollo@caracol.com.co, 1 álbum · 1 favorito"
+      }
+    }
+  }, {
+    "sequence": 24,
+    "sourceScreenId": "9",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 73.358,
+    "endTimeSeconds": 75.145,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 25,
+    "sourceScreenId": "10",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 75.735,
+    "endTimeSeconds": 77.061,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 26,
+    "sourceScreenId": "3",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 77.575,
+    "endTimeSeconds": 79.959,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Álbumes"
+      }
+    }
+  }, {
+    "sequence": 27,
+    "sourceScreenId": "2",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 80.809,
+    "endTimeSeconds": 82.13,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 28,
+    "sourceScreenId": "10",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 82.706,
+    "endTimeSeconds": 84.095,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Álbumes"
+      }
+    }
+  }, {
+    "sequence": 29,
+    "sourceScreenId": "2",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 84.928,
+    "endTimeSeconds": 86.731,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "02. A Night at the Opera, Queen, Rock · 1975"
+      }
+    }
+  }, {
+    "sequence": 30,
+    "sourceScreenId": "8",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 87.456,
+    "endTimeSeconds": 89.517,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.3",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/artistLink",
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Consultar el detalle de Queen"
+      }
+    }
+  }, {
+    "sequence": 31,
+    "sourceScreenId": "11",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 90.23,
+    "endTimeSeconds": 92.854,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.4",
+      "targetDetails": {
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "A Night at the Opera, 1975. Consultar álbum."
+      }
+    }
+  }, {
+    "sequence": 32,
+    "sourceScreenId": "8",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 93.576,
+    "endTimeSeconds": 94.814,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 33,
+    "sourceScreenId": "1",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 95.554,
+    "endTimeSeconds": 97.232,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+      }
+    }
+  }, {
+    "sequence": 34,
+    "sourceScreenId": "4",
+    "destinationScreenId": "12",
+    "startTimeSeconds": 98.113,
+    "endTimeSeconds": 99.55,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/primaryAction",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Crear álbum"
+      }
+    }
+  }, {
+    "sequence": 35,
+    "sourceScreenId": "12",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 100.329,
+    "endTimeSeconds": 102.699,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/cancelButton",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "Cancelar"
+      }
+    }
+  }, {
+    "sequence": 36,
+    "sourceScreenId": "4",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 103.348,
+    "endTimeSeconds": 105.129,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "02. A Night at the Opera, Queen, Rock · 1975"
+      }
+    }
+  }, {
+    "sequence": 37,
+    "sourceScreenId": "5",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 105.886,
+    "endTimeSeconds": 107.112,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "COLECCIONISTA",
+        "contentDescription": "Cambiar de rol. Rol actual: Coleccionista"
+      }
+    }
+  }, {
+    "sequence": 38,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 107.809,
+    "endTimeSeconds": 110.59,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 39,
+    "sourceScreenId": "2",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 111.338,
+    "endTimeSeconds": 113.276,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "03. Buscando América, Rubén Blades Bellido de Luna, Salsa · 1984"
+      }
+    }
+  }, {
+    "sequence": 40,
+    "sourceScreenId": "8",
+    "destinationScreenId": "13",
+    "startTimeSeconds": 114.096,
+    "endTimeSeconds": 117.491,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/detailList",
+        "className": "androidx.recyclerview.widget.RecyclerView",
+        "androidClassName": "androidx.recyclerview.widget.RecyclerView"
+      }
+    }
+  }, {
+    "sequence": 41,
+    "sourceScreenId": "13",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 118.267,
+    "endTimeSeconds": 119.521,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 42,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 120.261,
+    "endTimeSeconds": 122.044,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 43,
+    "sourceScreenId": "2",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 122.832,
+    "endTimeSeconds": 124.475,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "01. A Day at the Races, Queen, Rock · 1976"
+      }
+    }
+  }, {
+    "sequence": 44,
+    "sourceScreenId": "8",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 125.144,
+    "endTimeSeconds": 127.571,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 45,
+    "sourceScreenId": "10",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 128.158,
+    "endTimeSeconds": 129.4,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 46,
+    "sourceScreenId": "1",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 130.119,
+    "endTimeSeconds": 131.242,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 47,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 132.011,
+    "endTimeSeconds": 134.182,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "HOME"
+    }
+  }, {
+    "sequence": 48,
+    "sourceScreenId": "7",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 134.848,
+    "endTimeSeconds": 137.762,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 49,
+    "sourceScreenId": "1",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 138.472,
+    "endTimeSeconds": 141.207,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+      }
+    }
+  }, {
+    "sequence": 50,
+    "sourceScreenId": "4",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 142.065,
+    "endTimeSeconds": 143.597,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "01. A Day at the Races, Queen, Rock · 1976"
+      }
+    }
+  }, {
+    "sequence": 51,
+    "sourceScreenId": "5",
+    "destinationScreenId": "14",
+    "startTimeSeconds": 144.359,
+    "endTimeSeconds": 147.221,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 52,
+    "sourceScreenId": "14",
+    "destinationScreenId": "15",
+    "startTimeSeconds": 147.865,
+    "endTimeSeconds": 149.549,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Jaime Monsalve, jmonsalve@rtvc.com.co, 1 álbum · 1 favorito"
+      }
+    }
+  }, {
+    "sequence": 53,
+    "sourceScreenId": "15",
+    "destinationScreenId": "16",
+    "startTimeSeconds": 150.227,
+    "endTimeSeconds": 151.932,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 54,
+    "sourceScreenId": "16",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 152.621,
+    "endTimeSeconds": 153.815,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "COLECCIONISTA",
+        "contentDescription": "Cambiar de rol. Rol actual: Coleccionista"
+      }
+    }
+  }, {
+    "sequence": 55,
+    "sourceScreenId": "1",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 154.526,
+    "endTimeSeconds": 156.205,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+      }
+    }
+  }, {
+    "sequence": 56,
+    "sourceScreenId": "4",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 156.972,
+    "endTimeSeconds": 158.842,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.3",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "04. Poeta del pueblo, Rubén Blades Bellido de Luna, Salsa · 1984"
+      }
+    }
+  }, {
+    "sequence": 57,
+    "sourceScreenId": "5",
+    "destinationScreenId": "17",
+    "startTimeSeconds": 159.56,
+    "endTimeSeconds": 160.823,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.3",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/artistLink",
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Consultar el detalle de Rubén Blades Bellido de Luna"
+      }
+    }
+  }, {
+    "sequence": 58,
+    "sourceScreenId": "17",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 162.291,
+    "endTimeSeconds": 164.149,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.3",
+      "targetDetails": {
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Poeta del pueblo, 1984. Consultar álbum."
+      }
+    }
+  }, {
+    "sequence": 59,
+    "sourceScreenId": "5",
+    "destinationScreenId": "16",
+    "startTimeSeconds": 164.926,
+    "endTimeSeconds": 166.598,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 60,
+    "sourceScreenId": "16",
+    "destinationScreenId": "18",
+    "startTimeSeconds": 167.262,
+    "endTimeSeconds": 169.256,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Rubén Blades Bellido de Luna, Músico · 1948, 2 álbumes"
+      }
+    }
+  }, {
+    "sequence": 61,
+    "sourceScreenId": "18",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 169.989,
+    "endTimeSeconds": 171.703,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.3",
+      "targetDetails": {
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Poeta del pueblo, 1984. Consultar álbum."
+      }
+    }
+  }, {
+    "sequence": 62,
+    "sourceScreenId": "5",
+    "destinationScreenId": "19",
+    "startTimeSeconds": 172.441,
+    "endTimeSeconds": 175.751,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/detailList",
+        "className": "androidx.recyclerview.widget.RecyclerView",
+        "androidClassName": "androidx.recyclerview.widget.RecyclerView"
+      }
+    }
+  }, {
+    "sequence": 63,
+    "sourceScreenId": "19",
+    "destinationScreenId": "14",
+    "startTimeSeconds": 176.514,
+    "endTimeSeconds": 177.817,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 64,
+    "sourceScreenId": "14",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 178.398,
+    "endTimeSeconds": 179.627,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "COLECCIONISTA",
+        "contentDescription": "Cambiar de rol. Rol actual: Coleccionista"
+      }
+    }
+  }, {
+    "sequence": 65,
+    "sourceScreenId": "1",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 180.286,
+    "endTimeSeconds": 183.068,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como coleccionista. Consulta y además crea álbumes, agrega canciones, comenta y administra artistas."
+      }
+    }
+  }, {
+    "sequence": 66,
+    "sourceScreenId": "4",
+    "destinationScreenId": "16",
+    "startTimeSeconds": 183.834,
+    "endTimeSeconds": 186.191,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 67,
+    "sourceScreenId": "16",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 186.878,
+    "endTimeSeconds": 189.367,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Álbumes"
+      }
+    }
+  }, {
+    "sequence": 68,
+    "sourceScreenId": "4",
+    "destinationScreenId": "14",
+    "startTimeSeconds": 190.146,
+    "endTimeSeconds": 191.947,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 69,
+    "sourceScreenId": "14",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 192.607,
+    "endTimeSeconds": 194.939,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Álbumes"
+      }
+    }
+  }, {
+    "sequence": 70,
+    "sourceScreenId": "4",
+    "destinationScreenId": "16",
+    "startTimeSeconds": 195.714,
+    "endTimeSeconds": 198.06,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.2.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 71,
+    "sourceScreenId": "16",
+    "destinationScreenId": "20",
+    "startTimeSeconds": 198.681,
+    "endTimeSeconds": 199.926,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterMusicians",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Músicos"
+      }
+    }
+  }, {
+    "sequence": 72,
+    "sourceScreenId": "20",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 200.408,
+    "endTimeSeconds": 201.674,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "COLECCIONISTA",
+        "contentDescription": "Cambiar de rol. Rol actual: Coleccionista"
+      }
+    }
+  }, {
+    "sequence": 73,
+    "sourceScreenId": "1",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 202.407,
+    "endTimeSeconds": 203.567,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 74,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 204.337,
+    "endTimeSeconds": 206.5,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "HOME"
+    }
+  }, {
+    "sequence": 75,
+    "sourceScreenId": "7",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 207.271,
+    "endTimeSeconds": 210.089,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 76,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 210.766,
+    "endTimeSeconds": 213.535,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 77,
+    "sourceScreenId": "2",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 214.274,
+    "endTimeSeconds": 215.991,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/albumRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "01. A Day at the Races, Queen, Rock · 1976"
+      }
+    }
+  }, {
+    "sequence": 78,
+    "sourceScreenId": "8",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 216.783,
+    "endTimeSeconds": 218.077,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/headerBack",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Volver"
+      }
+    }
+  }, {
+    "sequence": 79,
+    "sourceScreenId": "2",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 218.942,
+    "endTimeSeconds": 220.824,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 80,
+    "sourceScreenId": "3",
+    "destinationScreenId": "9",
+    "startTimeSeconds": 221.442,
+    "endTimeSeconds": 223.178,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Jaime Monsalve, jmonsalve@rtvc.com.co, 1 álbum · 1 favorito"
+      }
+    }
+  }, {
+    "sequence": 81,
+    "sourceScreenId": "9",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 223.973,
+    "endTimeSeconds": 225.896,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.5",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorAlbumRow",
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Poeta del pueblo, $ 25, Disponible. Consultar álbum."
+      }
+    }
+  }, {
+    "sequence": 82,
+    "sourceScreenId": "8",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 226.649,
+    "endTimeSeconds": 229.926,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/detailList",
+        "className": "androidx.recyclerview.widget.RecyclerView",
+        "androidClassName": "androidx.recyclerview.widget.RecyclerView"
+      }
+    }
+  }, {
+    "sequence": 83,
+    "sourceScreenId": "21",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 230.525,
+    "endTimeSeconds": 231.775,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 84,
+    "sourceScreenId": "1",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 232.448,
+    "endTimeSeconds": 233.59,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 85,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 234.27,
+    "endTimeSeconds": 236.411,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "HOME"
+    }
+  }, {
+    "sequence": 86,
+    "sourceScreenId": "7",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 237.273,
+    "endTimeSeconds": 240.006,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 87,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 240.703,
+    "endTimeSeconds": 243.702,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 88,
+    "sourceScreenId": "2",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 244.361,
+    "endTimeSeconds": 246.172,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 89,
+    "sourceScreenId": "10",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 246.918,
+    "endTimeSeconds": 248.286,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterMusicians",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Músicos"
+      }
+    }
+  }, {
+    "sequence": 90,
+    "sourceScreenId": "22",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 248.8,
+    "endTimeSeconds": 250.126,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterBands",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Bandas"
+      }
+    }
+  }, {
+    "sequence": 91,
+    "sourceScreenId": "22",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 250.71,
+    "endTimeSeconds": 252.583,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 92,
+    "sourceScreenId": "3",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 253.226,
+    "endTimeSeconds": 254.48,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 93,
+    "sourceScreenId": "22",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 255.159,
+    "endTimeSeconds": 257.038,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Queen, Banda · desde 1970, 2 álbumes · 0 integrantes"
+      }
+    }
+  }, {
+    "sequence": 94,
+    "sourceScreenId": "11",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 257.806,
+    "endTimeSeconds": 259.083,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/headerBack",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Volver"
+      }
+    }
+  }, {
+    "sequence": 95,
+    "sourceScreenId": "22",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 259.683,
+    "endTimeSeconds": 260.906,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/roleChip",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "VISITANTE",
+        "contentDescription": "Cambiar de rol. Rol actual: Visitante"
+      }
+    }
+  }, {
+    "sequence": 96,
+    "sourceScreenId": "1",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 261.557,
+    "endTimeSeconds": 262.714,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 97,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 263.489,
+    "endTimeSeconds": 265.643,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "HOME"
+    }
+  }, {
+    "sequence": 98,
+    "sourceScreenId": "7",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 266.417,
+    "endTimeSeconds": 269.241,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 99,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 269.868,
+    "endTimeSeconds": 271.643,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/visitorCard",
+        "className": "androidx.cardview.widget.CardView",
+        "androidClassName": "androidx.cardview.widget.CardView",
+        "contentDescription": "Entrar como visitante. Consulta álbumes, artistas y coleccionistas."
+      }
+    }
+  }, {
+    "sequence": 100,
+    "sourceScreenId": "2",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 272.457,
+    "endTimeSeconds": 274.247,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 101,
+    "sourceScreenId": "10",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 274.897,
+    "endTimeSeconds": 276.546,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterAll",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Todos"
+      }
+    }
+  }, {
+    "sequence": 102,
+    "sourceScreenId": "10",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 277.14,
+    "endTimeSeconds": 278.395,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterBands",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Bandas"
+      }
+    }
+  }, {
+    "sequence": 103,
+    "sourceScreenId": "22",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 279.071,
+    "endTimeSeconds": 280.335,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "co.edu.uniandes.vinilos:id/filterAll",
+        "className": "android.widget.RadioButton",
+        "androidClassName": "android.widget.RadioButton",
+        "textLabel": "Todos"
+      }
+    }
+  }, {
+    "sequence": 104,
+    "sourceScreenId": "10",
+    "destinationScreenId": "23",
+    "startTimeSeconds": 280.838,
+    "endTimeSeconds": 283.003,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Rubén Blades Bellido de Luna, Músico · 1948, 2 álbumes"
+      }
+    }
+  }, {
+    "sequence": 105,
+    "sourceScreenId": "23",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 283.713,
+    "endTimeSeconds": 285.563,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.3",
+      "targetDetails": {
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout",
+        "contentDescription": "Poeta del pueblo, 1984. Consultar álbum."
+      }
+    }
+  }, {
+    "sequence": 106,
+    "sourceScreenId": "8",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 286.34,
+    "endTimeSeconds": 289.615,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/detailList",
+        "className": "androidx.recyclerview.widget.RecyclerView",
+        "androidClassName": "androidx.recyclerview.widget.RecyclerView"
+      }
+    }
+  }, {
+    "sequence": 107,
+    "sourceScreenId": "21",
+    "destinationScreenId": "23",
+    "startTimeSeconds": 290.228,
+    "endTimeSeconds": 292.566,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/headerBack",
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "Volver"
+      }
+    }
+  }, {
+    "sequence": 108,
+    "sourceScreenId": "23",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 293.243,
+    "endTimeSeconds": 295.023,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.2",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/collectorListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Coleccionistas"
+      }
+    }
+  }, {
+    "sequence": 109,
+    "sourceScreenId": "3",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 295.681,
+    "endTimeSeconds": 297.554,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 110,
+    "sourceScreenId": "2",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 298.291,
+    "endTimeSeconds": 299.577,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.0.1",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerListFragment",
+        "className": "android.widget.FrameLayout",
+        "androidClassName": "android.widget.FrameLayout",
+        "contentDescription": "Artistas"
+      }
+    }
+  }, {
+    "sequence": 111,
+    "sourceScreenId": "10",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 300.128,
+    "endTimeSeconds": 301.884,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0.1.0.0.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/performerRow",
+        "className": "android.view.ViewGroup",
+        "androidClassName": "android.view.ViewGroup",
+        "contentDescription": "Queen, Banda · desde 1970, 2 álbumes · 0 integrantes"
+      }
+    }
+  }, {
+    "sequence": 112,
+    "sourceScreenId": "11",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 302.695,
+    "endTimeSeconds": 305.888,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "resourceName": "co.edu.uniandes.vinilos:id/detailList",
+        "className": "androidx.recyclerview.widget.RecyclerView",
+        "androidClassName": "androidx.recyclerview.widget.RecyclerView"
+      }
+    }
+  }]
+}
