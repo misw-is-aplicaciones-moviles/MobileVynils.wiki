@@ -37,16 +37,16 @@
 
 Evaluar el desempeño de Vinilos durante diez historias de usuario de los sprints 1, 2 y 3. Se observaron el **consumo de memoria**, la **utilización de CPU**, los **tiempos de respuesta disponibles** y la presencia de **errores o indicios de ANR**. El objetivo fue doble:
 
-1. Comparar el comportamiento en tres teléfonos y un emulador con Android 5.0 (API 21), con hardware y versiones de Android distintas (fragmentación).
+1. Comparar el comportamiento en tres dispositivos (dos teléfonos y un emulador con Android 5.0, API 21), con hardware y versiones de Android distintas (fragmentación).
 2. Comparar cada dispositivo consigo mismo antes y después de aplicar las optimizaciones de memoria, de ANRs y las micro-optimizaciones.
 
 **Estado de consolidación (22/11/2026):** están completos dos aportes, cada uno con diez historias y tres repeticiones antes y tres después:
 - Huawei P20: 60 escenarios de perfilamiento verificados.
 - Emulador API 21: 60 escenarios de perfilamiento verificados.
 
-Los resultados de Redmi y Galaxy siguen pendientes de incorporación. Las referencias a esos equipos describen el alcance previsto, no ejecuciones acreditadas.
+Los resultados del Redmi siguen pendientes de incorporación. Las referencias a ese equipo describen el alcance previsto, no ejecuciones acreditadas.
 
-**Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres teléfonos Android físicos, un emulador con Android 5.0 (API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 comparó las mismas dos versiones. Las versiones de los demás dispositivos se completarán con sus respectivos aportes.
+**Alcance previsto:** diez historias de usuario (HU02, HU04, HU05, HU07, HU09, HU10, HU12, HU13, HU14 y HU15), tres dispositivos (dos teléfonos Android físicos y un emulador con Android 5.0, API 21) y dos versiones de la aplicación. En el Huawei P20 se comparó `develop-bo2`, commit `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65`, con `develop` (referencia local `origin/develop`), commit `e69c12b902b7b6998dfe489a58cc69d1a9056463`. El emulador API 21 comparó las mismas dos versiones. Las versiones de los demás dispositivos se completarán con sus respectivos aportes.
 
 ## 2. Historias de usuario evaluadas
 
@@ -75,20 +75,20 @@ En esta sección se describen los dispositivos y las herramientas con los que se
 
 ### 3.1. Dispositivos utilizados
 
-El alcance previsto incluye tres dispositivos físicos y un emulador; este documento incorpora por ahora las mediciones verificadas del Huawei P20 y del emulador API 21. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes. El emulador se añadió para cubrir Android 5.0 (API 21), la versión mínima que soporta la app (`minSdk 21`), porque ningún teléfono disponible tiene esa versión:
+El alcance previsto incluye tres dispositivos, dos físicos y un emulador; este documento incorpora por ahora las mediciones verificadas del Huawei P20 y del emulador API 21. Se eligieron teléfonos de distinta gama, fabricante y versión de Android, para ver cómo se comporta la app en entornos diferentes. El emulador se añadió para cubrir Android 5.0 (API 21), la versión mínima que soporta la app (`minSdk 21`), porque ningún teléfono disponible tiene esa versión:
 
-| Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 | Dispositivo 4 |
-|---|---|---|---|---|
-| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **Samsung Galaxy S24 Ultra** | **HUAWEI P20** | **Emulador Android (AVD `Vinilos_API_21`), perfil Google Pixel 4** |
-| Identificador del modelo | 23117RA68G | SM-S928B | EML-L09 | Imagen de sistema `android-21` · `default` · `x86_64`, sin Play Store |
-| Versión de Android | **Android 15 (API 35)** | **Android 17 (API 37)** | **Android 10 (API 29)** | **Android 5.0 (API 21)** |
-| Memoria RAM | 8 GB | 12 GB | 4 GB | 2 GB (asignada al emulador) |
-| Procesador | MediaTek Helio G99-Ultra (8 núcleos) | Qualcomm Snapdragon 8 Gen 3 (8 núcleos) | Kirin 970 (8 núcleos) | x86_64 virtual (4 núcleos) |
-| Resolución de pantalla | 1080 × 2400 | 1440 × 3120 (600 dpi) | 1080 × 2244 (densidad 480, override 408) | 1080 × 2280 (densidad 440) |
-| Gama | Media | Alta | Media-baja (2018) | Virtual; versión mínima soportada |
+| Característica | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
+|---|---|---|---|
+| Marca y modelo | **Xiaomi Redmi Note 13 Pro (4G)** | **HUAWEI P20** | **Emulador Android (AVD `Vinilos_API_21`), perfil Google Pixel 4** |
+| Identificador del modelo | 23117RA68G | EML-L09 | Imagen de sistema `android-21` · `default` · `x86_64`, sin Play Store |
+| Versión de Android | **Android 15 (API 35)** | **Android 10 (API 29)** | **Android 5.0 (API 21)** |
+| Memoria RAM | 8 GB | 4 GB | 2 GB (asignada al emulador) |
+| Procesador | MediaTek Helio G99-Ultra (8 núcleos) | Kirin 970 (8 núcleos) | x86_64 virtual (4 núcleos) |
+| Resolución de pantalla | 1080 × 2400 | 1080 × 2244 (densidad 480, override 408) | 1080 × 2280 (densidad 440) |
+| Gama | Media | Media-baja (2018) | Virtual; versión mínima soportada |
 | Equipo físico | Sí | Sí | Sí | No |
 
-Los tres teléfonos cubren **tres generaciones de Android** (10, 15 y 17), **tres fabricantes de chip** (MediaTek, Qualcomm y HiSilicon) y **tres tamaños de RAM** (4, 8 y 12 GB). Esa variedad es la que permite observar el efecto de la fragmentación. El emulador añade la **versión mínima, Android 5.0**. Sus valores dependen del equipo anfitrión y no se comparan directamente con los de los teléfonos físicos.
+Los tres dispositivos cubren **tres versiones de Android** (5.0, 10 y 15) y **tres tamaños de RAM** (2, 4 y 8 GB); los dos teléfonos aportan además **dos fabricantes de chip** (MediaTek y HiSilicon). Esa variedad es la que permite observar el efecto de la fragmentación. El emulador añade la **versión mínima, Android 5.0**. Sus valores dependen del equipo anfitrión y no se comparan directamente con los de los teléfonos físicos.
 
 ### 3.2. Herramientas utilizadas
 
@@ -114,9 +114,8 @@ Esta tabla indica qué versión de la app se midió antes y después de optimiza
 | Dispositivo | Versión antes de optimizar | Versión después de optimizar | Repeticiones por HU |
 |---|---|---|---|
 | 1 – Redmi Note 13 Pro | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` ([COMPLETAR fecha]) | [COMPLETAR] antes · [COMPLETAR] después |
-| 2 – Galaxy S24 Ultra | `[COMPLETAR rama]` · `[COMPLETAR commit]` (`[COMPLETAR].asdb`, [COMPLETAR fecha y hora]) | `[COMPLETAR rama]` · `[COMPLETAR commit]` (`[COMPLETAR].asdb`, [COMPLETAR fecha y hora]) | [COMPLETAR] |
-| 3 – Huawei P20 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
-| 4 – Emulador API 21 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
+| 2 – Huawei P20 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` / `origin/develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
+| 3 – Emulador API 21 | `develop-bo2` · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026 | `develop` · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026 | **3 antes · 3 después** |
 
 En el P20 se usaron dos APK **debuggable**, ambos con versión visible `3.0.0b` y código 3 para permitir reinstalación; el código funcional corresponde a los commits anteriores. Los metadatos de versión no identifican por sí solos el código medido. SHA-256 antes: `edeb9b4196b37c6ee8c3258fc9e5e430de13f16ed4afea7b78e9fe47ed031541`; después: `d2c9c3639163992e1610f5ba181b31d727bd109ce5db8eafb9584a2d03fa74e4`. También se guardó el hash en el entorno de cada pasada.
 
@@ -130,11 +129,11 @@ Otros dispositivos: pendiente de completar.
 
 Estas son las condiciones en las que se ejecutó la app en cada dispositivo: cómo se conectó al backend, en qué estado estaba el proceso y qué datos se usaron:
 
-| Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 | Dispositivo 4 |
-|---|---|---|---|---|
-| Conexión | [COMPLETAR: Wi-Fi / `adb reverse tcp:3000 tcp:3000`] | [COMPLETAR] | USB: `adb reverse tcp:3000 tcp:3013`; backend exclusivo en `127.0.0.1:3013`, URL del APK `http://127.0.0.1:3000/`; imágenes remotas no controladas | `10.0.2.2:3000` desde el emulador hacia BackVynils local en Docker; imágenes remotas no controladas |
-| Estado del proceso | [COMPLETAR: frío / caliente; si se conservó entre historias; GC manual sí/no] | [COMPLETAR] | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
-| Datos de prueba | [COMPLETAR] | [COMPLETAR] | Semilla + coleccionista y banda `P20 Perfilamiento`, músico libre, álbum `P20 Album` y premio `P20 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas | Semilla + coleccionista y banda `API21 Perfilamiento`, músico libre `API21 Musico`, álbum `API21 Album` y premio `API21 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas |
+| Condición | Dispositivo 1 | Dispositivo 2 | Dispositivo 3 |
+|---|---|---|---|
+| Conexión | [COMPLETAR: Wi-Fi / `adb reverse tcp:3000 tcp:3000`] | USB: `adb reverse tcp:3000 tcp:3013`; backend exclusivo en `127.0.0.1:3013`, URL del APK `http://127.0.0.1:3000/`; imágenes remotas no controladas | `10.0.2.2:3000` desde el emulador hacia BackVynils local en Docker; imágenes remotas no controladas |
+| Estado del proceso | [COMPLETAR: frío / caliente; si se conservó entre historias; GC manual sí/no] | App y base reiniciadas por pasada; entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual | App y base reiniciadas por pasada (`pm clear` y `docker compose down -v`/`up -d`); entrada al catálogo y 10 s de calentamiento; proceso conservado entre HU, sin GC manual |
+| Datos de prueba | [COMPLETAR] | Semilla + coleccionista y banda `P20 Perfilamiento`, músico libre, álbum `P20 Album` y premio `P20 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas | Semilla + coleccionista y banda `API21 Perfilamiento`, músico libre `API21 Musico`, álbum `API21 Album` y premio `API21 Premio`; comentario fijo de 30 dígitos, valoración 4; Queen como favorito. Datos finales equivalentes en las seis pasadas |
 
 **Automatización del P20:** preparación de cada historia por jerarquía Android fuera de la ventana; espera de 8 s y reproducción del cuerpo mediante ADB. Las ventanas incluyen pausas iguales entre acciones y 10 s de reposo final. Las capturas y comprobaciones del backend se hicieron después de cerrar cada ventana. Las capturas de Studio son originales, no gráficas reconstruidas. Fuente del sistema 0.85, dispositivo conectado por USB; temperatura de batería al inicio de las pasadas registrada entre 31.0 y 33.0 °C.
 
@@ -153,7 +152,6 @@ Para que los valores significaran lo mismo en todos los casos, cada métrica se 
 - **CPU máxima (%):** máximo de la serie verde **App** de `LIVE_CPU`, sin sumar Others. Es la fracción del tiempo de CPU disponible en los 8 núcleos, no la carga de un solo núcleo.
 - **Cómo se obtuvo cada valor:**
   - Redmi: [COMPLETAR: estimación visual (≈) o exportación].
-  - S24 Ultra: [COMPLETAR].
   - P20: mediana de los máximos de tres repeticiones por versión, con rango mínimo–máximo. Ventanas delimitadas mediante el reloj del SDK de Profiler y guardadas en `ventanas.json`. CPU fraccionaria derivada de contadores; también se conserva el porcentaje entero representado por Studio.
   - Emulador API 21: mediana de los máximos de tres repeticiones por versión, con rango mínimo–máximo, con las mismas fórmulas de Studio leídas por ADB.
     - **Memoria Total:** memoria privada (Private_Dirty + Private_Clean) de `/proc/PID/smaps`, leída cada 0.5 s con `run-as` desde un proceso aparte. Se clasifica como en Android 5.0 y se agrupa en Java, Native, Code, Stack, Graphics y Others, como la «App Summary» que grafica Studio. No es PSS.
@@ -205,8 +203,8 @@ Estas condiciones limitan lo que se puede concluir y deben tenerse en cuenta al 
 4. **Datos de prueba.** P20 y emulador: mismas entradas y estado inicial en las seis pasadas de cada dispositivo, con resultados finales equivalentes y datos de prueba equivalentes entre ambos; no se ha comprobado la equivalencia con los otros dispositivos. El catálogo es pequeño y varias imágenes de la semilla fallan al cargarse; en el emulador también fallan las URL de ejemplo de sus datos de prueba.
 5. **Varios cambios acumulados.** La comparación mide dos versiones de la app, no el efecto aislado de cada optimización.
 6. **Build debuggable bajo Profiler.** El Profiler y la compilación debuggable añaden sobrecarga; los valores no se extrapolan directamente a una build de release.
-7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 17 y un emulador API 21. Los aportes incorporados acreditan Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador); faltan los resultados de los demás equipos. Las versiones de Android 5.1 a 9 no se perfilaron.
-8. **Emulador.** Los valores del Dispositivo 4 dependen del equipo anfitrión y de la CPU virtual x86_64.
+7. **Cobertura de versiones.** Los equipos previstos cubren Android 10 a 15 y un emulador API 21. Los aportes incorporados acreditan Android 10 / API 29 (P20) y Android 5.0 / API 21 (emulador); faltan los resultados de los demás equipos. Las versiones de Android 5.1 a 9 no se perfilaron.
+8. **Emulador.** Los valores del Dispositivo 3 dependen del equipo anfitrión y de la CPU virtual x86_64.
    - Se comparan antes y después en el mismo emulador, no directamente con los teléfonos físicos.
    - El emulador no tiene memtrack, así que **Graphics vale 0** y su Total no incluye la memoria gráfica que sí mide el P20.
    - En lugar de capturas de Studio hay gráficas generadas con los datos crudos.
@@ -234,17 +232,7 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 | | HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | | HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | | HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| **2 – Galaxy S24 Ultra** | HU02 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU04 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU05 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU07 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU09 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU10 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU12 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| | HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| **3 – Huawei P20** | HU02 | 212.1 (187.5–217.1) | 187.8 (186.7–191.4) | -11.4% | 26.6 (23.2–27.3) | 24.4 (23.9–26.9) | -8.5% | No identificado en registros conservados¹ |
+| **2 – Huawei P20** | HU02 | 212.1 (187.5–217.1) | 187.8 (186.7–191.4) | -11.4% | 26.6 (23.2–27.3) | 24.4 (23.9–26.9) | -8.5% | No identificado en registros conservados¹ |
 |  | HU04 | 180.6 (169.4–183.4) | 165.8 (155.4–175.7) | -8.2% | 23.9 (22.5–24.0) | 23.8 (22.9–27.5) | -0.5% | No identificado en registros conservados¹ |
 |  | HU05 | 178.0 (169.5–185.2) | 171.9 (167.6–188.0) | -3.4% | 25.5 (22.2–27.0) | 22.4 (21.6–25.5) | -11.9% | No identificado en registros conservados¹ |
 |  | HU07 | 194.3 (193.0–197.3) | 188.1 (185.8–188.7) | -3.2% | 23.4 (23.2–25.6) | 25.5 (22.8–29.7) | +8.8% | No identificado en registros conservados¹ |
@@ -254,7 +242,7 @@ La siguiente tabla reúne todas las mediciones. Cada fila es una historia de usu
 |  | HU13 | 188.8 (186.1–197.4) | 192.5 (181.7–192.6) | +2.0% | 21.2 (20.5–22.8) | 21.2 (18.1–21.4) | -0.5% | No identificado en registros conservados¹ |
 |  | HU14 | 192.3 (188.2–193.0) | 188.7 (185.8–189.9) | -1.9% | 28.4 (26.9–32.5) | 26.4 (22.4–27.0) | -7.0% | No identificado en registros conservados¹ |
 |  | HU15 | 200.0 (199.1–200.2) | 194.1 (193.7–199.3) | -2.9% | 30.2 (26.2–35.7) | 27.4 (25.0–28.5) | -9.3% | No identificado en registros conservados¹ |
-| **4 – Emulador API 21** | HU02 | 73.6 (73.2–74.6) | 70.4 (70.1–70.6) | -4.3% | 28.4 (22.8–31.0) | 28.8 (27.8–31.1) | +1.4% | No identificado² |
+| **3 – Emulador API 21** | HU02 | 73.6 (73.2–74.6) | 70.4 (70.1–70.6) | -4.3% | 28.4 (22.8–31.0) | 28.8 (27.8–31.1) | +1.4% | No identificado² |
 |  | HU04 | 81.3 (75.8–81.9) | 75.8 (75.6–86.1) | -6.8% | 24.3 (23.0–36.5) | 29.3 (28.8–29.5) | +20.6% | No identificado² |
 |  | HU05 | 78.1 (78.0–79.2) | 79.8 (79.1–80.1) | +2.1% | 23.0 (18.8–26.3) | 21.3 (16.9–26.7) | -7.5% | No identificado² |
 |  | HU07 | 85.9 (84.8–86.2) | 86.6 (84.2–88.0) | +0.9% | 59.5 (56.0–60.5) | 64.0 (63.6–72.2) | +7.6% | No identificado² |
@@ -304,25 +292,14 @@ En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la 
 - **Historias con selector (HU10, HU12, HU14, HU15):** [COMPLETAR]
 - [COMPLETAR: memoria inicial de cada grabación, categoría dominante en el pico (Graphics / Native / Java).]
 
-**Dispositivo 2: Galaxy S24 Ultra.** [COMPLETAR]
-
-- **Graphics:** [COMPLETAR: rango en los picos]
-- **Native:** [COMPLETAR]
-- **Java:** [COMPLETAR]
-- [COMPLETAR: memoria al arrancar y al final con la sesión quieta]
-
-<img width="90%" alt="Composición de la memoria en el pico, Galaxy S24 Ultra" src="[COMPLETAR URL]" />
-
-*Gráfica 4. Galaxy S24 Ultra: composición de la memoria en el punto máximo de cada historia.*
-
-**Dispositivo 3: Huawei P20.** Resultado mixto: baja la mediana de memoria máxima en siete historias y sube en tres.
+**Dispositivo 2: Huawei P20.** Resultado mixto: baja la mediana de memoria máxima en siete historias y sube en tres.
 
 - **Bajan:** HU02 −11.4 %, HU04 −8.2 %, HU05 −3.4 %, HU07 −3.2 %, HU10 −7.5 %, HU14 −1.9 % y HU15 −2.9 %. HU05 es regresión, sin atribución a una optimización propia.
 - **Suben:** HU09 +3.7 %, HU12 +0.4 % y HU13 +2.0 %.
 - **Rangos:** en HU07 los tres máximos posteriores (185.8–188.7 MB) son menores que los tres previos (193.0–197.3 MB). En las otras nueve HU se solapan los rangos de memoria; tres muestras no bastan para concluir significancia o causalidad.
 - **Categorías:** Graphics en los máximos de las 30 ventanas previas está entre 30.3 y 79.5 MB; en las posteriores, entre 31.9 y 59.4 MB. El desglose Java, Native, Graphics, Stack, Code y Others de cada máximo está en `resultados.json`. Las imágenes remotas fallidas limitan su interpretación. No se ejecutó Heap Dump.
 
-**Dispositivo 4: Emulador API 21.** Cambios pequeños: baja la mediana de memoria máxima en seis historias y sube en cuatro, en el orden de la variación entre pasadas salvo HU02 y HU04.
+**Dispositivo 3: Emulador API 21.** Cambios pequeños: baja la mediana de memoria máxima en seis historias y sube en cuatro, en el orden de la variación entre pasadas salvo HU02 y HU04.
 
 - **Bajan:** HU02 −4.3 %, HU04 −6.8 %, HU10 −0.7 %, HU12 −3.5 %, HU13 −0.4 % y HU15 0.0 %.
 - **Suben:** HU05 +2.1 %, HU07 +0.9 %, HU09 +0.7 % y HU14 +0.5 %. HU05 es regresión, sin atribución a una optimización propia.
@@ -332,7 +309,7 @@ En esta parte se explica cómo cambió la memoria en cada dispositivo y qué la 
   - En HU04, Java en el pico baja de 34.8 a 26.8 MB, aunque el rango de Total se solapa.
 - **Categorías:** Graphics vale 0 en todos los máximos, porque el emulador no tiene memtrack. Java (26.6–36.4 MB) y Native (17.6–30.2 MB) son las categorías dominantes en el pico, seguidas de Code (dex y oat). El desglose de cada máximo está en `resultados.json`. No se ejecutó Heap Dump.
 
-**Síntesis.** [COMPLETAR: qué explica el consumo en los cuatro dispositivos (imágenes, buffers gráficos, heap Java) y si concuerda con las optimizaciones de memoria aplicadas.]
+**Síntesis.** [COMPLETAR: qué explica el consumo en los tres dispositivos (imágenes, buffers gráficos, heap Java) y si concuerda con las optimizaciones de memoria aplicadas.]
 
 ### 5.3. Análisis de CPU y tiempos de respuesta
 
@@ -340,11 +317,7 @@ En esta parte se compara el pico de CPU de la app antes y después de optimizar,
 
 **Dispositivo 1: Redmi Note 13 Pro.** [COMPLETAR]
 
-**Dispositivo 2: Galaxy S24 Ultra.** [COMPLETAR]
-
-- [COMPLETAR: primera pasada vs. pasadas siguientes, si aplica]
-
-**Dispositivo 3: Huawei P20.** La mediana del pico App baja en nueve historias; HU04 y HU13 cambian solo −0.5 %. La mayor reducción relativa de mediana es HU05 (25.5 → 22.4 %, −11.9 %); es un escenario de regresión. HU07 aumenta de 23.4 a 25.5 % (+8.8 % relativo; +2.1 puntos porcentuales). Los rangos de CPU se superponen en las diez HU: no se demuestra una reducción uniforme del peor caso ni que el usuario perciba menor latencia.
+**Dispositivo 2: Huawei P20.** La mediana del pico App baja en nueve historias; HU04 y HU13 cambian solo −0.5 %. La mayor reducción relativa de mediana es HU05 (25.5 → 22.4 %, −11.9 %); es un escenario de regresión. HU07 aumenta de 23.4 a 25.5 % (+8.8 % relativo; +2.1 puntos porcentuales). Los rangos de CPU se superponen en las diez HU: no se demuestra una reducción uniforme del peor caso ni que el usuario perciba menor latencia.
 
 <a href="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/cambio-relativo.png"><img width="600" alt="Huawei P20: cambio relativo de medianas de CPU y memoria" src="https://raw.githubusercontent.com/misw-is-aplicaciones-moviles/MobileVynils/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/graficas/cambio-relativo.png" /></a>
 
@@ -352,7 +325,7 @@ En esta parte se compara el pico de CPU de la app antes y después de optimizar,
 
 *Gráficas 5 y 6. Huawei P20: cambio relativo de las medianas, y medianas con rango de las repeticiones. Las barras de rango no son intervalos de confianza.*
 
-**Dispositivo 4: Emulador API 21.** Resultado mixto: la mediana del pico App baja en tres historias y sube en siete.
+**Dispositivo 3: Emulador API 21.** Resultado mixto: la mediana del pico App baja en tres historias y sube en siete.
 
 - **Bajan:** HU09 −29.6 %, HU15 −25.1 % y HU05 −7.5 %.
   - En HU09 el pico cae al publicar el comentario. El rango posterior (23.0–29.5 %) apenas se solapa con el previo (28.4–38.2 %). Concuerda con `4353f6b`, que redibuja partes de la hoja solo cuando cambian sus entradas, y con `9e2a326`, que lee de Room solo los autores pedidos.
@@ -378,14 +351,14 @@ Estos tiempos dependen de la red y del servidor, por lo que un cambio entre ante
 
 ### 5.4. Comparación entre dispositivos (fragmentación)
 
-Aquí se comparan los cuatro dispositivos entre sí con la versión optimizada, para ver cómo influyen el hardware y la versión de Android en el comportamiento de la app:
+Aquí se comparan los tres dispositivos entre sí con la versión optimizada, para ver cómo influyen el hardware y la versión de Android en el comportamiento de la app:
 
-| Aspecto | Redmi Note 13 Pro (Android 15) | Galaxy S24 Ultra (Android 17) | Huawei P20 (Android 10) | Emulador API 21 (Android 5.0) |
-|---|---|---|---|---|
-| Rango de memoria máxima (después) | [COMPLETAR] | [COMPLETAR] | Medianas por HU: 165.8–211.1 MB; máximos individuales: 155.4–227.6 MB | Medianas por HU: 70.4–94.0 MB; máximos individuales: 70.1–94.2 MB (sin Graphics) |
-| Graphics en el pico (después) | [COMPLETAR] | [COMPLETAR] | 31.9–59.4 MB en los 30 máximos | 0 MB: el emulador no tiene memtrack |
-| Rango de picos de CPU App (después) | [COMPLETAR] | [COMPLETAR] | Medianas por HU: 19.5–27.4 %; máximos individuales: 18.1–29.7 % | Medianas por HU: 21.3–64.0 %; máximos individuales: 16.9–72.2 % (4 núcleos virtuales) |
-| ANRs o cierres fatales | [COMPLETAR] | [COMPLETAR] | No identificados en registros conservados; Logcat de última pasada parcial | No identificados; Logcat completo en las seis pasadas |
+| Aspecto | Redmi Note 13 Pro (Android 15) | Huawei P20 (Android 10) | Emulador API 21 (Android 5.0) |
+|---|---|---|---|
+| Rango de memoria máxima (después) | [COMPLETAR] | Medianas por HU: 165.8–211.1 MB; máximos individuales: 155.4–227.6 MB | Medianas por HU: 70.4–94.0 MB; máximos individuales: 70.1–94.2 MB (sin Graphics) |
+| Graphics en el pico (después) | [COMPLETAR] | 31.9–59.4 MB en los 30 máximos | 0 MB: el emulador no tiene memtrack |
+| Rango de picos de CPU App (después) | [COMPLETAR] | Medianas por HU: 19.5–27.4 %; máximos individuales: 18.1–29.7 % | Medianas por HU: 21.3–64.0 %; máximos individuales: 16.9–72.2 % (4 núcleos virtuales) |
+| ANRs o cierres fatales | [COMPLETAR] | No identificados en registros conservados; Logcat de última pasada parcial | No identificados; Logcat completo en las seis pasadas |
 
 - **Memoria.** [COMPLETAR]
 - **CPU.** [COMPLETAR]
@@ -487,7 +460,6 @@ Esta tabla resume, por dispositivo, si las optimizaciones mejoraron la CPU y la 
 | Dispositivo | CPU | Memoria |
 |---|---|---|
 | Redmi Note 13 Pro | [COMPLETAR: p. ej. mejora en X/10 historias (rango %)] | [COMPLETAR] |
-| Galaxy S24 Ultra | [COMPLETAR] | [COMPLETAR] |
 | Huawei P20 | Mediana de picos menor en 9/10 HU (−0.5 % a −11.9 %); HU07 +8.8 %. Rangos solapados en todas las HU | Mediana menor en 7/10 HU (−1.9 % a −11.4 %); HU09 +3.7 %, HU12 +0.4 %, HU13 +2.0 % |
 | Emulador API 21 | Mediana de picos menor en 3/10 HU (HU09 −29.6 %, HU15 −25.1 %, HU05 −7.5 %); mayor en 7/10 (+1.4 % a +27.5 %). Solo HU07 y HU10 separan sus rangos, y en las dos sube | Mediana menor en 6/10 HU (0.0 % a −6.8 %); mayor en 4/10 (+0.5 % a +2.1 %). HU02 y HU10 separan sus rangos, y en las dos baja |
 
@@ -503,7 +475,7 @@ Estos son los problemas que aparecieron durante el perfilamiento. Se clasificaro
 | Advertencias UntaggedSocketViolation | P20 / varias HU | Observación | Por revisar | Revisar etiquetado del tráfico; conteos con cobertura comparable |
 | Logcat se interrumpe con EOF | P20 / tercera pasada posterior | Observación de infraestructura | Limitación del registro | Conservar original y recuperación parcial; no informar conteos cero |
 | Pico mediano de CPU aumenta +8.8 % | P20 / HU07 | Investigación | Por determinar | Repetir con más muestras y traza si se investiga causalidad |
-| La hoja «Comentar álbum» no se despliega completa en la primera apertura después de instalar. Queda unos 195 px más abajo y oculta «Publicar comentario» hasta que se arrastra; se reproduce sin herramientas de accesibilidad activas | Emulador API 21 / HU09, solo versión después (`e69c12b`) | Defecto | Media: el usuario no ve el botón de publicar hasta arrastrar la hoja | Revisar si viene de `4353f6b`, que deja de redibujar la hoja, y comprobarlo en API 37 |
+| La hoja «Comentar álbum» no se despliega completa en la primera apertura después de instalar. Queda unos 195 px más abajo y oculta «Publicar comentario» hasta que se arrastra; se reproduce sin herramientas de accesibilidad activas | Emulador API 21 / HU09, solo versión después (`e69c12b`) | Defecto | Media: el usuario no ve el botón de publicar hasta arrastrar la hoja | Revisar si viene de `4353f6b`, que deja de redibujar la hoja, y comprobarlo en API 35 |
 | Pico de CPU App mayor después, con rangos sin solapamiento | Emulador API 21 / HU07 (guardar el álbum) y HU10 (confirmar el favorito) | Investigación | Por determinar | System Trace de esos dos momentos |
 | Graphics no medible | Emulador API 21 / todas | Observación de infraestructura | Limitación del método | El emulador no tiene memtrack; la memoria gráfica se evalúa en los teléfonos |
 | Live Telemetry no funciona en Android 5.0 | Emulador API 21 | Observación de infraestructura | Limitación de la herramienta | Medición por ADB con las fórmulas de Studio (§ 4.3) |
@@ -559,7 +531,7 @@ Falta incorporar las mediciones de los otros dispositivos.
 
 ### 8.3. Diferencias entre dispositivos
 
-**Pendiente:** todavía no están incorporados los resultados de los otros equipos. No se afirma un patrón común de memoria, CPU o estabilidad entre los cuatro dispositivos a partir del único aporte completado.
+**Pendiente:** todavía no están incorporados los resultados de los otros equipos. No se afirma un patrón común de memoria, CPU o estabilidad entre los tres dispositivos a partir del único aporte completado.
 
 ---
 
@@ -584,22 +556,7 @@ En esta sección están las capturas de Live Telemetry de cada historia, en cada
 | HU14 | <img width="100%" alt="Redmi antes HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 | HU15 | <img width="100%" alt="Redmi antes HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 
-#### Dispositivo 2 – Samsung Galaxy S24 Ultra (Android 17) · `[COMPLETAR commit]` · [COMPLETAR fecha]
-
-| HU | Captura | Observación |
-|---|---|---|
-| HU02 | <img width="100%" alt="S24 antes HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU04 | <img width="100%" alt="S24 antes HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU05 | <img width="100%" alt="S24 antes HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU07 | <img width="100%" alt="S24 antes HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU09 | <img width="100%" alt="S24 antes HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU10 | <img width="100%" alt="S24 antes HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU12 | <img width="100%" alt="S24 antes HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU13 | <img width="100%" alt="S24 antes HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU14 | <img width="100%" alt="S24 antes HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU15 | <img width="100%" alt="S24 antes HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-
-#### Dispositivo 3 – HUAWEI P20 (Android 10) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026
+#### Dispositivo 2 – HUAWEI P20 (Android 10) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026
 
 Cada fila presenta las tres capturas originales de Studio en columnas, una por pasada. Puedes pulsar cada imagen para ampliarla. La observación resume la mediana y el rango de las tres repeticiones.
 
@@ -620,7 +577,7 @@ Cada fila presenta las tres capturas originales de Studio en columnas, una por p
 - **Pasada 2:** [.asdb original](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-2/grabacion.asdb), [máximos y categorías](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-2/resultados.json), [ventanas](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-2/ventanas.json), [entorno y SHA-256](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-2/entorno.json), [Logcat](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-2/logcat-app.txt).
 - **Pasada 3:** [.asdb original](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-3/grabacion.asdb), [máximos y categorías](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-3/resultados.json), [ventanas](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-3/ventanas.json), [entorno y SHA-256](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-3/entorno.json), [Logcat](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/antes/pasada-3/logcat-app.txt).
 
-#### Dispositivo 4 – Emulador Android API 21 (Android 5.0) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026
+#### Dispositivo 3 – Emulador Android API 21 (Android 5.0) · `6a8d5c15d6ff32b2355ecc7c7eb90da147680b65` · 22/11/2026
 
 Cada fila muestra las tres pasadas en columnas: CPU App arriba y memoria Total abajo. Son gráficas generadas con los datos crudos, no capturas de Studio (§ 4.3). Puedes pulsar cada imagen para ampliarla. La observación resume la mediana y el rango de las tres repeticiones.
 
@@ -658,22 +615,7 @@ Cada fila muestra las tres pasadas en columnas: CPU App arriba y memoria Total a
 | HU14 | <img width="100%" alt="Redmi después HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 | HU15 | <img width="100%" alt="Redmi después HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
 
-#### Dispositivo 2 – Samsung Galaxy S24 Ultra (Android 17) · `[COMPLETAR commit]` · [COMPLETAR fecha]
-
-| HU | Captura | Observación |
-|---|---|---|
-| HU02 | <img width="100%" alt="S24 después HU02" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU04 | <img width="100%" alt="S24 después HU04" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU05 | <img width="100%" alt="S24 después HU05" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU07 | <img width="100%" alt="S24 después HU07" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU09 | <img width="100%" alt="S24 después HU09" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU10 | <img width="100%" alt="S24 después HU10" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU12 | <img width="100%" alt="S24 después HU12" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU13 | <img width="100%" alt="S24 después HU13" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU14 | <img width="100%" alt="S24 después HU14" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-| HU15 | <img width="100%" alt="S24 después HU15" src="[COMPLETAR URL]" /> | [COMPLETAR] |
-
-#### Dispositivo 3 – HUAWEI P20 (Android 10) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026
+#### Dispositivo 2 – HUAWEI P20 (Android 10) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026
 
 Cada fila presenta las tres capturas originales de Studio en columnas, una por pasada. Puedes pulsar cada imagen para ampliarla. La observación resume la mediana y el rango de las tres repeticiones.
 
@@ -694,7 +636,7 @@ Cada fila presenta las tres capturas originales de Studio en columnas, una por p
 - **Pasada 2:** [.asdb original](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-2/grabacion.asdb), [máximos y categorías](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-2/resultados.json), [ventanas](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-2/ventanas.json), [entorno y SHA-256](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-2/entorno.json), [Logcat](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-2/logcat-app.txt).
 - **Pasada 3:** [.asdb original](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-3/grabacion.asdb), [máximos y categorías](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-3/resultados.json), [ventanas](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-3/ventanas.json), [entorno y SHA-256](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-3/entorno.json), [Logcat incompleto](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/blob/3fddfeb01329501b298e97fd4a1bdf73513af189/reports/perfilamiento-sprint3-p20/despues/pasada-3/logcat-app.txt).
 
-#### Dispositivo 4 – Emulador Android API 21 (Android 5.0) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026
+#### Dispositivo 3 – Emulador Android API 21 (Android 5.0) · `e69c12b902b7b6998dfe489a58cc69d1a9056463` · 22/11/2026
 
 Cada fila muestra las tres pasadas en columnas: CPU App arriba y memoria Total abajo. Son gráficas generadas con los datos crudos, no capturas de Studio (§ 4.3). Puedes pulsar cada imagen para ampliarla. La observación resume la mediana y el rango de las tres repeticiones.
 
