@@ -14,8 +14,7 @@ Ampliar el MVP con comentarios de álbumes, asociación de álbumes a artistas, 
 | Fecha de inicio | 16 de Noviembre de 2025 |
 | Fecha de cierre | 28 de Noviembre de 2025  |
 | Alcance | 4 historias · 14 puntos |
-| Acumulado esperado al cierre | 15 historias; MVP y siete historias adicionales |
-| Tablero de seguimiento | Pendiente de enlazar |
+| Acumulado esperado al cierre | 15 historias; MVP y siete historias adicionales | 
 
 ## Historias y tareas
 
