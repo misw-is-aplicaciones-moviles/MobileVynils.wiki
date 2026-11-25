@@ -456,40 +456,42 @@ Los conteos dependen de cuántas pantallas y peticiones tuvo cada recorrido manu
 
 ## 6. Optimizaciones implementadas
 
-En esta sección se listan los cambios de código que se hicieron para mejorar el desempeño, con el archivo donde se hizo cada uno. La columna **Tipo** indica si el cambio busca reducir memoria, evitar ANRs o es una micro-optimización.
+En esta sección se listan los cambios de código que se hicieron para mejorar el desempeño, con el archivo donde se hizo cada uno. La columna **Tipo** indica si el cambio busca reducir memoria, evitar ANRs o es una micro-optimización. Los cambios se integraron en cuatro pull requests: álbumes ([#153](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/153)), artistas ([#154](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/154)), premios ([#157](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/157)) y coleccionistas y autores de comentarios ([#177](https://github.com/misw-is-aplicaciones-moviles/MobileVynils/pull/177)). Ninguno cambia la funcionalidad ni la interfaz.
 
 | HU | Tipo | Cambio | Archivo |
 |---|---|---|---|
-| HU02 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU04 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU05 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU07 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU09 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU10 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU12 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU13 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU14 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| HU15 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
-| Transversal | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+| HU02 | Micro-optimización (CPU) y memoria | La cabecera del detalle guarda solo lo que dibuja, así que publicar un comentario ya no la vuelve a enlazar ni repite las cargas de portada y avatar en Glide. El `DateTimeFormatter` se crea una vez por holder. Los autores de comentarios se leen solo para el álbum abierto, no de toda la tabla | `AlbumDetailAdapter`, `CommentAuthorDao`, `CollectorRepositoryImpl` |
+| HU04 | Micro-optimización (CPU), memoria y ANR | La cabecera del artista guarda solo sus datos visibles. Formateadores y listeners se crean una vez por holder, y la fila de álbum libera su referencia en `onViewRecycled`. El cruce de premios del artista con el catálogo pasa a `Dispatchers.Default` | `PerformerDetailAdapter`, `PrizeRepositoryImpl`, `AppContainer` |
+| HU05 | Sin cambio propio | Se verifica por regresión porque usa `CollectorRepositoryImpl`, modificado para HU02 y HU09 | — |
+| HU07 | ANR y memoria (imágenes) | La vista previa de la portada espera 400 ms sin cambios antes de pedir la imagen y cancela la espera anterior. Una URL de 71 caracteres pasa de unas 70 cargas en Glide a una sola | `CoverPreviewLoader` (nueva), `AlbumCreateFragment` |
+| HU09 | Micro-optimización (render) y memoria | La hoja «Comentar álbum» redibuja solo la parte cuyo dato cambió. Escribir ya no vuelve a dibujar estrellas, etiqueta, errores ni botones. Comparte con HU02 la lectura parcial de autores | `CommentCreateBottomSheet`, `CommentSheetRedraw` (nueva), `CommentAuthorDao`, `CollectorRepositoryImpl` |
+| HU10 | Micro-optimización (CPU) | El catálogo de favoritos se ordena una vez por carga, en lugar de en cada búsqueda y selección | `CollectorFavoritePickerUiState`, `CollectorFavoritePickerViewModel` |
+| HU12 | Sin cambio propio | Aprovecha la cabecera optimizada de `PerformerDetailAdapter` (HU04) al volver al detalle de la banda | — |
+| HU13 | Sin cambio propio | Aprovecha el selector de premios optimizado (HU14) al volver con el premio creado | — |
+| HU14 | Micro-optimización (CPU y render) y ANR | Las filas del selector de premios se calculan una vez por cambio de búsqueda, selección o catálogo, fuera del hilo principal y cancelando la búsqueda anterior. `submitList` solo se llama cuando cambia la lista | `PrizePickerViewModel`, `PrizePickerUiState`, `PrizePickerFragment`, `PrizeAdapter`, `PrizeRepositoryImpl` |
+| HU15 | Micro-optimización (CPU) | Las opciones del selector de álbumes se arman en un solo recorrido, sin listas intermedias, y el álbum seleccionado se calcula una vez por estado. También aprovecha la cabecera de HU04 | `PerformerAlbumPickerUiState` |
+| Transversal | Integridad de la base local | La lectura parcial de autores divide los ids en lotes de 900 dentro de una transacción, para no superar el límite de 999 variables de SQLite en Android 11 o anterior | `CommentAuthorDao` |
 
-El detalle de las micro-optimizaciones detectadas con Android Lint está en la página [micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-3).
+El detalle de cada cambio, con el antes y el después, las advertencias de Lint pendientes y las pruebas de regresión, está en la página [micro-optimizaciones realizadas](Reporte-de-micro-optimizaciones-realizadas-Sprint-3).
 
 ### 6.1. Gestión de memoria
 
-Se aplicaron [COMPLETAR] prácticas:
+Se aplicaron cuatro prácticas:
 
-- [COMPLETAR]
-- [COMPLETAR]
+- **Menos objetos en rutas repetidas:** formateadores y listeners creados una vez por holder (HU02, HU04) y partes del formulario que no se redibujan al escribir (HU09).
+- **Menos cargas de imágenes:** una sola solicitud a Glide cuando la URL deja de cambiar (HU07) y ninguna recarga de la cabecera al publicar un comentario (HU02).
+- **Lecturas acotadas de la base local:** solo los autores de los comentarios del álbum abierto (HU02, HU09).
+- **Sin retención de vistas:** la fila de álbum limpia su referencia al reciclarse (HU04), y las clases nuevas de HU07 y HU09 se ligan al ciclo de vida de la vista.
 
-[COMPLETAR: en qué dispositivos se observó el efecto y si se ejecutó Heap Dump o grabación de asignaciones.]
+No se ejecutó Heap Dump ni grabación de asignaciones en ningún dispositivo. Los cambios medidos de memoria Total están en § 5.2.
 
 **Evidencia del P20:** se observaron reducciones y aumentos de Total, según § 5.2. No se tomaron Heap Dump ni grabaciones de asignaciones, por lo que no se atribuyen cambios a objetos retenidos ni se demuestra ausencia de fugas.
 
 ### 6.2. Prevención de ANRs
 
-[COMPLETAR: qué trabajo se movió fuera del hilo principal (dispatchers usados, cancelación de búsquedas, carga en paralelo) y en qué pantallas.]
+Se movieron a `Dispatchers.Default` el filtrado y el armado de filas del selector de premios (HU14, HU13) y el cruce de premios del artista con el catálogo (HU04, HU14). El dispatcher se inyecta por constructor. Además se usan corrutinas cancelables: cada búsqueda nueva en el selector de premios cancela la anterior, y la vista previa de la portada de HU07 cancela la espera previa con cada cambio. Ya existían y se conservaron el armado de filas fuera del hilo principal en los selectores de HU10 y HU15 y la conversión de autores en `CollectorRepositoryImpl`.
 
-[COMPLETAR: si es coherente con los picos de CPU medidos y qué riesgos de ANR quedan.]
+Los cambios son preventivos: en estas pantallas no se había reproducido un ANR, y el objetivo es que el hilo principal quede libre aunque el catálogo crezca, porque el backend no pagina. Ninguna de las mediciones registró ANR. Sin System Trace no se puede atribuir la variación de los picos de CPU a estos cambios.
 
 **Límite del P20:** Live Telemetry y los registros conservados no sustituyen System Trace ni permiten atribuir los picos a métodos o dispatchers. No se declara demostrada la prevención de ANR a partir de estas seis grabaciones.
 
